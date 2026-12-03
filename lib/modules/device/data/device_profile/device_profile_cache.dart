@@ -68,6 +68,26 @@ abstract class DeviceProfileCache {
     return updated;
   }
 
+  /// The [profiles] that have at least one device the user can see, in the
+  /// same order. A profile whose count fails is kept.
+  static Future<List<DeviceProfileInfo>> withDevices(
+    ThingsboardClient tbClient,
+    List<DeviceProfileInfo> profiles,
+  ) async {
+    final hasDevices = await Future.wait(
+      profiles.map(
+        (profile) => EntityQueryApi.countDevices(
+          tbClient,
+          deviceType: profile.name ?? '',
+        ).then((count) => count > 0, onError: (Object _) => true),
+      ),
+    );
+    return [
+      for (final (i, profile) in profiles.indexed)
+        if (hasDevices[i]) profile,
+    ];
+  }
+
   static Future<PageData<DeviceProfileInfo>> getDeviceProfileInfos(
     ThingsboardClient tbClient,
     PageLink pageLink, {

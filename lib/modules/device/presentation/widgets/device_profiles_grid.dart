@@ -10,5 +10,9 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 class DeviceProfilesGrid extends BaseEntitiesWidget<DeviceProfileInfo, PageLink>
     with DeviceProfilesBase, EntitiesGridStateBase {
-  DeviceProfilesGrid(super.pageKeyController, {super.key});
+  DeviceProfilesGrid(this.profilePageKeys, {super.key})
+    : super(profilePageKeys);
+
+  @override
+  final DeviceProfilesPageLinkController profilePageKeys;
 }
