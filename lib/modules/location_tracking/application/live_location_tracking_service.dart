@@ -28,13 +28,11 @@ class LiveLocationTrackingService implements ILiveLocationTrackingService {
     required this._store,
     required this._nameResolver,
     required this._notifications,
+    this.backgroundConfig = const BackgroundTrackingConfig(
+      notificationTitle: 'ThingsBoard',
+      notificationText: 'Live location tracking is active',
+    ),
   }) : _log = logger;
-
-  // Android notification strings are OS-level and not localized.
-  static const _backgroundConfig = BackgroundTrackingConfig(
-    notificationTitle: 'ThingsBoard',
-    notificationText: 'Live location tracking is active',
-  );
 
   final ILocationService _locationService;
   final ILiveTrackingRemote _remote;
@@ -42,6 +40,11 @@ class LiveLocationTrackingService implements ILiveLocationTrackingService {
   final ILiveTrackingStore _store;
   final IEntityNameResolver _nameResolver;
   final ILiveTrackingNotifications _notifications;
+
+  /// Text of the Android foreground-service notification shown while tracking.
+  /// It is set once at construction and defaults to English; pass localized
+  /// strings from the locator to change it.
+  final BackgroundTrackingConfig backgroundConfig;
 
   final _sessionController = StreamController<LiveTrackingSession?>.broadcast();
 
@@ -266,7 +269,7 @@ class LiveLocationTrackingService implements ILiveLocationTrackingService {
             interval: config.intervalSeconds != null
                 ? Duration(seconds: config.intervalSeconds!)
                 : null,
-            background: _backgroundConfig,
+            background: backgroundConfig,
           ),
         )
         .listen(
