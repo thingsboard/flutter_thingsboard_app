@@ -292,7 +292,6 @@ void main() {
       await switching;
       expect(clientService.reInits, [host]);
       verify(firebase.clearApps).called(1);
-      verifyNever(() => firebase.removeApp(name: any(named: 'name')));
     });
 
     // In a build with a fixed server the login page has no region switch, so

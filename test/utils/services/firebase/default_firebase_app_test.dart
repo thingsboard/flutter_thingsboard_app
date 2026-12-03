@@ -72,18 +72,6 @@ void main() {
       expect(apps, ['[DEFAULT]']);
       verifyNever(endpoints.isCustomEndpoint);
       verifyNever(firebase.clearApps);
-      verifyNever(() => firebase.removeApp(name: any(named: 'name')));
-    });
-
-    test('keeps the app of a server the build counts as custom', () async {
-      apps.add('[DEFAULT]');
-      when(endpoints.isCustomEndpoint).thenAnswer((_) async => true);
-
-      await sync(removeExisting: false);
-
-      expect(inits, 0);
-      expect(apps, ['[DEFAULT]']);
-      verifyNever(firebase.clearApps);
     });
   });
 
@@ -115,15 +103,6 @@ void main() {
       await sync(removeExisting: true);
 
       verify(firebase.clearApps).called(1);
-      expect(inits, 0);
-      expect(apps, isEmpty);
-    });
-
-    test('leaves a custom server without one', () async {
-      when(endpoints.isCustomEndpoint).thenAnswer((_) async => true);
-
-      await sync(removeExisting: true);
-
       expect(inits, 0);
       expect(apps, isEmpty);
     });

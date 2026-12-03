@@ -9,9 +9,9 @@ import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
 import 'package:thingsboard_app/utils/services/firebase/i_firebase_service.dart';
 
-/// The Firebase app of the build's own server, which push notifications use.
-/// A build without Firebase configured has none, and that is not an error.
-Future<void> initDefaultFirebaseApp() async {
+/// A build without Firebase configured has no default app, and that is not an
+/// error.
+Future<void> _initDefaultFirebaseApp() async {
   try {
     await getIt<IFirebaseService>().initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -23,14 +23,16 @@ Future<void> initDefaultFirebaseApp() async {
 }
 
 /// Gives the app the Firebase app that belongs to the server it points at:
-/// the default one on a built-in server, none on a custom one.
+/// the default one, which push notifications use, on a built-in server, none
+/// on a custom one. The only place that decides it, at start-up and after
+/// every server change.
 ///
 /// With [removeExisting] the current apps are deleted first, as after a switch
 /// to another server. Without it nothing is removed and an app that is already
 /// there is kept, so a server the build counts as custom keeps the app it has.
 Future<void> syncFirebaseAppWithEndpoint({
   required bool removeExisting,
-  Future<void> Function() init = initDefaultFirebaseApp,
+  Future<void> Function() init = _initDefaultFirebaseApp,
 }) async {
   final firebase = getIt<IFirebaseService>();
   if (removeExisting) {

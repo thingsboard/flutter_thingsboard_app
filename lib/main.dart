@@ -40,7 +40,7 @@ Future<void> main() async {
     );
   }
 
-  await initDefaultFirebaseApp();
+  await syncFirebaseAppWithEndpoint(removeExisting: false);
 
   // Android only: TbFirebaseMessagingService posts a plain notification and
   // this handler replaces it with the icon version. On iOS the system shows

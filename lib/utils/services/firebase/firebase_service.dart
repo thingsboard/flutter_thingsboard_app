@@ -5,15 +5,13 @@
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:thingsboard_app/core/logger/tb_logger.dart';
-import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
 import 'package:thingsboard_app/utils/services/firebase/i_firebase_service.dart';
 
 class FirebaseService implements IFirebaseService {
-  FirebaseService({required this.logger, required this.endpointService});
+  FirebaseService({required this.logger});
 
   final TbLogger logger;
   final _apps = <String>[];
-  final IEndpointService endpointService;
 
   @override
   List<String> get apps => _apps;
@@ -26,13 +24,6 @@ class FirebaseService implements IFirebaseService {
     logger.debug('FirebaseService::initializeApp(name: $name)');
 
     try {
-      if (await endpointService.isCustomEndpoint()) {
-        throw UnimplementedError(
-          'The current limitation is that Firebase can only be '
-          'used with the endpoint with which the app was initially initialized.',
-        );
-      }
-
       final app = await Firebase.initializeApp(options: options, name: name);
       _apps.add(name);
 
@@ -54,17 +45,6 @@ class FirebaseService implements IFirebaseService {
       logger.error('FirebaseService:clearApps $e');
     } finally {
       _apps.clear();
-    }
-  }
-
-  @override
-  Future<void> removeApp({String name = defaultFirebaseAppName}) async {
-    try {
-      await Firebase.app(name).delete();
-    } catch (e) {
-      logger.error('FirebaseService:removeApp $e');
-    } finally {
-      _apps.remove(name);
     }
   }
 }
