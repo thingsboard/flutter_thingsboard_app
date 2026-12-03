@@ -1339,6 +1339,9 @@ class SCa extends S {
   String get phoneIsInvalid => 'El telèfon no és vàlid';
 
   @override
+  String get postalCodeIsInvalid => 'El codi postal no és vàlid';
+
+  @override
   String get addVerificationMethod => 'Afegeix un mètode de verificació';
 
   @override

@@ -1335,6 +1335,9 @@ class SKa extends S {
   String get phoneIsInvalid => 'ტელეფონი არასწორია.';
 
   @override
+  String get postalCodeIsInvalid => 'საფოსტო ინდექსი არასწორია.';
+
+  @override
   String get addVerificationMethod => 'დამოწმების მეთოდის დამატება';
 
   @override

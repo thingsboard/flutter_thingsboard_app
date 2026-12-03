@@ -1324,6 +1324,9 @@ class SVi extends S {
   String get phoneIsInvalid => 'Số điện thoại không hợp lệ';
 
   @override
+  String get postalCodeIsInvalid => 'Mã bưu điện không hợp lệ';
+
+  @override
   String get addVerificationMethod => 'Thêm phương thức xác minh';
 
   @override

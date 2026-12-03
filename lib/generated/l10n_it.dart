@@ -1336,6 +1336,9 @@ class SIt extends S {
   String get phoneIsInvalid => 'Il numero di telefono non è valido';
 
   @override
+  String get postalCodeIsInvalid => 'Il codice postale non è valido';
+
+  @override
   String get addVerificationMethod => 'Aggiungi metodo di verifica';
 
   @override

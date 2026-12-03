@@ -1338,6 +1338,9 @@ class SSl extends S {
   String get phoneIsInvalid => 'Telefon ni veljaven';
 
   @override
+  String get postalCodeIsInvalid => 'Poštna številka ni veljavna';
+
+  @override
   String get addVerificationMethod => 'Dodaj način preverjanja';
 
   @override

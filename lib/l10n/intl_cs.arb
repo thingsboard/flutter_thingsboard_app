@@ -439,6 +439,7 @@
   "queueStats": "Statistiky fronty",
   "phoneIsRequired": "Telefon je povinný.",
   "phoneIsInvalid": "Neplatný telefon.",
+  "postalCodeIsInvalid": "Neplatné PSČ.",
   "addVerificationMethod": "Přidat metodu ověření",
   "imageSavedToGallery": "Uloženo do 'Galerie obrázků' platformy",
   "failedToSaveImage": "Nepodařilo se uložit obrázek",

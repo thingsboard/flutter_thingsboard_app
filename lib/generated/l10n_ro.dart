@@ -1342,6 +1342,9 @@ class SRo extends S {
   String get phoneIsInvalid => 'Telefon nevalid.';
 
   @override
+  String get postalCodeIsInvalid => 'Cod poștal nevalid.';
+
+  @override
   String get addVerificationMethod => 'Adaugă o metodă de verificare';
 
   @override

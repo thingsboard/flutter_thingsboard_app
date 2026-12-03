@@ -439,6 +439,7 @@
   "queueStats": "Στατιστικά ουράς",
   "phoneIsRequired": "Απαιτείται τηλέφωνο",
   "phoneIsInvalid": "Μη έγκυρο τηλέφωνο",
+  "postalCodeIsInvalid": "Μη έγκυρος ταχυδρομικός κώδικας",
   "addVerificationMethod": "Προσθήκη μεθόδου επαλήθευσης",
   "imageSavedToGallery": "Αποθηκεύτηκε στη «Συλλογή εικόνων» της πλατφόρμας",
   "failedToSaveImage": "Αποτυχία αποθήκευσης εικόνας",

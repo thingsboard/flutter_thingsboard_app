@@ -439,6 +439,7 @@
   "queueStats": "Kuyruk istatistikleri",
   "phoneIsRequired": "Telefon gereklidir.",
   "phoneIsInvalid": "Telefon geçersiz.",
+  "postalCodeIsInvalid": "Posta kodu geçersiz.",
   "addVerificationMethod": "Doğrulama yöntemi ekle",
   "imageSavedToGallery": "Platformun 'Görsel Galerisi'ne kaydedildi",
   "failedToSaveImage": "Görsel kaydedilemedi",

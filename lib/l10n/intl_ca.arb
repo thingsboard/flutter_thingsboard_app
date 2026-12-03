@@ -439,6 +439,7 @@
   "queueStats": "Estadístiques de la cua",
   "phoneIsRequired": "El telèfon és obligatori",
   "phoneIsInvalid": "El telèfon no és vàlid",
+  "postalCodeIsInvalid": "El codi postal no és vàlid",
   "addVerificationMethod": "Afegeix un mètode de verificació",
   "imageSavedToGallery": "S'ha desat a la 'Galeria d'imatges' de la plataforma",
   "failedToSaveImage": "No s'ha pogut desar la imatge",

@@ -439,6 +439,7 @@
   "queueStats": "Statistici ale cozii",
   "phoneIsRequired": "Telefonul este obligatoriu.",
   "phoneIsInvalid": "Telefon nevalid.",
+  "postalCodeIsInvalid": "Cod poștal nevalid.",
   "addVerificationMethod": "Adaugă o metodă de verificare",
   "imageSavedToGallery": "Salvat în „Galerie de imagini” din platformă",
   "failedToSaveImage": "Salvarea imaginii a eșuat",

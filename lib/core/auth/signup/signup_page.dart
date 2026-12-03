@@ -3,14 +3,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_country_selector/flutter_country_selector.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reactive_forms/reactive_forms.dart';
+import 'package:reactive_phone_form_field/reactive_phone_form_field.dart';
 import 'package:recaptcha_enterprise_flutter/recaptcha.dart';
 import 'package:recaptcha_enterprise_flutter/recaptcha_action.dart';
 import 'package:recaptcha_enterprise_flutter/recaptcha_client.dart';
@@ -18,6 +21,7 @@ import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/login_routes.dart';
 import 'package:thingsboard_app/core/auth/login/provider/oauth_provider.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/login_page_background.dart';
+import 'package:thingsboard_app/core/auth/signup/postal_code_validator.dart';
 import 'package:thingsboard_app/core/auth/signup/provider/signup_provider.dart';
 import 'package:thingsboard_app/core/auth/signup/signup_field_widget.dart';
 import 'package:thingsboard_app/core/logger/tb_logger.dart';
@@ -81,35 +85,31 @@ class _SignUpPageContent extends HookConsumerWidget {
     final selfRegistrationParams = loginMobileInfo.selfRegistrationParams;
     final signUpFields = selfRegistrationParams?.fields?.toList() ?? [];
     final form = useMemoized(
-      () => FormGroup(
-        {
-          if (selfRegistrationParams?.showPrivacyPolicy ?? false)
-            "privacyPolicy": FormControl<bool>(
-              validators: [Validators.requiredTrue],
-            ),
-          if (selfRegistrationParams?.showTermsOfUse ?? false)
-            "termsOfUse": FormControl<bool>(
-              validators: [Validators.requiredTrue],
-            ),
-          "recaptcha": FormControl<bool>(validators: [Validators.requiredTrue]),
-          ...Map<String, AbstractControl>.fromEntries(
-            signUpFields.map((e) {
-              return MapEntry(
-                e.id.name,
-                FormControl(validators: signUpFieldValidators(e)),
-              );
-            }),
+      () => FormGroup({
+        if (selfRegistrationParams?.showPrivacyPolicy ?? false)
+          "privacyPolicy": FormControl<bool>(
+            validators: [Validators.requiredTrue],
           ),
-        },
-        validators: [
-          if (signUpFields.any((f) => f.id == SignUpFieldId.REPEAT_PASSWORD))
-            Validators.mustMatch(
-              SignUpFieldId.PASSWORD.name,
-              SignUpFieldId.REPEAT_PASSWORD.name,
-            ),
-        ],
-      ),
+        if (selfRegistrationParams?.showTermsOfUse ?? false)
+          "termsOfUse": FormControl<bool>(
+            validators: [Validators.requiredTrue],
+          ),
+        "recaptcha": FormControl<bool>(validators: [Validators.requiredTrue]),
+        ...Map<String, AbstractControl>.fromEntries(
+          signUpFields.map((e) {
+            return MapEntry(e.id.name, signUpFieldControl(e));
+          }),
+        ),
+      }, validators: signUpFormValidators(signUpFields)),
     );
+    final phoneController = useMemoized(() => PhoneController());
+    useEffect(() {
+      final link = phoneFollowsCountry(form, phoneController);
+      return () {
+        link?.cancel();
+        phoneController.dispose();
+      };
+    }, []);
     if (selfRegistrationParams == null) {
       return const Scaffold(
         body: Center(child: Text('Self registration is not available')),
@@ -227,6 +227,7 @@ class _SignUpPageContent extends HookConsumerWidget {
                                   return SingUpFieldWidget(
                                     field: signUpFields[index],
                                     obscureText: passwordFiled,
+                                    phoneController: phoneController,
                                   );
                                 },
                                 separatorBuilder: (_, _) =>
@@ -464,12 +465,11 @@ Future<void> _signUp(
   FocusScope.of(context).unfocus();
   if (form.valid) {
     final formValue = form.value;
-    final fields = Map<SignUpFieldId, String>.fromEntries(
-      signUpFields
-          .where((e) => e.id != SignUpFieldId.unknownDefaultOpenApi)
-          .map((e) => MapEntry(e.id, '${formValue[e.id.name]}'))
-          .where((e) => e.value != 'null'),
-    );
+    final fields = <SignUpFieldId, String>{
+      for (final field in signUpFields)
+        if (field.id != SignUpFieldId.unknownDefaultOpenApi)
+          field.id: ?signUpFieldValue(formValue[field.id.name]),
+    };
 
     final signUpRequest = await ref
         .read(signupProvider.notifier)
@@ -510,14 +510,79 @@ Future<void> _signUp(
   }
 }
 
+const _emptyPhone = PhoneNumber(isoCode: IsoCode.US, nsn: '');
+
+@visibleForTesting
+AbstractControl<dynamic> signUpFieldControl(SignUpField field) =>
+    switch (field.id) {
+      SignUpFieldId.COUNTRY => FormControl<IsoCode>(
+        validators: signUpFieldValidators(field),
+      ),
+      SignUpFieldId.PHONE => FormControl<PhoneNumber>(
+        value: _emptyPhone,
+        validators: signUpFieldValidators(field),
+      ),
+      _ => FormControl(validators: signUpFieldValidators(field)),
+    };
+
 @visibleForTesting
 List<Validator<dynamic>> signUpFieldValidators(SignUpField field) => [
-  if (field.required_ ?? false) Validators.required,
+  if (field.required_ ?? false)
+    if (field.id == SignUpFieldId.PHONE)
+      PhoneValidators.required
+    else
+      Validators.required,
   if (field.id == SignUpFieldId.EMAIL) Validators.email,
+  if (field.id == SignUpFieldId.PHONE) PhoneValidators.valid,
   if (field.id == SignUpFieldId.PASSWORD ||
       field.id == SignUpFieldId.REPEAT_PASSWORD)
     Validators.minLength(6),
 ];
+
+@visibleForTesting
+List<Validator<dynamic>> signUpFormValidators(List<SignUpField> fields) {
+  bool has(SignUpFieldId id) => fields.any((f) => f.id == id);
+  return [
+    if (has(SignUpFieldId.REPEAT_PASSWORD))
+      Validators.mustMatch(
+        SignUpFieldId.PASSWORD.name,
+        SignUpFieldId.REPEAT_PASSWORD.name,
+      ),
+    if (has(SignUpFieldId.COUNTRY) && has(SignUpFieldId.ZIP))
+      PostalCodeValidator(SignUpFieldId.COUNTRY.name, SignUpFieldId.ZIP.name),
+  ];
+}
+
+/// Switches an empty phone to the dial code of the country picked in the
+/// country field, as the web UI does. Null when the form lacks either field.
+@visibleForTesting
+StreamSubscription<Object?>? phoneFollowsCountry(
+  FormGroup form,
+  PhoneController phone,
+) {
+  if (!form.contains(SignUpFieldId.COUNTRY.name) ||
+      !form.contains(SignUpFieldId.PHONE.name)) {
+    return null;
+  }
+  return form.control(SignUpFieldId.COUNTRY.name).valueChanges.listen((
+    isoCode,
+  ) {
+    if (isoCode is IsoCode && phone.value.nsn.isEmpty) {
+      phone.value = PhoneNumber(isoCode: isoCode, nsn: '');
+    }
+  });
+}
+
+/// The text the server gets for a field value: a country by its English
+/// name, a phone in E.164 format, null for an empty value.
+@visibleForTesting
+String? signUpFieldValue(Object? value) => switch (value) {
+  null => null,
+  final IsoCode isoCode => CountrySelectorLocalizationEn().countryName(isoCode),
+  final PhoneNumber phone =>
+    phone.nsn.trim().isEmpty ? null : phone.international,
+  _ => '$value',
+};
 
 Future<void> _promptToResendEmailVerification(
   BuildContext context,
