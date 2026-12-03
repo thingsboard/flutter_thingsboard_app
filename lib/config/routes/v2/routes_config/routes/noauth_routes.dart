@@ -5,10 +5,10 @@
 
 import 'package:go_router/go_router.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/auth/noauth/data/model/switch_endpoint_args.dart';
 import 'package:thingsboard_app/core/auth/noauth/presentation/view/switch_endpoint_noauth_view.dart';
 
-const noAuthPath = '/api/noauth/qr';
 // NoAuth routes
 final List<GoRoute> noAuthRoutes = [
   GoRoute(

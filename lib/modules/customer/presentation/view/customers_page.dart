@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/customer/presentation/widgets/customers_list.dart';
@@ -43,7 +44,7 @@ class _CustomersPageState extends State<CustomersPage> {
             onPressed: () {
               // translate-me-ignore-next-line
               getIt<ThingsboardAppRouter>().navigateTo(
-                '/customers?search=true',
+                '${CustomerRoutes.customers}?search=true',
               );
             },
           ),

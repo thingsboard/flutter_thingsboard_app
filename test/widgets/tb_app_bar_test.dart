@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/modules/main/domain/models/navigation_item_data.dart';
 import 'package:thingsboard_app/modules/main/domain/models/navigation_state.dart';
-import 'package:thingsboard_app/modules/main/presentation/providers/navigation_helper.dart';
 import 'package:thingsboard_app/modules/main/presentation/providers/navigation_provider.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 
@@ -26,7 +26,7 @@ const _customers = NavigationItemData(
 const _more = NavigationItemData(
   title: 'More',
   icon: Icons.menu,
-  path: morePath,
+  path: MoreRoutes.more,
 );
 
 /// Portrait: Customers is one of the pages behind More.
@@ -52,7 +52,7 @@ Future<void> _pump(WidgetTester tester, String location) async {
           routes: [
             GoRoute(path: '/home', builder: (_, _) => page('Home')),
             GoRoute(path: '/customers', builder: (_, _) => page('Customers')),
-            GoRoute(path: morePath, builder: (_, _) => page('More')),
+            GoRoute(path: MoreRoutes.more, builder: (_, _) => page('More')),
           ],
         ),
       ),

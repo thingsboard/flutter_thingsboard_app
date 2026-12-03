@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/logger/tb_logger.dart';
 import 'package:thingsboard_app/locator.dart';
 
@@ -98,7 +99,7 @@ class DashboardController {
   Future<void> tryLocalNavigation(String? path, {required bool? home}) async {
     log.debug('tryLocalNavigation($path)');
 
-    if (path != null && path != '/home') {
+    if (path != null && path != HomeRoutes.home) {
       final parts = path
           .split('/')
           .where((e) => e.isNotEmpty && e != 'entities')
@@ -129,7 +130,7 @@ class DashboardController {
         } else if (firstPart != 'dashboard') {
           var targetPath = '/$firstPart';
           if (firstPart == 'devices' && home == true) {
-            targetPath = '/devicesPage';
+            targetPath = DeviceRoutes.devicesPage;
           }
 
           await getIt<ThingsboardAppRouter>().navigateTo(targetPath);

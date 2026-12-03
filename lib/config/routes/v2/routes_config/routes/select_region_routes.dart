@@ -4,14 +4,10 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/select_region/choose_region_screen.dart';
 import 'package:thingsboard_app/core/select_region/model/region.dart';
 import 'package:thingsboard_app/core/select_region/select_region_screen.dart';
-
-abstract final class SelectRegionRoutes {
-  static const selectRegion = '/selectRegion';
-  static const chooseRegion = '/chooseRegion';
-}
 
 final selectRegionRoutes = [
   GoRoute(

@@ -4,11 +4,8 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/utils/ui/qr_code_scanner/qr_code_scanner.dart';
-
-class UiUtilsRoutes {
-  static const qrCodeScan = '/qrCodeScan';
-}
 
 // UI utility routes
 final uiUtilsRoutes = [

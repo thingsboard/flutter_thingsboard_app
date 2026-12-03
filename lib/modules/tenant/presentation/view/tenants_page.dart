@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/tenant/presentation/widgets/tenants_list.dart';
@@ -42,7 +43,9 @@ class _TenantsPageState extends State<TenantsPage> {
             icon: const Icon(Icons.search),
             onPressed: () {
               // translate-me-ignore-next-line
-              getIt<ThingsboardAppRouter>().navigateTo('/tenants?search=true');
+              getIt<ThingsboardAppRouter>().navigateTo(
+                '${TenantRoutes.tenants}?search=true',
+              );
             },
           ),
         ],

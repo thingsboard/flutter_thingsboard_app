@@ -4,6 +4,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/modules/main/domain/models/navigation_item_data.dart';
@@ -11,10 +12,6 @@ import 'package:thingsboard_app/thingsboard_client_extensions.dart';
 import 'package:thingsboard_app/utils/services/layouts/pages_layout.dart';
 import 'package:thingsboard_app/utils/ui/material_icons.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
-
-/// Paths of the More and Profile items the app adds to the bottom bar.
-const morePath = '/more';
-const fullScreenProfile = '/profile?fullscreen=true';
 
 class NavigationHelper {
   /// A title set in the bundle layout wins over the localized default, so an
@@ -25,8 +22,8 @@ class NavigationHelper {
   ) {
     if (item.label case final label?) return label;
     final s = S.of(context);
-    if (item.path == morePath) return s.more;
-    if (item.path == fullScreenProfile) return s.profile;
+    if (item.path == MoreRoutes.more) return s.more;
+    if (item.path == ProfileRoutes.fullscreenProfile) return s.profile;
     // Exhaustive over Pages, so a new built-in page fails to compile until it
     // gets a localized title here.
     return switch (Pages.values.asNameMap()[item.id]) {
@@ -235,33 +232,33 @@ class NavigationHelper {
   static String getPath(PageLayout pageLayout) {
     switch (pageLayout.id) {
       case Pages.home:
-        return '/home';
+        return HomeRoutes.home;
       case Pages.alarms:
-        return '/alarms';
+        return AlarmRoutes.alarms;
       case Pages.devices:
-        return '/devices';
+        return DeviceRoutes.devices;
       case Pages.customers:
-        return '/customers';
+        return CustomerRoutes.customers;
       case Pages.assets:
-        return '/assets';
+        return AssetRoutes.assets;
       case Pages.audit_logs:
-        return '/auditLogs';
+        return AuditLogRoutes.auditLogs;
       case Pages.notifications:
-        return '/notifications';
+        return NotificationRoutes.notifications;
       case Pages.device_list:
-        return '/deviceList';
+        return DeviceRoutes.deviceList;
       case Pages.dashboards:
-        return '/dashboards';
+        return DashboardRoutes.dashboards;
       case Pages.live_location_tracking:
-        return '/liveTracking';
+        return LocationTrackingRoutes.liveTracking;
       case Pages.undefined:
       case null:
         if (pageLayout.url != null) {
-          return '/url/${Uri.encodeComponent(pageLayout.url!)}';
+          return '${UrlRoutes.url}/${Uri.encodeComponent(pageLayout.url!)}';
         } else if (pageLayout.dashboardId != null) {
-          return '/dashboard/${pageLayout.dashboardId}';
-        } else if (pageLayout.path?.startsWith('/url/') == true) {
-          return '/url/${Uri.encodeComponent(pageLayout.path!.split('/url/').last)}';
+          return '${DashboardRoutes.dashboard}/${pageLayout.dashboardId}';
+        } else if (pageLayout.path?.startsWith('${UrlRoutes.url}/') == true) {
+          return '${UrlRoutes.url}/${Uri.encodeComponent(pageLayout.path!.split('${UrlRoutes.url}/').last)}';
         }
 
         return pageLayout.path ?? '/error';
