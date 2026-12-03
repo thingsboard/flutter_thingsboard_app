@@ -12,7 +12,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  thingsboard_client: ^5.0.0
+  thingsboard_client: ^5.1.0
   dio: ^5.11.1
   # Models of thingsboard_client: BuiltList, JsonObject.
   built_collection: ^5.1.1

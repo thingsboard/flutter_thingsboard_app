@@ -108,7 +108,7 @@ WhiteLabelingParams _loginToWlParams(LoginWhiteLabelingParams p) =>
 class Wl extends _$Wl {
   // Read the live client on every access: a QR-code login re-creates the
   // client (ITbClientService.reInit), so an instance captured at build time
-  // would keep the pre-login token state and fail with 'Unauthorized!'.
+  // would keep the pre-login token state and fail with MissingTokenError.
   ThingsboardClient get _tbClient => getIt<ITbClientService>().client;
   late ProviderSubscription<LoginState> _subscription;
   late AppLifecycleListener _lifecycleListener;
