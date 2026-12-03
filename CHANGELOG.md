@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-### Changed
+### Fixed
 
-- iOS: the app uses the UIScene life cycle, which iOS 27 requires of apps built with Xcode 27 (iOS 27 SDK); without it such builds closed at launch. `url_launcher_ios` (6.4.2) and `image_picker_ios` (0.8.13+16) are updated for it.
+- iOS: builds made with Xcode 27 (iOS 27 SDK) no longer close at launch on iOS 27. The app now uses the UIScene life cycle, which iOS 27 requires of such builds. `url_launcher_ios` (6.4.2) and `image_picker_ios` (0.8.13+16) are updated for it.
 
 ## 2.0.0 (2026-11-25)
 
