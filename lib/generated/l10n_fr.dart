@@ -1336,6 +1336,9 @@ class SFr extends S {
   String get phoneIsInvalid => 'Le numéro de téléphone est invalide';
 
   @override
+  String get postalCodeIsInvalid => 'Le code postal est invalide';
+
+  @override
   String get addVerificationMethod => 'Ajouter une méthode de vérification';
 
   @override

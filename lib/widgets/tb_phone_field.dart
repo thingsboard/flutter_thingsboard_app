@@ -8,13 +8,25 @@ import 'package:reactive_phone_form_field/reactive_phone_form_field.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 
-/// The phone number field of the form control `phone`; the country is picked
-/// separately, so only its dial code shows.
+/// The phone number field of the form control [formControlName].
+///
+/// Unless [isCountrySelectionEnabled], the country is picked separately and
+/// only its dial code shows; otherwise its flag opens a country list.
 class TbPhoneField extends StatelessWidget {
-  const TbPhoneField({required this.controller, this.border, super.key});
+  const TbPhoneField({
+    required this.controller,
+    this.border,
+    this.formControlName = 'phone',
+    this.label,
+    this.isCountrySelectionEnabled = false,
+    super.key,
+  });
 
   final PhoneController controller;
   final InputBorder? border;
+  final String formControlName;
+  final String? label;
+  final bool isCountrySelectionEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -25,13 +37,16 @@ class TbPhoneField extends StatelessWidget {
       textDirection: TextDirection.ltr,
       child: ReactivePhoneFormField<PhoneNumber>(
         controller: controller,
-        countryButtonStyle: const CountryButtonStyle(
+        countryButtonStyle: CountryButtonStyle(
           textStyle: TbTextStyles.bodyLarge,
-          showFlag: false,
-          showDropdownIcon: false,
+          showFlag: isCountrySelectionEnabled,
+          showDropdownIcon: isCountrySelectionEnabled,
         ),
+        countrySelectorNavigator:
+            const CountrySelectorNavigator.draggableBottomSheet(),
         style: TbTextStyles.bodyLarge,
         decoration: InputDecoration(
+          labelText: label,
           hintText: S.of(context).phone,
           isDense: true,
           border: border,
@@ -39,6 +54,7 @@ class TbPhoneField extends StatelessWidget {
             textDirection: direction,
             child: Align(
               alignment: AlignmentDirectional.centerStart,
+              heightFactor: 1,
               // A helper widget does not get the theme's helper style.
               child: Text(
                 S.of(context).phoneNumberHelperText,
@@ -47,11 +63,11 @@ class TbPhoneField extends StatelessWidget {
             ),
           ),
         ),
-        formControlName: 'phone',
+        formControlName: formControlName,
         valueAccessor: PhoneNumberValueAccessor(),
         autofillHints: const [AutofillHints.telephoneNumberNational],
         isCountryButtonPersistent: true,
-        isCountrySelectionEnabled: false,
+        isCountrySelectionEnabled: isCountrySelectionEnabled,
       ),
     );
   }

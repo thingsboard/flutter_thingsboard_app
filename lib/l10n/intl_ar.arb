@@ -439,6 +439,7 @@
   "queueStats": "إحصائيات الطابور",
   "phoneIsRequired": "الهاتف مطلوب",
   "phoneIsInvalid": "الهاتف غير صالح",
+  "postalCodeIsInvalid": "الرمز البريدي غير صالح",
   "addVerificationMethod": "إضافة طريقة تحقق",
   "imageSavedToGallery": "تم الحفظ في \"معرض الصور\" بالمنصة",
   "failedToSaveImage": "فشل حفظ الصورة",

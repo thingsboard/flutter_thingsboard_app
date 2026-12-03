@@ -419,6 +419,7 @@
   "queueStats": "Số liệu thống kê hàng đợi",
   "phoneIsRequired": "Vui lòng nhập số điện thoại",
   "phoneIsInvalid": "Số điện thoại không hợp lệ",
+  "postalCodeIsInvalid": "Mã bưu điện không hợp lệ",
   "addVerificationMethod": "Thêm phương thức xác minh",
   "actionTypeAddedToEntityGroup": "Đã thêm vào nhóm thực thể",
   "actionTypeChangeOwner": "Đã thay đổi chủ sở hữu",

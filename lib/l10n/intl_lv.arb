@@ -439,6 +439,7 @@
   "queueStats": "Rindas statistika",
   "phoneIsRequired": "Tālrunis ir nepieciešams",
   "phoneIsInvalid": "Tālrunis nav derīgs",
+  "postalCodeIsInvalid": "Pasta indekss nav derīgs",
   "addVerificationMethod": "Pievienot apstiprināšanas metodi",
   "imageSavedToGallery": "Saglabāts platformas mapē 'Attēlu galerija'",
   "failedToSaveImage": "Neizdevās saglabāt attēlu",

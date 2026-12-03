@@ -439,6 +439,7 @@
   "queueStats": "Estadísticas de cola",
   "phoneIsRequired": "Se requiere el teléfono",
   "phoneIsInvalid": "El teléfono no es válido",
+  "postalCodeIsInvalid": "El código postal no es válido",
   "addVerificationMethod": "Agregar método de verificación",
   "imageSavedToGallery": "Guardado en la 'Galería de imágenes' de la plataforma",
   "failedToSaveImage": "No se pudo guardar la imagen",

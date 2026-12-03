@@ -1327,6 +1327,9 @@ class SLv extends S {
   String get phoneIsInvalid => 'Tālrunis nav derīgs';
 
   @override
+  String get postalCodeIsInvalid => 'Pasta indekss nav derīgs';
+
+  @override
   String get addVerificationMethod => 'Pievienot apstiprināšanas metodi';
 
   @override

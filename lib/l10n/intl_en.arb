@@ -439,6 +439,7 @@
   "queueStats": "Queue stats",
   "phoneIsRequired": "Phone is required",
   "phoneIsInvalid": "Phone is invalid",
+  "postalCodeIsInvalid": "Postal code is invalid",
   "addVerificationMethod": "Add verification method",
   "imageSavedToGallery": "Saved to platform 'Image gallery'",
   "failedToSaveImage": "Failed to save image",

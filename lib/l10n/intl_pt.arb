@@ -439,6 +439,7 @@
   "queueStats": "Estatísticas da fila",
   "phoneIsRequired": "O telefone é obrigatório",
   "phoneIsInvalid": "O telefone é inválido",
+  "postalCodeIsInvalid": "O código postal é inválido",
   "addVerificationMethod": "Adicionar método de verificação",
   "imageSavedToGallery": "Salvo na 'Galeria de imagens' da plataforma",
   "failedToSaveImage": "Falha ao salvar a imagem",

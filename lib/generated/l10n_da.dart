@@ -1328,6 +1328,9 @@ class SDa extends S {
   String get phoneIsInvalid => 'Telefonnummer er ugyldigt';
 
   @override
+  String get postalCodeIsInvalid => 'Postnummeret er ugyldigt';
+
+  @override
   String get addVerificationMethod => 'Tilføj verifikationsmetode';
 
   @override

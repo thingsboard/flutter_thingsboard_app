@@ -1327,6 +1327,9 @@ class SEn extends S {
   String get phoneIsInvalid => 'Phone is invalid';
 
   @override
+  String get postalCodeIsInvalid => 'Postal code is invalid';
+
+  @override
   String get addVerificationMethod => 'Add verification method';
 
   @override

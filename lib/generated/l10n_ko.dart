@@ -1305,6 +1305,9 @@ class SKo extends S {
   String get phoneIsInvalid => '전화번호가 유효하지 않습니다.';
 
   @override
+  String get postalCodeIsInvalid => '우편 번호가 유효하지 않습니다.';
+
+  @override
   String get addVerificationMethod => '확인 방법 추가';
 
   @override

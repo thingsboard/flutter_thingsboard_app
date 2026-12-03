@@ -439,6 +439,7 @@
   "queueStats": "キュー統計",
   "phoneIsRequired": "電話番号は必須です。",
   "phoneIsInvalid": "電話番号が無効です。",
+  "postalCodeIsInvalid": "郵便番号が無効です。",
   "addVerificationMethod": "認証方法を追加",
   "imageSavedToGallery": "プラットフォームの「画像ギャラリー」に保存しました",
   "failedToSaveImage": "画像の保存に失敗しました",

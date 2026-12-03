@@ -1304,6 +1304,9 @@ class SJa extends S {
   String get phoneIsInvalid => '電話番号が無効です。';
 
   @override
+  String get postalCodeIsInvalid => '郵便番号が無効です。';
+
+  @override
   String get addVerificationMethod => '認証方法を追加';
 
   @override

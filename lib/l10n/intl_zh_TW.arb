@@ -439,6 +439,7 @@
   "queueStats": "佇列統計",
   "phoneIsRequired": "電話為必填項。",
   "phoneIsInvalid": "電話無效。",
+  "postalCodeIsInvalid": "郵遞區號無效。",
   "addVerificationMethod": "新增驗證方式",
   "imageSavedToGallery": "已儲存至平台「圖片庫」。",
   "failedToSaveImage": "儲存圖片失敗。",

@@ -1339,6 +1339,9 @@ class SAr extends S {
   String get phoneIsInvalid => 'الهاتف غير صالح';
 
   @override
+  String get postalCodeIsInvalid => 'الرمز البريدي غير صالح';
+
+  @override
   String get addVerificationMethod => 'إضافة طريقة تحقق';
 
   @override

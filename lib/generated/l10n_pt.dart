@@ -1337,6 +1337,9 @@ class SPt extends S {
   String get phoneIsInvalid => 'O telefone é inválido';
 
   @override
+  String get postalCodeIsInvalid => 'O código postal é inválido';
+
+  @override
   String get addVerificationMethod => 'Adicionar método de verificação';
 
   @override

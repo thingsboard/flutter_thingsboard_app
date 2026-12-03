@@ -1338,6 +1338,9 @@ class SCs extends S {
   String get phoneIsInvalid => 'Neplatný telefon.';
 
   @override
+  String get postalCodeIsInvalid => 'Neplatné PSČ.';
+
+  @override
   String get addVerificationMethod => 'Přidat metodu ověření';
 
   @override

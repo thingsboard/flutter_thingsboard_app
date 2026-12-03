@@ -2466,6 +2466,12 @@ abstract class S {
   /// **'Phone is invalid'**
   String get phoneIsInvalid;
 
+  /// No description provided for @postalCodeIsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal code is invalid'**
+  String get postalCodeIsInvalid;
+
   /// No description provided for @addVerificationMethod.
   ///
   /// In en, this message translates to:

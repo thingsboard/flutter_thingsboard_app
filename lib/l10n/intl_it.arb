@@ -439,6 +439,7 @@
   "queueStats": "Statistiche coda",
   "phoneIsRequired": "Il telefono è obbligatorio",
   "phoneIsInvalid": "Il numero di telefono non è valido",
+  "postalCodeIsInvalid": "Il codice postale non è valido",
   "addVerificationMethod": "Aggiungi metodo di verifica",
   "imageSavedToGallery": "Salvato nella 'Galleria immagini' della piattaforma",
   "failedToSaveImage": "Impossibile salvare l'immagine",

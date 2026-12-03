@@ -4,7 +4,11 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:reactive_phone_form_field/reactive_phone_form_field.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/text_field.dart';
+import 'package:thingsboard_app/widgets/tb_country_picker.dart';
+import 'package:thingsboard_app/widgets/tb_drop_down_text_field.dart';
+import 'package:thingsboard_app/widgets/tb_phone_field.dart';
 import 'package:thingsboard_client/thingsboard_client.dart'
     show SignUpField, SignUpFieldId;
 
@@ -13,6 +17,7 @@ class SingUpFieldWidget extends StatelessWidget {
     required this.field,
     this.suffixIcon,
     this.obscureText = false,
+    this.phoneController,
     super.key,
   });
 
@@ -20,10 +25,31 @@ class SingUpFieldWidget extends StatelessWidget {
   final Widget? suffixIcon;
   final bool obscureText;
 
+  /// Drives the [SignUpFieldId.PHONE] field.
+  final PhoneController? phoneController;
+
   @override
   Widget build(BuildContext context) {
     if (field.id == SignUpFieldId.unknownDefaultOpenApi) {
       return const SizedBox.shrink();
+    }
+    if (field.id == SignUpFieldId.COUNTRY) {
+      return TbDropDownTextField<IsoCode>(
+        formControlName: field.id.name,
+        label: _requiredLabel(),
+        selectedItemBuilder: (value) => countryDisplayName(context, value),
+        bottomSheetBuilder: (_, _) => const TbCountryPicker(),
+      );
+    }
+    final phoneController = this.phoneController;
+    if (field.id == SignUpFieldId.PHONE && phoneController != null) {
+      return TbPhoneField(
+        controller: phoneController,
+        formControlName: field.id.name,
+        label: _requiredLabel(),
+        border: const OutlineInputBorder(),
+        isCountrySelectionEnabled: true,
+      );
     }
 
     return TbTextField(
@@ -95,4 +121,9 @@ class SingUpFieldWidget extends StatelessWidget {
   String labelText(BuildContext context) {
     return field.label;
   }
+
+  /// [TbTextField]'s required mark, which these fields can't read from their
+  /// validators.
+  String _requiredLabel() =>
+      (field.required_ ?? false) ? '${field.label}*' : field.label;
 }

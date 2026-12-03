@@ -439,6 +439,7 @@
   "queueStats": "Statistika čakalne vrste",
   "phoneIsRequired": "Telefon je obvezen",
   "phoneIsInvalid": "Telefon ni veljaven",
+  "postalCodeIsInvalid": "Poštna številka ni veljavna",
   "addVerificationMethod": "Dodaj način preverjanja",
   "imageSavedToGallery": "Shranjeno v »Galerijo slik« platforme",
   "failedToSaveImage": "Slike ni bilo mogoče shraniti",

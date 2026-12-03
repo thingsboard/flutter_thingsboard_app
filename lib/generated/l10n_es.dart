@@ -1338,6 +1338,9 @@ class SEs extends S {
   String get phoneIsInvalid => 'El teléfono no es válido';
 
   @override
+  String get postalCodeIsInvalid => 'El código postal no es válido';
+
+  @override
   String get addVerificationMethod => 'Agregar método de verificación';
 
   @override

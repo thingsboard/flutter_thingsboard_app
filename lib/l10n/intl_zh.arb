@@ -439,6 +439,7 @@
   "queueStats": "队列统计",
   "phoneIsRequired": "电话为必填项。",
   "phoneIsInvalid": "电话无效。",
+  "postalCodeIsInvalid": "邮政编码无效。",
   "addVerificationMethod": "添加验证方式",
   "imageSavedToGallery": "已保存至平台“图片库”。",
   "failedToSaveImage": "保存图片失败。",
