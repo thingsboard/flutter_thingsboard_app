@@ -21,7 +21,12 @@ public class TbWebAuthHandler: NSObject, FlutterPlugin {
             let url = URL(string: (call.arguments as! Dictionary<String, AnyObject>)["url"] as! String)!
             let callbackURLScheme = (call.arguments as! Dictionary<String, AnyObject>)["callbackUrlScheme"] as! String
 
-            var sessionToKeepAlive: Any? = nil // if we do not keep the session alive, it will get closed immediately while showing the dialog
+            guard let provider = registrar?.viewController as? FlutterViewController else {
+                result(FlutterError(code: "FAILED", message: "Failed to acquire root FlutterViewController", details: nil))
+                return
+            }
+
+            var sessionToKeepAlive: ASWebAuthenticationSession? = nil // if we do not keep the session alive, it will get closed immediately while showing the dialog
             let completionHandler = { (url: URL?, err: Error?) in
                 sessionToKeepAlive = nil
 
@@ -39,12 +44,6 @@ public class TbWebAuthHandler: NSObject, FlutterPlugin {
             }
 
             let session = ASWebAuthenticationSession(url: url, callbackURLScheme: callbackURLScheme, completionHandler: completionHandler)
-
-            guard let provider = registrar?.viewController as? FlutterViewController else {
-                result(FlutterError(code: "FAILED", message: "Failed to aquire root FlutterViewController" , details: nil))
-                return
-            }
-
             session.presentationContextProvider = provider
             session.start()
             sessionToKeepAlive = session
