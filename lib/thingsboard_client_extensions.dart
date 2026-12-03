@@ -104,9 +104,7 @@ extension AuthUserExt on AuthUser {
 }
 
 extension UserEmailInfoExt on UserEmailInfo {
-  /// This user as an alarm assignee. The `authority` is always
-  /// [Authority.CUSTOMER_USER] and a missing email becomes empty; the assignee
-  /// UI uses neither.
+  /// This user as the [UserInfo] the assignee UI is built from.
   UserInfo toUserInfo() => _assigneeUserInfo(
     id: id,
     email: email,
@@ -116,9 +114,7 @@ extension UserEmailInfoExt on UserEmailInfo {
 }
 
 extension AlarmAssigneeExt on AlarmAssignee {
-  /// This assignee as a [UserInfo]. The `authority` is always
-  /// [Authority.CUSTOMER_USER] and a missing email becomes empty; the assignee
-  /// UI uses neither.
+  /// This assignee as the [UserInfo] the assignee UI is built from.
   UserInfo toUserInfo() => _assigneeUserInfo(
     id: id,
     email: email,
