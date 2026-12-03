@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:thingsboard_app/core/auth/2FA/confirm/providers/2fa_avalible_providers/two_factor_avalible_providers.dart';
 import 'package:thingsboard_app/core/auth/2FA/confirm/two_factor_authentication_page.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
@@ -19,8 +18,6 @@ import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/test_dependencies.dart';
-
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
 
 /// A sign-in waiting for its second factor.
 class FakeLogin extends Login {

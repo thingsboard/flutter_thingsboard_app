@@ -31,8 +31,6 @@ class FakeLogin extends Login {
   LoginState build() => initial;
 }
 
-class MockDeviceInfo extends Mock implements IDeviceInfoService {}
-
 class MockContext extends Mock implements BuildContext {}
 
 class MockRouteConfiguration extends Mock implements RouteConfiguration {}
@@ -52,7 +50,7 @@ void main() {
     when(() => clientService.unsupportedServer).thenReturn(unsupported);
     getIt
       ..registerSingleton<ITbClientService>(clientService)
-      ..registerSingleton<IDeviceInfoService>(MockDeviceInfo())
+      ..registerSingleton<IDeviceInfoService>(MockDeviceInfoService())
       ..registerSingleton<IOverlayService>(MockOverlayService());
     addTearDown(getIt.reset);
   });

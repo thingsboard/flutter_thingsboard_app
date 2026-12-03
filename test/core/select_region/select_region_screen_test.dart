@@ -26,9 +26,11 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../helpers/fake_wl.dart';
 import '../../helpers/test_dependencies.dart'
-    show MockFirebaseService, MockTbClientService, MockTbLogger;
-
-class MockEndpointService extends Mock implements IEndpointService {}
+    show
+        MockEndpointService,
+        MockFirebaseService,
+        MockTbClientService,
+        MockTbLogger;
 
 class MockRouter extends Mock implements ThingsboardAppRouter {}
 

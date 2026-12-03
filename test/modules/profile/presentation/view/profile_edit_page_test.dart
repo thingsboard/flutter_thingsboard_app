@@ -28,8 +28,6 @@ import '../../../../helpers/test_dependencies.dart';
 
 class MockUserApi extends Mock implements UserControllerApi {}
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 class MockTranslations extends Mock implements ICustomTranslationService {}
 
 class FakeUser extends Fake implements User {}

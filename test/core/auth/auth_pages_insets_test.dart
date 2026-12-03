@@ -29,8 +29,6 @@ import '../../helpers/fake_navigation.dart';
 import '../../helpers/fake_wl.dart';
 import '../../helpers/test_dependencies.dart';
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 class MockSignUpApi extends Mock implements SignUpControllerApi {}
 
 final s = lookupS(const Locale('en'));

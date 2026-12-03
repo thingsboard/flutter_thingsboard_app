@@ -23,8 +23,6 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 import '../../../../helpers/cutout_phone.dart';
 import '../../../../helpers/test_dependencies.dart';
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 class FakeLogin extends Login {
   int logouts = 0;
 

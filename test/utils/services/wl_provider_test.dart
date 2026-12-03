@@ -25,8 +25,6 @@ import '../../helpers/test_dependencies.dart';
 class MockWhiteLabelingControllerApi extends Mock
     implements WhiteLabelingControllerApi {}
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 /// The white-labeling provider only asks the login state whether the user is
 /// fully authenticated; the real notifier would start loading the user.
 class FakeLogin extends Login {

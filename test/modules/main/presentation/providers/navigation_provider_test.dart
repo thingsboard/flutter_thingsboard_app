@@ -6,7 +6,6 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
 import 'package:thingsboard_app/core/auth/login/models/mobile_basic_info.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
@@ -23,8 +22,6 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/test_dependencies.dart';
 import 'navigation_test_utils.dart';
-
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
 
 class FakeLogin extends Login {
   FakeLogin(this.loginState);

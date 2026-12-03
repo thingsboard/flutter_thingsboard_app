@@ -25,8 +25,6 @@ import '../../../../../../helpers/test_dependencies.dart';
 class MockTwoFactorAuthControllerApi extends Mock
     implements TwoFactorAuthControllerApi {}
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 class FakeLogin extends Login {
   int loggedOut = 0;
 

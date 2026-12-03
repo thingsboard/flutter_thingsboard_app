@@ -24,8 +24,6 @@ import '../helpers/test_dependencies.dart';
 class MockWhiteLabelingControllerApi extends Mock
     implements WhiteLabelingControllerApi {}
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 class FakeLogin extends Login {
   @override
   LoginState build() =>

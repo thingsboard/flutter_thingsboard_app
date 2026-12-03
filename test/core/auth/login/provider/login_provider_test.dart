@@ -27,8 +27,6 @@ import '../../../../helpers/test_dependencies.dart';
 
 class MockCommunicationService extends Mock implements ICommunicationService {}
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 class MockLiveLocationTrackingService extends Mock
     implements ILiveLocationTrackingService {}
 

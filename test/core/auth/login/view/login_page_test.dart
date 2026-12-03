@@ -28,10 +28,6 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 import '../../../../helpers/fake_wl.dart';
 import '../../../../helpers/test_dependencies.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
-
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 class MockAuthUser extends Mock implements AuthUser {}
 
 class FakeLogin extends Login {

@@ -21,8 +21,6 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 import '../../../../helpers/fake_navigation.dart';
 import '../../../../helpers/test_dependencies.dart';
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
 class FakeLogin extends Login {
   @override
   LoginState build() => const LoginState(isUserLoaded: false);

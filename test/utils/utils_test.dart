@@ -19,8 +19,6 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 import '../helpers/connection_error.dart';
 import '../helpers/test_dependencies.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
-
 const _endpoint = 'https://tb.example.com:8443';
 const _token = 'access-token';
 
