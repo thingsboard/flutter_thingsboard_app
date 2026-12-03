@@ -24,11 +24,11 @@ class SignUpAgreementPage extends StatefulWidget {
   final SignUpAgreement agreement;
 
   @override
-  State<StatefulWidget> createState() => _SignUpAgreementPageState();
+  State<SignUpAgreementPage> createState() => _SignUpAgreementPageState();
 }
 
 class _SignUpAgreementPageState extends State<SignUpAgreementPage> {
-  late Future<String?> agreementFuture;
+  late Future<String?> _agreementFuture;
 
   @override
   void initState() {
@@ -47,7 +47,7 @@ class _SignUpAgreementPageState extends State<SignUpAgreementPage> {
         platform: platform,
       ),
     };
-    agreementFuture = response.then((r) => r.data);
+    _agreementFuture = response.then((r) => r.data);
   }
 
   @override
@@ -67,7 +67,7 @@ class _SignUpAgreementPageState extends State<SignUpAgreementPage> {
                 padding: const EdgeInsets.all(16),
                 child: SingleChildScrollView(
                   child: FutureBuilder<String?>(
-                    future: agreementFuture,
+                    future: _agreementFuture,
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.done) {
                         if (snapshot.data == null ||

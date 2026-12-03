@@ -108,8 +108,12 @@ class AlarmDetailsDatasource implements IAlarmDetailsDatasource {
           sortOrder: query.pageLink.sortOrder?.direction.name,
         );
     final pd = res.data!;
-    final users = pd.data?.map((e) => e.toUserInfo()).toList() ?? <UserInfo>[];
-    return toPageData(users, pd.totalPages, pd.totalElements, pd.hasNext);
+    return toPageData(
+      pd.data?.map((e) => e.toUserInfo()),
+      pd.totalPages,
+      pd.totalElements,
+      pd.hasNext,
+    );
   }
 
   @override

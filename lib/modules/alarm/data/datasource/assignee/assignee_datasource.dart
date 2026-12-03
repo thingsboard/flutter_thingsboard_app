@@ -26,8 +26,11 @@ class AssigneeDatasource implements IAssigneeDatasource {
       sortOrder: pageKey.sortOrder?.direction.name,
     );
     final page = response.data!;
-    final users =
-        page.data?.map((e) => e.toUserInfo()).toList() ?? <UserInfo>[];
-    return toPageData(users, page.totalPages, page.totalElements, page.hasNext);
+    return toPageData(
+      page.data?.map((e) => e.toUserInfo()),
+      page.totalPages,
+      page.totalElements,
+      page.hasNext,
+    );
   }
 }
