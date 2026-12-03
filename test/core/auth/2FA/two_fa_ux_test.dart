@@ -36,8 +36,6 @@ import '../../../helpers/connection_error.dart';
 import '../../../helpers/cutout_phone.dart';
 import '../../../helpers/test_dependencies.dart';
 
-class MockOverlayService extends Mock implements IOverlayService {}
-
 class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
 
 class MockTwoFaConfigApi extends Mock

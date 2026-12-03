@@ -26,8 +26,6 @@ class MockCustomerApi extends Mock implements CustomerControllerApi {}
 
 class MockTranslations extends Mock implements ICustomTranslationService {}
 
-class MockLoadingService extends Mock implements ILoadingService {}
-
 const _arabic = Locale('ar');
 
 void main() {

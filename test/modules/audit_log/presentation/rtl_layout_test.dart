@@ -21,10 +21,7 @@ import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../helpers/fake_navigation.dart';
-
-class MockLoadingService extends Mock implements ILoadingService {}
-
-class MockOverlayService extends Mock implements IOverlayService {}
+import '../../../helpers/test_dependencies.dart';
 
 final auditLog = AuditLog(
   (b) => b

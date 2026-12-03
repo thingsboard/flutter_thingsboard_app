@@ -15,8 +15,7 @@ import 'package:thingsboard_app/modules/profile/presentation/view/change_passwor
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 
 import '../../../../helpers/fake_navigation.dart';
-
-class MockOverlayService extends Mock implements IOverlayService {}
+import '../../../../helpers/test_dependencies.dart';
 
 void main() {
   late MockOverlayService overlay;

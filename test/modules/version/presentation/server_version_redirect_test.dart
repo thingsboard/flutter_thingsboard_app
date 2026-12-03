@@ -33,8 +33,6 @@ class FakeLogin extends Login {
 
 class MockDeviceInfo extends Mock implements IDeviceInfoService {}
 
-class MockOverlayService extends Mock implements IOverlayService {}
-
 class MockContext extends Mock implements BuildContext {}
 
 class MockRouteConfiguration extends Mock implements RouteConfiguration {}

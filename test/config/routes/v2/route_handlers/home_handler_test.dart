@@ -19,10 +19,7 @@ import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/fake_navigation.dart';
-
-class MockNotificationService extends Mock implements NotificationService {}
-
-class MockOverlayService extends Mock implements IOverlayService {}
+import '../../../../helpers/test_dependencies.dart';
 
 class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
 

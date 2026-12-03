@@ -25,10 +25,6 @@ import '../../../../helpers/test_dependencies.dart';
 
 class MockNotificationApi extends Mock implements NotificationControllerApi {}
 
-class MockNotificationService extends Mock implements NotificationService {}
-
-class MockOverlayService extends Mock implements IOverlayService {}
-
 class MockAuthUser extends Mock implements AuthUser {}
 
 class MockTbStorage extends Mock implements TbStorage {}

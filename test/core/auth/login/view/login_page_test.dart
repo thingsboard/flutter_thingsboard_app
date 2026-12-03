@@ -34,8 +34,6 @@ class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
 
 class MockAuthUser extends Mock implements AuthUser {}
 
-class MockOverlayService extends Mock implements IOverlayService {}
-
 class FakeLogin extends Login {
   @override
   LoginState build() => const LoginState(isUserLoaded: false);

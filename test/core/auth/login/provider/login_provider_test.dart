@@ -22,12 +22,10 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/connection_error.dart';
 import '../../../../helpers/previous_session_mocks.dart'
-    show MockNotificationService, MockWebViewDataService;
+    show MockWebViewDataService;
 import '../../../../helpers/test_dependencies.dart';
 
 class MockCommunicationService extends Mock implements ICommunicationService {}
-
-class MockOverlayService extends Mock implements IOverlayService {}
 
 class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
 

@@ -25,14 +25,11 @@ import 'package:thingsboard_app/utils/services/wl_provider.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/fake_wl.dart';
-
-class MockNotificationService extends Mock implements NotificationService {}
+import '../../../../helpers/test_dependencies.dart';
 
 class MockEndpointService extends Mock implements IEndpointService {}
 
 class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
-class MockOverlayService extends Mock implements IOverlayService {}
 
 class FakeLogin extends Login {
   @override
