@@ -14,8 +14,6 @@ import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_ser
 
 import '../../../helpers/test_dependencies.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
-
 void main() {
   const own = 'https://own.example';
   const outdated = 'https://outdated.example';

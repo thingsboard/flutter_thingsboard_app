@@ -21,10 +21,10 @@ import 'package:thingsboard_app/modules/main/presentation/providers/navigation_p
 import 'package:thingsboard_app/modules/main/presentation/view/navigation_page.dart';
 import 'package:thingsboard_app/modules/notification/application/notification_service.dart';
 
+import '../../../../helpers/test_dependencies.dart';
+
 class MockLiveLocationTrackingService extends Mock
     implements ILiveLocationTrackingService {}
-
-class MockNotificationService extends Mock implements NotificationService {}
 
 /// The real notifier reads the login state; the shell only needs a page whose
 /// path matches the route.

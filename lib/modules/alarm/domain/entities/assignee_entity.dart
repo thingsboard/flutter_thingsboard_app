@@ -33,6 +33,26 @@ class AssigneeEntity extends Equatable {
     );
   }
 
+  /// The users of [page] as assignees, with the same paging.
+  static PageData<AssigneeEntity> pageFromUserInfos(
+    PageData<UserInfo> page, {
+    required UserDetailsUseCase detailsUseCase,
+  }) {
+    return PageData(
+      page.data
+          .map(
+            (info) => AssigneeEntity.fromUserInfo(
+              info,
+              detailsUseCase: detailsUseCase,
+            ),
+          )
+          .toList(),
+      page.totalPages,
+      page.totalElements,
+      page.hasNext,
+    );
+  }
+
   final UserInfo userInfo;
   final String shortName;
   final String displayName;

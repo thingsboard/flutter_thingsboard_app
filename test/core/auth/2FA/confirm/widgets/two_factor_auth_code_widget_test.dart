@@ -23,8 +23,6 @@ import '../../../../../helpers/test_dependencies.dart';
 class MockTwoFactorAuthControllerApi extends Mock
     implements TwoFactorAuthControllerApi {}
 
-class MockOverlayService extends Mock implements IOverlayService {}
-
 const _incorrect = 'Verification code is incorrect';
 
 void main() {
