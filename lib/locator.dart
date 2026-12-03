@@ -109,7 +109,7 @@ Future<void> setUpRootDependencies() async {
     })
     ..registerLazySingleton(() => NotificationService())
     ..registerLazySingleton<IFirebaseService>(
-      () => FirebaseService(logger: getIt(), endpointService: getIt()),
+      () => FirebaseService(logger: getIt()),
     )
     ..registerLazySingleton<ICommunicationService>(
       () => CommunicationService(EventBus()),
