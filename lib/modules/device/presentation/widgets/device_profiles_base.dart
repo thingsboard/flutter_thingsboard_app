@@ -22,8 +22,11 @@ import 'package:thingsboard_app/utils/ui/content_direction.dart';
 import 'package:thingsboard_app/utils/utils.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
+/// Lists the device profiles that have at least one device the user can see.
 mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   final RefreshDeviceCounts refreshDeviceCounts = RefreshDeviceCounts();
+
+  DeviceProfilesPageLinkController get profilePageKeys;
 
   @override
   String title(BuildContext context) => S.of(context).devices(2);
@@ -31,16 +34,38 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   @override
   String noItemsFoundText(BuildContext context) => S.of(context).noDevicesFound;
   final tbClient = getIt<ITbClientService>().client;
+
+  /// Reads server pages from [pageLink] on until one has a profile with
+  /// devices or the server has no more pages.
   @override
   Future<PageData<DeviceProfileInfo>> fetchEntities(
     PageLink pageLink, {
     bool refresh = false,
-  }) {
-    return DeviceProfileCache.getDeviceProfileInfos(
-      tbClient,
-      pageLink,
-      invalidateCache: refresh,
-    );
+  }) async {
+    var serverPageLink = pageLink;
+    var invalidateCache = refresh;
+    while (true) {
+      final page = await DeviceProfileCache.getDeviceProfileInfos(
+        tbClient,
+        serverPageLink,
+        invalidateCache: invalidateCache,
+      );
+      invalidateCache = false;
+      final withDevices = await DeviceProfileCache.withDevices(
+        tbClient,
+        page.data,
+      );
+      if (withDevices.isNotEmpty || !page.hasNext) {
+        profilePageKeys.setLastServerPage(pageLink, serverPageLink.page);
+        return PageData(
+          withDevices,
+          page.totalPages,
+          page.totalElements,
+          page.hasNext,
+        );
+      }
+      serverPageLink = serverPageLink.nextPageLink();
+    }
   }
 
   @override
@@ -76,6 +101,25 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   double? gridChildAspectRatio() {
     return 156 / 200;
   }
+}
+
+/// Page keys for [DeviceProfilesBase]: a page can span several server pages,
+/// so the next page starts after the last server page it read.
+class DeviceProfilesPageLinkController extends PageLinkController {
+  DeviceProfilesPageLinkController({super.pageSize});
+
+  final _lastServerPage = Expando<int>();
+
+  void setLastServerPage(PageLink pageKey, int page) =>
+      _lastServerPage[pageKey] = page;
+
+  @override
+  PageLink nextPageKey(PageLink pageKey) => PageLink(
+    pageKey.pageSize,
+    (_lastServerPage[pageKey] ?? pageKey.page) + 1,
+    pageKey.textSearch,
+    pageKey.sortOrder,
+  );
 }
 
 class RefreshDeviceCounts {

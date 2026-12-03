@@ -4,7 +4,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
-import 'package:thingsboard_app/core/entity/entities_base.dart';
+import 'package:thingsboard_app/modules/device/presentation/widgets/device_profiles_base.dart';
 import 'package:thingsboard_app/modules/device/presentation/widgets/device_profiles_grid.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 
@@ -17,9 +17,7 @@ class DevicesMainPage extends StatefulWidget {
 
 class _DevicesMainPageState extends State<DevicesMainPage>
     with AutomaticKeepAliveClientMixin<DevicesMainPage> {
-  final PageLinkController _pageLinkController = PageLinkController(
-    pageSize: 10,
-  );
+  final _pageLinkController = DeviceProfilesPageLinkController(pageSize: 10);
 
   @override
   bool get wantKeepAlive {

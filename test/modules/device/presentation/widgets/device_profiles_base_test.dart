@@ -9,8 +9,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
+import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/device/data/device_profile/device_profile_cache.dart';
 import 'package:thingsboard_app/modules/device/presentation/widgets/device_profiles_base.dart';
+import 'package:thingsboard_app/modules/device/presentation/widgets/device_profiles_grid.dart';
+import 'package:thingsboard_app/utils/services/custom_translation/i_custom_translation_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/test_dependencies.dart';
@@ -18,6 +21,8 @@ import '../../../../helpers/test_dependencies.dart';
 class MockEntityQueryApi extends Mock implements EntityQueryControllerApi {}
 
 class MockDeviceProfileApi extends Mock implements DeviceProfileControllerApi {}
+
+class MockTranslations extends Mock implements ICustomTranslationService {}
 
 void main() {
   late MockThingsboardClient client;
@@ -135,6 +140,132 @@ void main() {
 
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.text('–'), findsNWidgets(2));
+  });
+
+  group('device profiles without devices', () {
+    late MockDeviceProfileApi profiles;
+    late DeviceProfilesPageLinkController keys;
+    late DeviceProfilesGrid grid;
+
+    setUp(() {
+      profiles = MockDeviceProfileApi();
+      when(() => client.getDeviceProfileControllerApi()).thenReturn(profiles);
+      getIt.registerLazySingleton<ICustomTranslationService>(
+        () => MockTranslations(),
+      );
+      keys = DeviceProfilesPageLinkController(pageSize: 2);
+      grid = DeviceProfilesGrid(keys);
+    });
+
+    /// One list of profile names per server page.
+    void profilePages(List<List<String>> pages) =>
+        when(
+          () => profiles.getDeviceProfileInfos(
+            pageSize: any(named: 'pageSize'),
+            page: any(named: 'page'),
+            textSearch: any(named: 'textSearch'),
+            sortProperty: any(named: 'sortProperty'),
+            sortOrder: any(named: 'sortOrder'),
+          ),
+        ).thenAnswer((invocation) async {
+          final page = invocation.namedArguments[#page] as int;
+          return Response(
+            data: PageDataDeviceProfileInfo(
+              (b) => b
+                ..data.addAll(
+                  pages[page].map(
+                    (name) => DeviceProfileInfo((b) => b..name = name),
+                  ),
+                )
+                ..hasNext = page < pages.length - 1,
+            ),
+            requestOptions: RequestOptions(),
+          );
+        });
+
+    /// Devices per profile name; counting 'Broken' fails.
+    void deviceCounts(Map<String, int> counts) =>
+        when(
+          () => entityQuery.countEntitiesByQuery(
+            entityCountQuery: any(named: 'entityCountQuery'),
+          ),
+        ).thenAnswer((invocation) async {
+          final query =
+              invocation.namedArguments[#entityCountQuery] as EntityCountQuery;
+          final type =
+              (query.entityFilter! as DeviceTypeFilter).deviceTypes!.first;
+          if (type == 'Broken') {
+            throw DioException.connectionError(
+              requestOptions: RequestOptions(),
+              reason: 'offline',
+            );
+          }
+          return Response(
+            data: counts[type] ?? 0,
+            requestOptions: RequestOptions(),
+          );
+        });
+
+    List<String?> names(PageData<DeviceProfileInfo> page) =>
+        page.data.map((profile) => profile.name).toList();
+
+    test('hides device profiles that have no devices', () async {
+      profilePages([
+        ['Thermometer', 'Unused', 'Gateway'],
+      ]);
+      deviceCounts({'Thermometer': 3, 'Gateway': 1});
+
+      final page = await grid.fetchEntities(keys.value.pageKey);
+
+      expect(names(page), ['Thermometer', 'Gateway']);
+      expect(page.hasNext, isFalse);
+    });
+
+    test('keeps a device profile whose device count fails', () async {
+      profilePages([
+        ['Broken', 'Unused'],
+      ]);
+      deviceCounts({});
+
+      final page = await grid.fetchEntities(keys.value.pageKey);
+
+      expect(names(page), ['Broken']);
+    });
+
+    test('ends the list when no device profile has devices', () async {
+      profilePages([
+        ['Unused', 'Spare'],
+        ['Old'],
+      ]);
+      deviceCounts({});
+
+      final page = await grid.fetchEntities(keys.value.pageKey);
+
+      expect(page.data, isEmpty);
+      expect(page.hasNext, isFalse);
+    });
+
+    test(
+      'skips server pages without devices and continues after them',
+      () async {
+        profilePages([
+          ['Unused', 'Spare'],
+          ['Old', 'Thermometer'],
+          ['Gateway'],
+        ]);
+        deviceCounts({'Thermometer': 2, 'Gateway': 5});
+
+        final first = keys.value.pageKey;
+        final firstPage = await grid.fetchEntities(first);
+        expect(names(firstPage), ['Thermometer']);
+        expect(firstPage.hasNext, isTrue);
+
+        final next = keys.nextPageKey(first);
+        expect(next.page, 2);
+        expect(names(await grid.fetchEntities(next)), ['Gateway']);
+        expect(first.page, 0);
+      },
+    );
   });
 
   // Android's largest font size: a clipped count is a layout overflow.
