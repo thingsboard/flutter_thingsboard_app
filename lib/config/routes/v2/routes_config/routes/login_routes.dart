@@ -3,8 +3,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/auth/2FA/confirm/two_factor_authentication_page.dart';
 import 'package:thingsboard_app/core/auth/2FA/setup/two_factor_auth_config_success.dart';
 import 'package:thingsboard_app/core/auth/2FA/setup/two_factor_auth_force_description.dart';
@@ -17,27 +17,6 @@ import 'package:thingsboard_app/modules/version/presentation/view/server_update_
 import 'package:thingsboard_app/modules/version/presentation/view/update_required_page.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
-
-class LoginRoutes {
-  static const login = '/login';
-  static const resetPasswordRequest = '/resetPasswordRequest';
-  static const updateRequired = '/updateRequired';
-  static const serverUpdateRequired = '/serverUpdateRequired';
-  static const mfaConfirm = '/mfaConfirm';
-  static const mfaForce = '/mfaForce';
-  static const mfaForceSuccess = '/mfaForceSuccess';
-  static const mfaConfigure = '/mfaConfigure';
-}
-
-/// Back to the login page: the one under the current page, or a new one when
-/// the page was opened on its own (an app link).
-void backToLogin(BuildContext context) {
-  if (context.canPop()) {
-    context.pop();
-  } else {
-    context.go(LoginRoutes.login);
-  }
-}
 
 // Authentication routes
 final loginRoutes = [

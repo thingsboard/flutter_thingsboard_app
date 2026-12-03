@@ -6,6 +6,7 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 import 'package:thingsboard_app/core/logger/tb_logger.dart';
@@ -112,19 +113,19 @@ class Navigation extends _$Navigation {
     final bool shouldAddProfile =
         _allPages.length < 4 &&
         _allPages.firstWhereOrNull((e) {
-              return e.path.contains(fullScreenProfile);
+              return e.path.contains(ProfileRoutes.fullscreenProfile);
             }) ==
             null;
     final more = shouldAddProfile
         ? const NavigationItemData(
             title: 'Profile',
             icon: Icons.person,
-            path: fullScreenProfile,
+            path: ProfileRoutes.fullscreenProfile,
           )
         : const NavigationItemData(
             title: 'More',
             icon: Icons.menu_outlined,
-            path: morePath,
+            path: MoreRoutes.more,
           );
     NavigationState navState = const NavigationState(
       bottomBarPages: [],

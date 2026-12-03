@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:reactive_phone_form_field/reactive_phone_form_field.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
@@ -492,7 +493,9 @@ class ProfileEditPage extends HookConsumerWidget {
       _setLanguageAndNavigate(
         context,
         localeBeforeEdit,
-        () => context.pushReplacement('/profile/edit'),
+        () => context.pushReplacement(
+          '${ProfileRoutes.profile}${ProfileRoutes.editeProfile}',
+        ),
       );
     }
   }

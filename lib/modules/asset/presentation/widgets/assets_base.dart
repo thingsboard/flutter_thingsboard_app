@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -43,7 +44,9 @@ mixin AssetsBase on EntitiesBase<Asset, PageLink> {
   @override
   void onEntityTap(Asset asset, WidgetRef ref) {
     if (asset.id?.id != null) {
-      getIt<ThingsboardAppRouter>().navigateTo('/asset/${asset.id!.id}');
+      getIt<ThingsboardAppRouter>().navigateTo(
+        '${AssetRoutes.asset}/${asset.id!.id}',
+      );
     }
   }
 

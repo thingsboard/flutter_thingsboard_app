@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -47,7 +48,7 @@ class _DashboardPermissionErrorViewState
                   icon: const Icon(Icons.settings),
                   // translate-me-ignore-next-line
                   onPressed: () => getIt<ThingsboardAppRouter>().navigateTo(
-                    '/profile?fullscreen=true',
+                    ProfileRoutes.fullscreenProfile,
                   ),
                 ),
               ]

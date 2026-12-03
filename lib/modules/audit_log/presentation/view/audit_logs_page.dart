@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/audit_log/presentation/widgets/audit_logs_list.dart';
@@ -45,7 +46,7 @@ class _AuditLogsPageState extends State<AuditLogsPage> {
             onPressed: () {
               // translate-me-ignore-next-line
               getIt<ThingsboardAppRouter>().navigateTo(
-                '/auditLogs?search=true',
+                '${AuditLogRoutes.auditLogs}?search=true',
               );
             },
           ),

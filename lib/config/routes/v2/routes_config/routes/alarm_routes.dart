@@ -4,15 +4,11 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/view/alarm_details_page.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/view/alarms_page.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/view/alarms_search_page.dart';
-
-class AlarmRoutes {
-  static const alarms = '/alarms';
-  static const alarmDetails = '/alarmDetails';
-}
 
 // Alarm management routes
 final alarmRoutes = [

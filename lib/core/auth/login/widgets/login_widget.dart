@@ -10,6 +10,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 import 'package:thingsboard_app/core/auth/login/provider/oauth_provider.dart';
@@ -211,7 +212,7 @@ Future<void> onLoginPressed(
 Future<void> onLoginWithBarcode(BuildContext context) async {
   try {
     final Barcode? barcode = await getIt<ThingsboardAppRouter>().navigateTo(
-      '/qrCodeScan',
+      UiUtilsRoutes.qrCodeScan,
     );
 
     if (barcode != null && barcode.rawValue != null) {
@@ -239,5 +240,5 @@ Future<void> onOauth2ButtonPressed(
 }
 
 Future<void> onForgotPassword(BuildContext context) async {
-  context.push('/login/resetPasswordRequest');
+  context.push('${LoginRoutes.login}${LoginRoutes.resetPasswordRequest}');
 }

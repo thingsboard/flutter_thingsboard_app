@@ -10,6 +10,7 @@ import 'package:firebase_app_installations/firebase_app_installations.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/logger/tb_logger.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/notification/application/i_notifications_local_service.dart';
@@ -429,9 +430,9 @@ class NotificationService {
             final link = (data['link'] ?? data['onClick.link']).toString();
             if (Uri.parse(link).isAbsolute) {
               getIt<ThingsboardAppRouter>().navigateTo(
-                '/url/${Uri.encodeComponent(link)}',
+                '${UrlRoutes.url}/${Uri.encodeComponent(link)}',
               );
-            } else if (link == '/notifications' &&
+            } else if (link == NotificationRoutes.notifications &&
                 !isOnNotificationsScreenAlready) {
               getIt<ThingsboardAppRouter>().navigateTo(link);
             } else {
@@ -441,7 +442,9 @@ class NotificationService {
       }
     } else {
       if (!isOnNotificationsScreenAlready) {
-        getIt<ThingsboardAppRouter>().navigateTo('/notifications');
+        getIt<ThingsboardAppRouter>().navigateTo(
+          NotificationRoutes.notifications,
+        );
       }
     }
   }

@@ -4,30 +4,13 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/auth/signup/email_verification_page.dart';
 import 'package:thingsboard_app/core/auth/signup/email_verified_page.dart';
 import 'package:thingsboard_app/core/auth/signup/privacy_policy.dart';
 import 'package:thingsboard_app/core/auth/signup/signup_page.dart';
 import 'package:thingsboard_app/core/auth/signup/terms_of_use.dart';
 import 'package:thingsboard_app/utils/ui/tb_recaptcha.dart';
-
-abstract final class RegisterRoutes {
-  static const register = '/register';
-  static const reacaptcha = '/tbRecaptcha';
-  static const privacyPolicy = '/privacyPolicy';
-  static const termsOfUse = '/termsOfUse';
-  static const verifyEmail = '/emailVerification';
-  static const emailVerified = '/signup/emailVerified';
-  static const values = {
-    RegisterRoutes.privacyPolicy,
-    RegisterRoutes.reacaptcha,
-    RegisterRoutes.register,
-    RegisterRoutes.termsOfUse,
-    RegisterRoutes.verifyEmail,
-    RegisterRoutes.emailVerified,
-  };
-  static bool isRegisterRoute(String path) => values.contains(path);
-}
 
 final registerRoutes = [
   GoRoute(

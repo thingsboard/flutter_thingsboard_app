@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/asset/presentation/widgets/assets_list.dart';
@@ -42,7 +43,9 @@ class _AssetsPageState extends State<AssetsPage> {
             icon: const Icon(Icons.search),
             onPressed: () {
               // translate-me-ignore-next-line
-              getIt<ThingsboardAppRouter>().navigateTo('/assets?search=true');
+              getIt<ThingsboardAppRouter>().navigateTo(
+                '${AssetRoutes.assets}?search=true',
+              );
             },
           ),
         ],

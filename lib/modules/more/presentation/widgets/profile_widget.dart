@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/core/auth/noauth/presentation/widgets/endpoint_name_widget.dart';
@@ -44,7 +45,7 @@ class ProfileWidget extends StatelessWidget {
                   size: 24,
                 ),
                 onPressed: () {
-                  context.push('/profile');
+                  context.push(ProfileRoutes.profile);
                 },
               ),
             ),

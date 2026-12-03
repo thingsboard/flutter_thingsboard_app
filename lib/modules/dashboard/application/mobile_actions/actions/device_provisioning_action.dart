@@ -10,13 +10,14 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/esp_provisioning_routes.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/mobile_action.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/mobile_action_result.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/widget_mobile_action_result.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/widget_mobile_action_type.dart';
+import 'package:thingsboard_app/modules/device_provisioning/domain/models/esp_provisioning_args.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
@@ -40,7 +41,7 @@ class DeviceProvisioningAction extends MobileAction {
           "Provisioning is only abaliable for customer roles.",
         );
       }
-      final Barcode? barcode = await context.push('/qrCodeScan');
+      final Barcode? barcode = await context.push(UiUtilsRoutes.qrCodeScan);
       if (barcode != null && barcode.rawValue != null) {
         final decodedJson =
             jsonDecode(barcode.rawValue!) as Map<String, dynamic>?;
