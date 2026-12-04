@@ -5,6 +5,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/navigate_to/navigate_to_decision.dart';
+import 'package:thingsboard_app/modules/main/presentation/providers/navigation_helper.dart';
 import 'package:thingsboard_app/utils/services/layouts/pages_layout.dart';
 
 void main() {
@@ -126,6 +127,27 @@ void main() {
         '/url/${Uri.encodeComponent('https://thingsboard.io')}',
       );
     });
+
+    test(
+      'a web view tab saved without a scheme is switched to, not reopened',
+      () {
+        final tab = NavigationHelper.getPath(
+          const PageLayout(url: 'thingsboard.io/docs'),
+        );
+
+        for (final url in [
+          'thingsboard.io/docs',
+          'https://thingsboard.io/docs',
+        ]) {
+          final decision = decide(
+            {'type': 'WEB_VIEW', 'url': url},
+            tabPaths: ['/home', tab],
+          );
+
+          expect((decision as SwitchToTab).path, tab);
+        }
+      },
+    );
 
     test(
       'a url without a scheme but with one in its query opens over https',

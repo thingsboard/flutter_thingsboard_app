@@ -144,13 +144,12 @@ NavigateToDecision _decideForPage(
 }
 
 /// The absolute http(s) URL to open, or null when [value] isn't one. An
-/// address without a scheme gets https, as the layout editor accepts those.
+/// address without a scheme gets https, the same as a layout web view page.
 String? _webViewUrl(Object? value) {
   if (value is! String || value.trim().isEmpty) {
     return null;
   }
-  final trimmed = value.trim();
-  final url = _leadingScheme.hasMatch(trimmed) ? trimmed : 'https://$trimmed';
+  final url = NavigationHelper.withWebScheme(value);
   final uri = Uri.tryParse(url);
   if (uri == null ||
       !(uri.scheme == 'http' || uri.scheme == 'https') ||
@@ -160,8 +159,6 @@ String? _webViewUrl(Object? value) {
   }
   return url;
 }
-
-final _leadingScheme = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.\-]*://');
 
 bool _isNotEmptyString(Object? value) =>
     value is String && value.trim().isNotEmpty;
