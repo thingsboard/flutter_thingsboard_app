@@ -77,7 +77,7 @@ Future<bool> openHomeAfterSignIn(
         ? info.asMap.cast<String, Object?>()
         : null,
     canReadDashboards: login.canReadDashboards,
-    canOpenDashboard: _canOpenDashboard,
+    canOpenDashboard: canOpenDashboard,
   );
   if (target == null) {
     return false;
@@ -161,9 +161,9 @@ Future<bool> whenRouterAt(
   );
 }
 
-/// Only a dashboard the server reports as missing or forbidden is skipped:
+/// False only when the server reports the dashboard as missing or forbidden:
 /// after any other failure the dashboard opens and shows its own error.
-Future<bool> _canOpenDashboard(String dashboardId) async {
+Future<bool> canOpenDashboard(String dashboardId) async {
   try {
     await getIt<ITbClientService>().client
         .getDashboardControllerApi()
@@ -184,7 +184,7 @@ Future<bool> _canOpenDashboard(String dashboardId) async {
       }
     }
     getIt<TbLogger>().warn(
-      'Could not check the default dashboard $dashboardId, opening it anyway',
+      'Could not check the dashboard $dashboardId, opening it anyway',
       e,
     );
     return true;

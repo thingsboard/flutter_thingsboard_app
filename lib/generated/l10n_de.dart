@@ -1659,4 +1659,8 @@ class SDe extends S {
 
   @override
   String get downloadTxt => 'Herunterladen (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Dieses Dashboard existiert nicht oder Sie haben keinen Zugriff darauf';
 }

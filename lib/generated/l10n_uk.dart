@@ -1666,4 +1666,8 @@ class SUk extends S {
 
   @override
   String get downloadTxt => 'Завантажити (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Цей дашборд не існує або у вас немає доступу до нього';
 }

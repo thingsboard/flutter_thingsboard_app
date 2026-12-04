@@ -1610,4 +1610,7 @@ class SJa extends S {
 
   @override
   String get downloadTxt => 'ダウンロード (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable => 'このダッシュボードは存在しないか、アクセス権がありません';
 }

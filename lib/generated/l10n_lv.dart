@@ -1649,4 +1649,8 @@ class SLv extends S {
 
   @override
   String get downloadTxt => 'Lejupielādēt (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Šis infopanelis neeksistē vai jums nav tam piekļuves';
 }

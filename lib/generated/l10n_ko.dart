@@ -1614,4 +1614,7 @@ class SKo extends S {
 
   @override
   String get downloadTxt => '다운로드 (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable => '이 대시보드가 존재하지 않거나 액세스할 권한이 없습니다';
 }

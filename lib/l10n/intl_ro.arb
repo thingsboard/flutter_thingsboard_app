@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Imprimați codurile pentru a le avea la îndemână atunci când trebuie să le utilizați pentru a vă conecta la cont. Puteți utiliza fiecare cod de rezervă o singură dată.",
   "backupCodesWarning": "După ce părăsiți această pagină, aceste coduri nu mai pot fi afișate din nou. Păstrați-le în siguranță folosind opțiunile de mai jos.",
-  "downloadTxt": "Descarcă (txt)"
+  "downloadTxt": "Descarcă (txt)",
+  "navigateToDashboardUnavailable": "Acest tablou de bord nu există sau nu aveți acces la el"
 }

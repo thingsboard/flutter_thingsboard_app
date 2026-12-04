@@ -1663,4 +1663,8 @@ class SAr extends S {
 
   @override
   String get downloadTxt => 'تنزيل (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'لوحة المعلومات هذه غير موجودة أو ليس لديك صلاحية الوصول إليها';
 }

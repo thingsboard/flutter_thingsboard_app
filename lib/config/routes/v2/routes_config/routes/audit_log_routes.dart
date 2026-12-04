@@ -4,6 +4,7 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/routes_config/routes/home_routes.dart';
 import 'package:thingsboard_app/modules/audit_log/presentation/view/audit_log_details_page.dart';
 import 'package:thingsboard_app/modules/audit_log/presentation/view/audit_logs_page.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
@@ -25,6 +26,9 @@ final auditLogRoutes = [
   ),
   GoRoute(
     path: AuditLogRoutes.auditLogDetais,
+    // Opened only with the audit log as `extra`; a bare path leads home.
+    redirect: (context, state) =>
+        state.extra is AuditLog ? null : HomeRoutes.home,
     builder: (context, state) => AuditLogDetailsPage(state.extra! as AuditLog),
   ),
 ];

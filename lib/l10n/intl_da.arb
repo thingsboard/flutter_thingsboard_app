@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Udskriv koderne, så du har dem ved hånden, når du skal bruge dem til at logge ind på din konto. Du kan bruge hver backupkode én gang.",
   "backupCodesWarning": "Når du forlader denne side, kan disse koder ikke vises igen. Opbevar dem sikkert ved hjælp af mulighederne nedenfor.",
-  "downloadTxt": "Download (txt)"
+  "downloadTxt": "Download (txt)",
+  "navigateToDashboardUnavailable": "Dette dashboard findes ikke, eller du har ikke adgang til det"
 }

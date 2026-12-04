@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Dashboards: the **Navigate to page** widget mobile action. A widget button can take the user to the app's Home (the first page of the layout), a built-in page, a dashboard, a custom page or a web view. A page that is a tab switches to that tab, closing what was open on top of the tabs; any other page opens on top of the current one, even if the layout hides it. When the user's role can't read the page, the dashboard doesn't exist or the user has no access to it, or the target isn't valid, the app stays where it is and the widget's error handling shows the reason. The action is configured in the ThingsBoard widget action editor (thingsboard/thingsboard#16890).
+
 ### Fixed
 
 - iOS: builds made with Xcode 27 (iOS 27 SDK) no longer close at launch on iOS 27. The app now uses the UIScene life cycle, which iOS 27 requires of such builds. `url_launcher_ios` (6.4.2) and `image_picker_ios` (0.8.13+16) are updated for it.

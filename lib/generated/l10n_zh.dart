@@ -1589,6 +1589,9 @@ class SZh extends S {
 
   @override
   String get downloadTxt => '下载（txt）';
+
+  @override
+  String get navigateToDashboardUnavailable => '此仪表板不存在或您没有访问权限';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -3186,4 +3189,7 @@ class SZhTw extends SZh {
 
   @override
   String get downloadTxt => '下載（txt）';
+
+  @override
+  String get navigateToDashboardUnavailable => '此儀表板不存在，或您沒有存取權限';
 }

@@ -7,6 +7,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/actions/device_provisioning_action.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/actions/get_location_action.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/actions/make_phone_call_action.dart';
+import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/actions/navigate_to_action.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/actions/scan_qr_action.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/actions/show_map_location_action.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/actions/show_map_with_directions_action.dart';
@@ -33,6 +34,7 @@ class WidgetActionHandler {
     StartLiveLocationAction(),
     StopLiveLocationAction(),
     TakeScreenshotAction(),
+    NavigateToAction(),
   ];
   Future<Map<String, dynamic>> handleWidgetMobileAction(
     List<dynamic> args,

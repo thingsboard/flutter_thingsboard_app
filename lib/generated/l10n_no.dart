@@ -1646,4 +1646,8 @@ class SNo extends S {
 
   @override
   String get downloadTxt => 'Last ned (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Dette dashbordet finnes ikke, eller du har ikke tilgang til det';
 }

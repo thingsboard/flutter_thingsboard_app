@@ -1643,4 +1643,8 @@ class SVi extends S {
 
   @override
   String get downloadTxt => 'Tải xuống (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Bảng điều khiển này không tồn tại hoặc bạn không có quyền truy cập';
 }

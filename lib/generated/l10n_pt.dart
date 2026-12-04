@@ -1659,4 +1659,8 @@ class SPt extends S {
 
   @override
   String get downloadTxt => 'Baixar (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Este dashboard não existe ou você não tem acesso a ele';
 }
