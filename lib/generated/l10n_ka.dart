@@ -1659,4 +1659,8 @@ class SKa extends S {
 
   @override
   String get downloadTxt => 'ჩამოტვირთვა (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'ეს სამუშაო დაფა არ არსებობს ან მასზე წვდომა არ გაქვთ';
 }

@@ -1648,4 +1648,8 @@ class STr extends S {
 
   @override
   String get downloadTxt => 'İndir (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Bu pano mevcut değil veya erişiminiz yok';
 }

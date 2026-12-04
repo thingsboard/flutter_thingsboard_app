@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Drucken Sie die Codes aus, um sie griffbereit zu haben, wenn Sie sich bei Ihrem Konto anmelden. Jeder Backup-Code kann einmal verwendet werden.",
   "backupCodesWarning": "Sobald Sie diese Seite verlassen, können diese Codes nicht erneut angezeigt werden. Bewahren Sie sie sicher auf, indem Sie die folgenden Optionen verwenden.",
-  "downloadTxt": "Herunterladen (txt)"
+  "downloadTxt": "Herunterladen (txt)",
+  "navigateToDashboardUnavailable": "Dieses Dashboard existiert nicht oder Sie haben keinen Zugriff darauf"
 }

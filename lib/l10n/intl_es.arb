@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Imprime los códigos para tenerlos a mano cuando necesites usarlos para iniciar sesión en tu cuenta. Puedes usar cada código de respaldo una sola vez.",
   "backupCodesWarning": "Una vez que salgas de esta página, estos códigos no se podrán mostrar de nuevo. Guárdalos de forma segura usando las opciones a continuación.",
-  "downloadTxt": "Descargar (txt)"
+  "downloadTxt": "Descargar (txt)",
+  "navigateToDashboardUnavailable": "Este tablero no existe o no tienes acceso a él"
 }

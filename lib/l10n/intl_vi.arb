@@ -545,5 +545,6 @@
   "switchingToNewHost": "Đang chuyển sang máy chủ mới {host}",
   "failedToObtainLoginTokenFromHost": "Không thể lấy mã đăng nhập từ {host}. Vui lòng quét mã QR mới.",
   "hostIsNotThingsBoard": "{host} không phải là máy chủ ThingsBoard",
-  "qrCodeSessionIsNoLongerValid": "Phiên mã QR không còn hợp lệ. Vui lòng làm mới mã QR và quét lại."
+  "qrCodeSessionIsNoLongerValid": "Phiên mã QR không còn hợp lệ. Vui lòng làm mới mã QR và quét lại.",
+  "navigateToDashboardUnavailable": "Bảng điều khiển này không tồn tại hoặc bạn không có quyền truy cập"
 }

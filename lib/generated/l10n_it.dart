@@ -1658,4 +1658,8 @@ class SIt extends S {
 
   @override
   String get downloadTxt => 'Scarica (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Questa dashboard non esiste o non hai accesso';
 }

@@ -1650,4 +1650,8 @@ class SHi extends S {
 
   @override
   String get downloadTxt => 'डाउनलोड (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'यह डैशबोर्ड मौजूद नहीं है या आपके पास इसका ऐक्सेस नहीं है';
 }

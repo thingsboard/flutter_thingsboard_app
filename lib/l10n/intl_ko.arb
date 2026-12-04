@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "계정에 로그인할 때 바로 사용할 수 있도록 코드를 인쇄해 두세요. 각 백업 코드는 한 번만 사용할 수 있습니다.",
   "backupCodesWarning": "이 페이지를 떠나면 이 코드를 다시 볼 수 없습니다. 아래 옵션을 사용하여 안전하게 보관하세요.",
-  "downloadTxt": "다운로드 (txt)"
+  "downloadTxt": "다운로드 (txt)",
+  "navigateToDashboardUnavailable": "이 대시보드가 존재하지 않거나 액세스할 권한이 없습니다"
 }

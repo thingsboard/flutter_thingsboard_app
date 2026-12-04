@@ -1667,4 +1667,8 @@ class SRo extends S {
 
   @override
   String get downloadTxt => 'Descarcă (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Acest tablou de bord nu există sau nu aveți acces la el';
 }

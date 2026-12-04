@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Natisnite kode, da jih boste imeli pri roki, ko jih boste potrebovali za prijavo v račun. Vsako rezervno kodo lahko uporabite samo enkrat.",
   "backupCodesWarning": "Ko zapustite to stran, teh kod ne bo več mogoče prikazati. Varno jih shranite s spodnjimi možnostmi.",
-  "downloadTxt": "Prenesi (txt)"
+  "downloadTxt": "Prenesi (txt)",
+  "navigateToDashboardUnavailable": "Ta nadzorna plošča ne obstaja ali do nje nimate dostopa"
 }

@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Druk de codes af zodat je ze bij de hand hebt wanneer je ze nodig hebt om in te loggen op je account. Je kunt elke back-upcode één keer gebruiken.",
   "backupCodesWarning": "Zodra je deze pagina verlaat, kunnen deze codes niet opnieuw worden weergegeven. Bewaar ze veilig met de onderstaande opties.",
-  "downloadTxt": "Downloaden (txt)"
+  "downloadTxt": "Downloaden (txt)",
+  "navigateToDashboardUnavailable": "Dit dashboard bestaat niet of je hebt er geen toegang toe"
 }

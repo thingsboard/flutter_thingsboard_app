@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Kodları yazdırın; böylece hesabınıza giriş yapmanız gerektiğinde elinizin altında olur. Her yedek kod yalnızca bir kez kullanılabilir.",
   "backupCodesWarning": "Bu sayfadan ayrıldığınızda, bu kodlar tekrar gösterilemez. Aşağıdaki seçenekleri kullanarak güvenli bir şekilde saklayın.",
-  "downloadTxt": "İndir (txt)"
+  "downloadTxt": "İndir (txt)",
+  "navigateToDashboardUnavailable": "Bu pano mevcut değil veya erişiminiz yok"
 }

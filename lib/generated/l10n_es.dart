@@ -1662,4 +1662,8 @@ class SEs extends S {
 
   @override
   String get downloadTxt => 'Descargar (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Este tablero no existe o no tienes acceso a él';
 }
