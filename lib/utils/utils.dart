@@ -14,6 +14,7 @@ import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
+import 'package:thingsboard_app/utils/tb_network_image.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -133,6 +134,7 @@ abstract class Utils {
         final parts = resolvedImageUrl.split('/');
         final key = Uri.encodeComponent(parts[parts.length - 1]);
         String imageLink;
+        String? cacheKey;
         Map<String, String>? headers;
         if (loginLogo != null && loginLogo) {
           final type = parts[parts.length - 2];
@@ -154,11 +156,14 @@ abstract class Utils {
           final encodedUrl = parts.join('/');
           // The endpoint of the client whose token is sent, also mid-switch.
           imageLink = tbClient.apiEndpoint + encodedUrl;
+          // The same path is another image for another tenant or user.
+          cacheKey = '${tbClient.getAuthUser()?.userId}|$imageLink';
           headers = {_authHeaderName: _authScheme + jwtToken};
         }
         return _networkImage(
           context,
           imageLink,
+          cacheKey: cacheKey,
           headers: headers,
           color: color,
           width: width,
@@ -204,6 +209,7 @@ abstract class Utils {
   static Widget _networkImage(
     BuildContext context,
     String imageUrl, {
+    String? cacheKey,
     Map<String, String>? headers,
     Color? color,
     double? width,
@@ -211,29 +217,17 @@ abstract class Utils {
     String? semanticLabel,
     Widget Function(BuildContext)? onError,
   }) {
-    // Tried as a raster image first, an SVG would be downloaded twice.
-    if (Uri.tryParse(imageUrl)?.path.toLowerCase().endsWith('.svg') ?? false) {
-      return _svgImageFromUrl(
-        context,
-        imageUrl,
-        headers: headers,
-        width: width,
-        height: height,
-        semanticLabel: semanticLabel,
-        onError: onError,
-      );
-    }
-    return Image.network(
-      imageUrl,
+    return TbNetworkImage(
+      url: imageUrl,
+      cacheKey: cacheKey,
       headers: headers,
       color: color,
       width: width,
       height: height,
       semanticLabel: semanticLabel,
-      errorBuilder: (context, error, stackTrace) => _svgImageFromUrl(
+      errorBuilder: (context) => _onErrorImage(
         context,
-        imageUrl,
-        headers: headers,
+        color: color,
         width: width,
         height: height,
         semanticLabel: semanticLabel,
@@ -284,7 +278,6 @@ abstract class Utils {
   static Widget _svgImageFromUrl(
     BuildContext context,
     String imageUrl, {
-    Map<String, String>? headers,
     Color? color,
     double? width,
     double? height,
@@ -292,10 +285,7 @@ abstract class Utils {
     Widget Function(BuildContext)? onError,
   }) {
     Widget image = ScalableImageWidget.fromSISource(
-      si: ScalableImageSource.fromSvgHttpUrl(
-        Uri.parse(imageUrl),
-        httpHeaders: headers,
-      ),
+      si: ScalableImageSource.fromSvgHttpUrl(Uri.parse(imageUrl)),
       onError: (context) => _onErrorImage(
         context,
         color: color,
