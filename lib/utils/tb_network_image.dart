@@ -1,0 +1,256 @@
+// Copyright © 2021-2026 ThingsBoard, Inc.
+//
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:jovial_svg/jovial_svg.dart';
+import 'package:thingsboard_app/locator.dart';
+
+/// Keeps network images on disk with their ETag.
+///
+/// A cached image is returned at once. Once its `max-age` has passed (at once
+/// for `no-cache`, the server's default) it is revalidated with
+/// `If-None-Match`, at most once per key while the app runs: loads that start
+/// while that request is running share its answer, and loads after it read the
+/// disk only.
+class TbImageCache {
+  TbImageCache(this._manager);
+
+  /// The app's cache, in its own folder; files unused for 30 days are dropped.
+  TbImageCache.disk()
+    : this(
+        CacheManager(
+          Config(
+            'tbImageCache',
+            stalePeriod: const Duration(days: 30),
+            maxNrOfCacheObjects: 500,
+            fileService: TbImageFileService(),
+          ),
+        ),
+      );
+
+  final BaseCacheManager _manager;
+  final _revalidated = <String>{};
+  final _lastFiles = <String, File>{};
+
+  /// The file [load] last returned for [key] while the app runs, so an image
+  /// can be drawn on its first frame without waiting for the disk.
+  File? lastFile(String key) => _lastFiles[key];
+
+  /// The cached file, if there is one, then the file the server returned when
+  /// it was revalidated.
+  ///
+  /// Fails when nothing is cached and the download fails, or when the server
+  /// answers 404 for a cached file.
+  Stream<FileInfo> load(
+    String url, {
+    required String key,
+    Map<String, String>? headers,
+  }) async* {
+    if (_revalidated.contains(key)) {
+      final cached = await _manager.getFileFromCache(key);
+      if (cached != null) {
+        _lastFiles[key] = cached.file;
+        yield cached;
+        return;
+      }
+    }
+    try {
+      await for (final response in _manager.getFileStream(
+        url,
+        key: key,
+        headers: headers,
+      )) {
+        if (response is FileInfo) {
+          _lastFiles[key] = response.file;
+          yield response;
+        }
+      }
+      _revalidated.add(key);
+    } catch (_) {
+      _lastFiles.remove(key);
+      _revalidated.add(key);
+      rethrow;
+    }
+  }
+}
+
+/// Downloads for [TbImageCache]: a 304 leaves the cached file stale, so it is
+/// revalidated again on the next run.
+///
+/// The server sends 304 without `Cache-Control`, and the cache manager reads a
+/// missing header as fresh for 7 days.
+class TbImageFileService extends FileService {
+  TbImageFileService([FileService? http]) : _http = http ?? HttpFileService();
+
+  final FileService _http;
+
+  @override
+  Future<FileServiceResponse> get(
+    String url, {
+    Map<String, String>? headers,
+  }) async {
+    final response = await _http.get(url, headers: headers);
+    return response.statusCode == HttpStatus.notModified
+        ? _StaleResponse(response)
+        : response;
+  }
+}
+
+class _StaleResponse implements FileServiceResponse {
+  _StaleResponse(this._response);
+
+  final FileServiceResponse _response;
+
+  @override
+  Stream<List<int>> get content => _response.content;
+
+  @override
+  int? get contentLength => _response.contentLength;
+
+  @override
+  int get statusCode => _response.statusCode;
+
+  @override
+  DateTime get validTill => DateTime.now();
+
+  @override
+  String? get eTag => _response.eTag;
+
+  @override
+  String get fileExtension => _response.fileExtension;
+}
+
+/// An image from [url], loaded through [TbImageCache].
+///
+/// A file the server sent as `image/svg+xml` is drawn as SVG; any other file is
+/// decoded as a raster image first and drawn as SVG if that fails.
+class TbNetworkImage extends StatefulWidget {
+  const TbNetworkImage({
+    required this.url,
+    required this.errorBuilder,
+    this.cacheKey,
+    this.headers,
+    this.color,
+    this.width,
+    this.height,
+    this.semanticLabel,
+    this.cache,
+    super.key,
+  });
+
+  final String url;
+
+  /// Names the cached file; defaults to [url]. Must change with anything else
+  /// the response depends on, such as the signed-in user.
+  final String? cacheKey;
+
+  final Map<String, String>? headers;
+  final Color? color;
+  final double? width;
+  final double? height;
+  final String? semanticLabel;
+  final WidgetBuilder errorBuilder;
+
+  /// Defaults to the [TbImageCache] in the locator.
+  final TbImageCache? cache;
+
+  @override
+  State<TbNetworkImage> createState() => _TbNetworkImageState();
+}
+
+class _TbNetworkImageState extends State<TbNetworkImage> {
+  StreamSubscription<FileInfo>? _subscription;
+  File? _file;
+  bool _failed = false;
+
+  String _keyOf(TbNetworkImage widget) => widget.cacheKey ?? widget.url;
+
+  TbImageCache get _cache => widget.cache ?? getIt<TbImageCache>();
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(TbNetworkImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.url != widget.url || _keyOf(oldWidget) != _keyOf(widget)) {
+      _failed = false;
+      _load();
+    }
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+
+  void _load() {
+    _subscription?.cancel();
+    _file = _cache.lastFile(_keyOf(widget));
+    _subscription = _cache
+        .load(widget.url, key: _keyOf(widget), headers: widget.headers)
+        .listen((info) {
+          if (info.file.path != _file?.path) {
+            setState(() {
+              _file = info.file;
+              _failed = false;
+            });
+          }
+        }, onError: (Object _) => setState(() => _failed = true));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final file = _file;
+    if (_failed) {
+      return widget.errorBuilder(context);
+    }
+    if (file == null) {
+      return SizedBox(width: widget.width, height: widget.height);
+    }
+    if (file.path.toLowerCase().endsWith('.svg')) {
+      return _svg(file);
+    }
+    return Image(
+      image: FileImage(file),
+      color: widget.color,
+      width: widget.width,
+      height: widget.height,
+      semanticLabel: widget.semanticLabel,
+      gaplessPlayback: true,
+      errorBuilder: (context, error, stackTrace) => _svg(file),
+    );
+  }
+
+  Widget _svg(File file) {
+    Widget image = ScalableImageWidget.fromSISource(
+      si: ScalableImageSource.fromSvgFile(file.path, file.readAsString),
+      onError: widget.errorBuilder,
+    );
+    final color = widget.color;
+    if (color != null) {
+      image = ColorFiltered(
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+        child: image,
+      );
+    }
+    if (widget.width != null || widget.height != null) {
+      image = SizedBox(
+        width: widget.width,
+        height: widget.height,
+        child: image,
+      );
+    }
+    return image;
+  }
+}

@@ -48,6 +48,7 @@ import 'package:thingsboard_app/utils/services/user/i_user_service.dart';
 import 'package:thingsboard_app/utils/services/user/user_service.dart';
 import 'package:thingsboard_app/utils/services/web_view_data/i_web_view_data_service.dart';
 import 'package:thingsboard_app/utils/services/web_view_data/web_view_data_service.dart';
+import 'package:thingsboard_app/utils/tb_network_image.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 final getIt = GetIt.instance;
@@ -73,6 +74,7 @@ Future<void> setUpRootDependencies() async {
     ..registerLazySingleton<ITbImageGalleryService>(
       () => TbImageGalleryService(),
     )
+    ..registerLazySingleton(TbImageCache.disk)
     ..registerLazySingleton<ThingsboardAppRouter>(
       () => ThingsboardAppRouter(overlayService: getIt()),
     )
