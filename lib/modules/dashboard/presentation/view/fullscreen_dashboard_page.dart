@@ -79,7 +79,6 @@ class _FullscreenDashboardPageState
               actions: [
                 IconButton(
                   icon: const Icon(Icons.settings),
-                  // translate-me-ignore-next-line
                   onPressed: () => getIt<ThingsboardAppRouter>().navigateTo(
                     ProfileRoutes.fullscreenProfile,
                   ),

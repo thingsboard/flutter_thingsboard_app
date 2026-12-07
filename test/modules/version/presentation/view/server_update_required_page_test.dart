@@ -21,8 +21,6 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/test_dependencies.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
-
 void main() {
   test('shows the release, not the build', () {
     expect(displayVersion('4.2.2.8PE-SNAPSHOT.321c31571da'), '4.2.2.8');

@@ -19,20 +19,9 @@ class FetchAlarmAssigneeUseCase
 
   @override
   Future<PageData<AssigneeEntity>> call(UsersAssignQuery params) async {
-    final pageData = await repository.fetchAssignee(params);
-
-    return PageData(
-      pageData.data
-          .map(
-            (info) => AssigneeEntity.fromUserInfo(
-              info,
-              detailsUseCase: getIt<UserDetailsUseCase>(),
-            ),
-          )
-          .toList(),
-      pageData.totalPages,
-      pageData.totalElements,
-      pageData.hasNext,
+    return AssigneeEntity.pageFromUserInfos(
+      await repository.fetchAssignee(params),
+      detailsUseCase: getIt<UserDetailsUseCase>(),
     );
   }
 }

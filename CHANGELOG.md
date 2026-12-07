@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+### Breaking
+
+Unused code was removed. An app built on this one that references any of the following no longer compiles:
+
+- `IUserService` and `UserService`, and the `UserLoggedInEvent` and `AppLifecycleStateChangedEvent` communication events.
+- `MobileBasicInfo.storeInfo` and `versionInfo`.
+- `Region.regionFromString`: use `Region.values.byName`.
+- The `PrivacyPolicy` and `TermsOfUse` pages: use `SignUpAgreementPage(agreement: SignUpAgreement.privacyPolicy)` or `SignUpAgreement.termsOfUse`.
+- `SingUpFieldWidget` is renamed `SignUpFieldWidget`, and its `suffixIcon` parameter is removed.
+- `TbThemeUtils.tbPrimaryColor` and `tbAccentColor`: use `TbThemeUtils.tbPrimary.shade500` and `tbAccent.shade500`.
+- `NavigationHelper.getLabel` and the `LocationActionResultMapper` mixin.
+- `PageDataPagingController.items`: the `items` extension from `infinite_scroll_pagination` returns the same list; import `package:infinite_scroll_pagination/infinite_scroll_pagination.dart` to use it.
+- Parameters and fields nothing passed or read: `DashboardWidget.pageController`, `ProfilePreviewWidget.loadingNotifier`, `AlarmQueryV2.affectedEntityId`, `AlarmDetailsErrorState.message`, `LastTrackingRecord.lastError` and the `plugin` parameter of `LiveTrackingNotifications`.
+- `Wl.loadLoginWhiteLabelingParams` no longer takes a `context`.
+
+### Fixed
+
+- `TbNavigationBarWidget` applies `selectedTextStyle` and `unSelectedTextStyle`; they were ignored.
+- iOS: builds made with Xcode 27 (iOS 27 SDK) no longer close at launch on iOS 27. The app now uses the UIScene life cycle, which iOS 27 requires of such builds. `url_launcher_ios` (6.4.2) and `image_picker_ios` (0.8.13+16) are updated for it.
+
 ## 2.0.0 (2026-11-25)
 
 ThingsBoard CE and PE are now one product, and this is its open-source mobile app: use it as is, or as the base of your own branded app. It continues the ThingsBoard PE app (all of its history is kept).
