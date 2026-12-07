@@ -104,9 +104,16 @@ void main() {
     expect(form.valid, isTrue);
   });
 
-  test('the country is sent by its English name', () {
+  test('the country is sent by the name the web UI looks it up by', () {
     expect(signUpFieldValue(IsoCode.UA), 'Ukraine');
-    expect(signUpFieldValue(IsoCode.DE), 'Germany');
+    expect(signUpFieldValue(IsoCode.RU), 'Russian Federation');
+    expect(signUpFieldValue(IsoCode.TR), 'Turkey');
+    expect(signUpFieldValue(IsoCode.CI), "Côte d'Ivoire");
+    expect(signUpFieldValue(IsoCode.CO), 'Colombia');
+  });
+
+  test('a country the web UI does not list is sent by its English name', () {
+    expect(signUpFieldValue(IsoCode.AC), 'Ascension Island');
   });
 
   test('the phone is sent in E.164 format', () {
@@ -128,37 +135,5 @@ void main() {
 
   test('text fields are sent as typed', () {
     expect(signUpFieldValue('Kyiv'), 'Kyiv');
-  });
-
-  test('an empty phone takes the dial code of the picked country', () async {
-    final form = _form([SignUpFieldId.COUNTRY, SignUpFieldId.PHONE]);
-    final phone = PhoneController();
-    final link = phoneFollowsCountry(form, phone);
-    addTearDown(() => link?.cancel());
-
-    form.control(SignUpFieldId.COUNTRY.name).value = IsoCode.DE;
-    await Future<void>.delayed(Duration.zero);
-
-    expect(phone.value.isoCode, IsoCode.DE);
-  });
-
-  test('a typed phone keeps its own country', () async {
-    final form = _form([SignUpFieldId.COUNTRY, SignUpFieldId.PHONE]);
-    final phone = PhoneController(
-      initialValue: const PhoneNumber(isoCode: IsoCode.UA, nsn: '501234567'),
-    );
-    final link = phoneFollowsCountry(form, phone);
-    addTearDown(() => link?.cancel());
-
-    form.control(SignUpFieldId.COUNTRY.name).value = IsoCode.DE;
-    await Future<void>.delayed(Duration.zero);
-
-    expect(phone.value.isoCode, IsoCode.UA);
-  });
-
-  test('without both fields nothing is linked', () {
-    final phone = PhoneController();
-    expect(phoneFollowsCountry(_form([SignUpFieldId.PHONE]), phone), isNull);
-    expect(phoneFollowsCountry(_form([SignUpFieldId.COUNTRY]), phone), isNull);
   });
 }

@@ -12,6 +12,7 @@ import 'package:thingsboard_app/core/auth/signup/signup_field_widget.dart';
 import 'package:thingsboard_app/core/auth/signup/signup_page.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/widgets/tb_country_picker.dart';
+import 'package:thingsboard_app/widgets/tb_drop_down_text_field.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 SignUpField _field(SignUpFieldId id, String label) => SignUpField(
@@ -27,6 +28,7 @@ Future<void> _pumpForm(
   SignUpField field, {
   PhoneController? phoneController,
 }) async {
+  final phone = phoneController ?? PhoneController();
   final router = GoRouter(
     routes: [
       GoRoute(
@@ -34,10 +36,7 @@ Future<void> _pumpForm(
         builder: (_, _) => Scaffold(
           body: ReactiveForm(
             formGroup: form,
-            child: SingUpFieldWidget(
-              field: field,
-              phoneController: phoneController,
-            ),
+            child: SingUpFieldWidget(field: field, phoneController: phone),
           ),
         ),
       ),
@@ -68,6 +67,13 @@ Future<FormGroup> _pump(
   return form;
 }
 
+/// What the country sheet reports when [isoCode] is tapped in it.
+void _pick(WidgetTester tester, IsoCode isoCode) => tester
+    .widget<TbDropDownTextField<IsoCode>>(
+      find.byType(TbDropDownTextField<IsoCode>),
+    )
+    .onSelected!(isoCode);
+
 void main() {
   testWidgets('the country shows its flag and name', (tester) async {
     final form = await _pump(tester, _field(SignUpFieldId.COUNTRY, 'Country'));
@@ -77,6 +83,48 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('🇺🇦 Ukraine'), findsOneWidget);
+  });
+
+  testWidgets('a required country says so once touched', (tester) async {
+    final form = await _pump(tester, _field(SignUpFieldId.COUNTRY, 'Country'));
+    expect(find.text('Country is required.'), findsNothing);
+
+    form.control(SignUpFieldId.COUNTRY.name).markAsTouched();
+    await tester.pumpAndSettle();
+    expect(find.text('Country is required.'), findsOneWidget);
+
+    form.control(SignUpFieldId.COUNTRY.name).value = IsoCode.UA;
+    await tester.pumpAndSettle();
+    expect(find.text('Country is required.'), findsNothing);
+  });
+
+  testWidgets('picking a country sets the dial code of an empty phone', (
+    tester,
+  ) async {
+    final phone = PhoneController();
+    await _pump(
+      tester,
+      _field(SignUpFieldId.COUNTRY, 'Country'),
+      phoneController: phone,
+    );
+
+    _pick(tester, IsoCode.DE);
+
+    expect(phone.value, const PhoneNumber(isoCode: IsoCode.DE, nsn: ''));
+  });
+
+  testWidgets('picking a country keeps a typed phone as it is', (tester) async {
+    const typed = PhoneNumber(isoCode: IsoCode.UA, nsn: '501234567');
+    final phone = PhoneController(initialValue: typed);
+    await _pump(
+      tester,
+      _field(SignUpFieldId.COUNTRY, 'Country'),
+      phoneController: phone,
+    );
+
+    _pick(tester, IsoCode.DE);
+
+    expect(phone.value, typed);
   });
 
   testWidgets('the phone shows its country and checks the number', (

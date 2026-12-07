@@ -3,12 +3,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_country_selector/flutter_country_selector.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -24,6 +22,7 @@ import 'package:thingsboard_app/core/auth/login/widgets/login_page_background.da
 import 'package:thingsboard_app/core/auth/signup/postal_code_validator.dart';
 import 'package:thingsboard_app/core/auth/signup/provider/signup_provider.dart';
 import 'package:thingsboard_app/core/auth/signup/signup_field_widget.dart';
+import 'package:thingsboard_app/core/auth/signup/web_country_names.dart';
 import 'package:thingsboard_app/core/logger/tb_logger.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -103,13 +102,7 @@ class _SignUpPageContent extends HookConsumerWidget {
       }, validators: signUpFormValidators(signUpFields)),
     );
     final phoneController = useMemoized(() => PhoneController());
-    useEffect(() {
-      final link = phoneFollowsCountry(form, phoneController);
-      return () {
-        link?.cancel();
-        phoneController.dispose();
-      };
-    }, []);
+    useEffect(() => phoneController.dispose, []);
     if (selfRegistrationParams == null) {
       return const Scaffold(
         body: Center(child: Text('Self registration is not available')),
@@ -553,32 +546,12 @@ List<Validator<dynamic>> signUpFormValidators(List<SignUpField> fields) {
   ];
 }
 
-/// Switches an empty phone to the dial code of the country picked in the
-/// country field, as the web UI does. Null when the form lacks either field.
-@visibleForTesting
-StreamSubscription<Object?>? phoneFollowsCountry(
-  FormGroup form,
-  PhoneController phone,
-) {
-  if (!form.contains(SignUpFieldId.COUNTRY.name) ||
-      !form.contains(SignUpFieldId.PHONE.name)) {
-    return null;
-  }
-  return form.control(SignUpFieldId.COUNTRY.name).valueChanges.listen((
-    isoCode,
-  ) {
-    if (isoCode is IsoCode && phone.value.nsn.isEmpty) {
-      phone.value = PhoneNumber(isoCode: isoCode, nsn: '');
-    }
-  });
-}
-
-/// The text the server gets for a field value: a country by its English
-/// name, a phone in E.164 format, null for an empty value.
+/// The text the server gets for a field value: a country by the web UI's
+/// name for it, a phone in E.164 format, null for an empty value.
 @visibleForTesting
 String? signUpFieldValue(Object? value) => switch (value) {
   null => null,
-  final IsoCode isoCode => CountrySelectorLocalizationEn().countryName(isoCode),
+  final IsoCode isoCode => webCountryName(isoCode),
   final PhoneNumber phone =>
     phone.nsn.trim().isEmpty ? null : phone.international,
   _ => '$value',

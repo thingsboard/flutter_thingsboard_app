@@ -15,9 +15,9 @@ import 'package:thingsboard_client/thingsboard_client.dart'
 class SingUpFieldWidget extends StatelessWidget {
   const SingUpFieldWidget({
     required this.field,
+    required this.phoneController,
     this.suffixIcon,
     this.obscureText = false,
-    this.phoneController,
     super.key,
   });
 
@@ -25,8 +25,9 @@ class SingUpFieldWidget extends StatelessWidget {
   final Widget? suffixIcon;
   final bool obscureText;
 
-  /// Drives the [SignUpFieldId.PHONE] field.
-  final PhoneController? phoneController;
+  /// Drives the [SignUpFieldId.PHONE] field, and follows the country picked
+  /// in the [SignUpFieldId.COUNTRY] field while no number is typed.
+  final PhoneController phoneController;
 
   @override
   Widget build(BuildContext context) {
@@ -36,13 +37,17 @@ class SingUpFieldWidget extends StatelessWidget {
     if (field.id == SignUpFieldId.COUNTRY) {
       return TbDropDownTextField<IsoCode>(
         formControlName: field.id.name,
-        label: _requiredLabel(),
+        label: field.label,
         selectedItemBuilder: (value) => countryDisplayName(context, value),
         bottomSheetBuilder: (_, _) => const TbCountryPicker(),
+        onSelected: (country) {
+          if (country != null && phoneController.value.nsn.isEmpty) {
+            phoneController.value = PhoneNumber(isoCode: country, nsn: '');
+          }
+        },
       );
     }
-    final phoneController = this.phoneController;
-    if (field.id == SignUpFieldId.PHONE && phoneController != null) {
+    if (field.id == SignUpFieldId.PHONE) {
       return TbPhoneField(
         controller: phoneController,
         formControlName: field.id.name,
@@ -71,14 +76,10 @@ class SingUpFieldWidget extends StatelessWidget {
         return [AutofillHints.givenName];
       case SignUpFieldId.LAST_NAME:
         return [AutofillHints.familyName];
-      case SignUpFieldId.PHONE:
-        return [AutofillHints.telephoneNumber];
       case SignUpFieldId.ADDRESS:
         return [AutofillHints.streetAddressLine1];
       case SignUpFieldId.ADDRESS2:
         return [AutofillHints.streetAddressLine2];
-      case SignUpFieldId.COUNTRY:
-        return [AutofillHints.countryName];
       case SignUpFieldId.CITY:
         return [AutofillHints.addressCity];
       case SignUpFieldId.STATE:
@@ -100,13 +101,12 @@ class SingUpFieldWidget extends StatelessWidget {
       case SignUpFieldId.FIRST_NAME:
       case SignUpFieldId.LAST_NAME:
         return TextInputType.name;
-      case SignUpFieldId.PHONE:
-        return TextInputType.phone;
       case SignUpFieldId.ADDRESS:
         return TextInputType.streetAddress;
       case SignUpFieldId.ADDRESS2:
         return TextInputType.streetAddress;
       case SignUpFieldId.unknownDefaultOpenApi:
+      case SignUpFieldId.PHONE:
       case SignUpFieldId.COUNTRY:
       case SignUpFieldId.CITY:
       case SignUpFieldId.STATE:
@@ -122,7 +122,7 @@ class SingUpFieldWidget extends StatelessWidget {
     return field.label;
   }
 
-  /// [TbTextField]'s required mark, which these fields can't read from their
+  /// [TbTextField]'s required mark, which the phone field can't read from its
   /// validators.
   String _requiredLabel() =>
       (field.required_ ?? false) ? '${field.label}*' : field.label;
