@@ -47,7 +47,7 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   @override
   void onEntityTap(DeviceProfileInfo deviceProfile, WidgetRef ref) {
     getIt<ThingsboardAppRouter>().navigateTo(
-      '${DeviceRoutes.devices}${DeviceRoutes.deviceList}?deviceType=${Uri.encodeComponent(deviceProfile.name ?? '')}',
+      '${DeviceRoutes.devicesDeviceList}?deviceType=${Uri.encodeComponent(deviceProfile.name ?? '')}',
     );
   }
 
@@ -234,7 +234,7 @@ class _AllDevicesCardState extends State<AllDevicesCard> {
                           getIt<ThingsboardAppRouter>()
                           // translate-me-ignore-next-line
                           .navigateTo(
-                            '${DeviceRoutes.devices}${DeviceRoutes.deviceList}?active=true',
+                            '${DeviceRoutes.devicesDeviceList}?active=true',
                           );
                         },
                       ),
@@ -277,7 +277,7 @@ class _AllDevicesCardState extends State<AllDevicesCard> {
                           getIt<ThingsboardAppRouter>()
                           // translate-me-ignore-next-line
                           .navigateTo(
-                            '${DeviceRoutes.devices}${DeviceRoutes.deviceList}?active=false',
+                            '${DeviceRoutes.devicesDeviceList}?active=false',
                           );
                         },
                       ),
@@ -291,7 +291,7 @@ class _AllDevicesCardState extends State<AllDevicesCard> {
       ),
       onTap: () {
         getIt<ThingsboardAppRouter>().navigateTo(
-          '${DeviceRoutes.devices}${DeviceRoutes.deviceList}',
+          DeviceRoutes.devicesDeviceList,
         );
       },
     );
@@ -406,7 +406,7 @@ class _DeviceProfileCardState extends State<DeviceProfileCard> {
             onTap: () {
               getIt<ThingsboardAppRouter>().navigateTo(
                 // translate-me-ignore-next-line
-                '${DeviceRoutes.devices}${DeviceRoutes.deviceList}?active=true&deviceType=${Uri.encodeComponent(entity.name ?? '')}',
+                '${DeviceRoutes.devicesDeviceList}?active=true&deviceType=${Uri.encodeComponent(entity.name ?? '')}',
               );
             },
           ),
@@ -439,7 +439,7 @@ class _DeviceProfileCardState extends State<DeviceProfileCard> {
             onTap: () {
               getIt<ThingsboardAppRouter>().navigateTo(
                 // translate-me-ignore-next-line
-                '${DeviceRoutes.devices}${DeviceRoutes.deviceList}?active=false&deviceType=${Uri.encodeComponent(entity.name ?? '')}',
+                '${DeviceRoutes.devicesDeviceList}?active=false&deviceType=${Uri.encodeComponent(entity.name ?? '')}',
               );
             },
           ),

@@ -111,7 +111,7 @@ class _DevicesListPageState extends State<DevicesListPage>
               getIt<ThingsboardAppRouter>()
               // translate-me-ignore-next-line
               .navigateTo(
-                '${DeviceRoutes.devices}${DeviceRoutes.deviceList}?${params.join('&')}',
+                '${DeviceRoutes.devicesDeviceList}?${params.join('&')}',
               );
             },
           ),

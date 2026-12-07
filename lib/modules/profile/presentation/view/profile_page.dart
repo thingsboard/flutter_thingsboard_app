@@ -52,7 +52,7 @@ class ProfilePage extends HookConsumerWidget {
             icon: Icon(Icons.edit, color: theme.primaryColor),
             onPressed: () async {
               final edited = await context.push<bool?>(
-                '${ProfileRoutes.profile}${ProfileRoutes.editeProfile}',
+                ProfileRoutes.profileEdit,
               );
               if (edited == true) {
                 showEditingSuccess();

@@ -10,7 +10,7 @@ abstract final class RootRoutes {
   static const root = '/';
 }
 
-class LoginRoutes {
+abstract final class LoginRoutes {
   static const login = '/login';
   static const resetPasswordRequest = '/resetPasswordRequest';
   static const updateRequired = '/updateRequired';
@@ -44,81 +44,83 @@ abstract final class SelectRegionRoutes {
   static const chooseRegion = '/chooseRegion';
 }
 
-class HomeRoutes {
+abstract final class HomeRoutes {
   static const home = '/home';
 }
 
-class AlarmRoutes {
+abstract final class AlarmRoutes {
   static const alarms = '/alarms';
   static const alarmDetails = '/alarmDetails';
 }
 
-class DeviceRoutes {
+abstract final class DeviceRoutes {
   static const devices = '/devices';
   static const devicesPage = '/devicesPage';
   static const deviceList = '/deviceList';
+  static const devicesDeviceList = '$devices$deviceList';
   static const device = '/device';
 }
 
-class DashboardRoutes {
+abstract final class DashboardRoutes {
   static const dashboards = '/dashboards';
   static const dashboard = '/dashboard';
   static const fullscreenDashboard = '/fullscreenDashboard';
 }
 
-class AssetRoutes {
+abstract final class AssetRoutes {
   static const assets = '/assets';
   static const asset = '/asset';
 }
 
-class CustomerRoutes {
+abstract final class CustomerRoutes {
   static const customers = '/customers';
   static const customer = '/customer';
 }
 
-class TenantRoutes {
+abstract final class TenantRoutes {
   static const tenants = '/tenants';
   static const tenant = '/tenant';
 }
 
-class AuditLogRoutes {
+abstract final class AuditLogRoutes {
   static const auditLogs = '/auditLogs';
   static const auditLogDetais = '/auditLogDetails';
 }
 
-class NotificationRoutes {
+abstract final class NotificationRoutes {
   static const notifications = '/notifications';
 }
 
-class ProfileRoutes {
+abstract final class ProfileRoutes {
   static const profile = '/profile';
   static const changePassword = '/changePassword';
   static const editeProfile = '/edit';
   static const fullscreenProfile = '$profile?fullscreen=true';
+  static const profileEdit = '$profile$editeProfile';
 }
 
-class MoreRoutes {
+abstract final class MoreRoutes {
   static const more = '/more';
 }
 
-class UrlRoutes {
+abstract final class UrlRoutes {
   static const url = '/url';
 }
 
-class LocationTrackingRoutes {
+abstract final class LocationTrackingRoutes {
   static const liveTracking = '/liveTracking';
 }
 
-class EspProvisioningRoutes {
+abstract final class EspProvisioningRoutes {
   static const espBleProvisioning = '/espBleProvisioning';
   static const espSoftApProvisioning = '/espSoftApProvisioning';
 }
 
-class UiUtilsRoutes {
+abstract final class UiUtilsRoutes {
   static const qrCodeScan = '/qrCodeScan';
 }
 
-class VersionRoutes {
+abstract final class VersionRoutes {
   static const updateRequired = '/updateRequired';
 }
 

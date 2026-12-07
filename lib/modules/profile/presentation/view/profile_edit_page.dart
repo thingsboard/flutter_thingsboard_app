@@ -493,9 +493,7 @@ class ProfileEditPage extends HookConsumerWidget {
       _setLanguageAndNavigate(
         context,
         localeBeforeEdit,
-        () => context.pushReplacement(
-          '${ProfileRoutes.profile}${ProfileRoutes.editeProfile}',
-        ),
+        () => context.pushReplacement(ProfileRoutes.profileEdit),
       );
     }
   }
