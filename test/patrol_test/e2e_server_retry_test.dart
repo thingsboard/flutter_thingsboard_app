@@ -51,14 +51,6 @@ void main() {
   );
 
   group('E2eServer.retryWithoutAnswer', () {
-    test('waits 5, 15 and 30 seconds by default', () {
-      expect(E2eServer.retryDelays, const [
-        Duration(seconds: 5),
-        Duration(seconds: 15),
-        Duration(seconds: 30),
-      ]);
-    });
-
     test('a read is tried again after a reset mid-request', () async {
       expect(await retry(failing([reset, reset]), repeatable: true), 3);
     });

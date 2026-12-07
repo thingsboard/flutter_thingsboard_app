@@ -8,7 +8,7 @@ updates:
       - /.github/actions/*
     # Workflow changes land in the development branch first; update this
     # when a new develop/* branch starts.
-    target-branch: develop/2.0
+    target-branch: develop/2.0.1
     schedule:
       interval: weekly
       day: monday

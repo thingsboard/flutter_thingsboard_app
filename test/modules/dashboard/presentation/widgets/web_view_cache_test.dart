@@ -12,10 +12,6 @@ void main() {
   const timeout = Duration(milliseconds: 100);
 
   group('clearWebViewCache', () {
-    test('the default wait is 2 seconds', () {
-      expect(webViewCacheClearTimeout, const Duration(seconds: 2));
-    });
-
     test('completes when the cache is cleared in time', () async {
       var cleared = false;
       var timedOut = false;

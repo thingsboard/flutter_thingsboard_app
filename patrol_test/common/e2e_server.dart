@@ -153,6 +153,24 @@ class E2eServer {
     );
   }
 
+  /// The frame of every test that runs as a customer user: signs in the
+  /// tenant administrator, deletes leftover customers, creates a customer
+  /// with one user in [userGroup] (see [createCustomerUser]) and runs [body].
+  /// The customer is deleted afterwards, also when [body] fails.
+  static Future<void> withCustomerUser(
+    Future<void> Function(E2eServer server, E2eUser user) body, {
+    String userGroup = customerUsersGroup,
+  }) async {
+    final server = await signIn();
+    await server.deleteStaleCustomers();
+    final user = await server.createCustomerUser(userGroup: userGroup);
+    try {
+      await body(server, user);
+    } finally {
+      await server.cleanUpCustomer(user.customerId);
+    }
+  }
+
   /// Creates a customer with one activated customer user in the customer's
   /// [userGroup]. Deleting the customer with [deleteCustomer] also deletes the
   /// user and everything else the customer owns.

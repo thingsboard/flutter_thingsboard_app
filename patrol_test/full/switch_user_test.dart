@@ -10,18 +10,15 @@ import '../common/app_steps.dart';
 import '../common/e2e_env.dart';
 import '../common/e2e_server.dart';
 
-/// Journey 4: after the tenant administrator signs out, a customer user who
-/// signs in sees only their own account and menu. The server builds a
-/// different menu for each role, so state left over from the tenant shows.
+/// After the tenant administrator signs out, a customer user who signs in
+/// sees only their own account and menu. The server builds a different menu
+/// for each role, so state left over from the tenant shows.
 void main() {
   patrolTest(
     'customer user sees nothing of the previous tenant session',
     config: e2eConfig,
     ($) async {
-      final server = await E2eServer.signIn();
-      await server.deleteStaleCustomers();
-      final user = await server.createCustomerUser();
-      try {
+      await E2eServer.withCustomerUser((_, user) async {
         await $.startApp();
         await $.logIn(E2eEnv.tenantEmail, E2eEnv.tenantPassword);
         await $.expectHome();
@@ -40,9 +37,7 @@ void main() {
         expect($(s.auditLogs), findsNothing);
         expect($(E2eEnv.tenantEmail), findsNothing);
         await $.logOut();
-      } finally {
-        await server.cleanUpCustomer(user.customerId);
-      }
+      });
     },
   );
 }

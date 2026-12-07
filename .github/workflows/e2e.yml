@@ -151,6 +151,15 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           # Tries the failed tests once more; see the script.
           script: bash .github/scripts/run-e2e.sh --dart-define-from-file=${{ runner.temp }}/e2e_defines.json
+      - name: Remove tokens and the password from the test reports
+        # The logcat in the reports holds system and web view logs too. Runs
+        # every time, so the job log shows whether any were there.
+        if: always()
+        env:
+          E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
+        run: |
+          .github/scripts/scrub-secrets.sh build/app/outputs/androidTest-results \
+            build/app/reports/androidTests build/e2e
       - name: Upload the test reports
         # Also after a second try that passed, to show why the first failed.
         if: failure() || hashFiles('build/e2e/retried.txt') != ''
@@ -277,32 +286,48 @@ jobs:
           .github/scripts/run-e2e.sh \
             --dart-define-from-file="$RUNNER_TEMP/e2e_defines.json" \
             --device "$SIMULATOR_UDID" --ios "$SIMULATOR_VERSION"
+      - name: Export the test results and remove tokens
+        # The .xcresult bundle itself is not uploaded: its files are binary and
+        # can't be checked for tokens. Its console log and attachments
+        # (screenshots, recordings, text) are, after they and the Patrol output
+        # are scrubbed. Runs every time, so the job log shows whether any
+        # tokens were there.
+        if: always()
+        env:
+          E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
+        run: |
+          for result in build/ios_results_*.xcresult; do
+            [ -d "$result" ] || continue
+            name=$(basename "$result" .xcresult)
+            mkdir -p build/e2e/console
+            xcrun xcresulttool get log --type console --path "$result" \
+              > "build/e2e/console/$name.txt" ||
+              echo "::warning::Could not export the console log of $result."
+            xcrun xcresulttool export attachments --path "$result" \
+              --output-path "build/e2e/attachments/$name" ||
+              echo "::warning::Could not export the attachments of $result."
+          done
+          .github/scripts/scrub-secrets.sh build/e2e
       - name: Upload the test results
         # Also after a second try that passed, to show why the first failed.
         if: failure() || hashFiles('build/e2e/retried.txt') != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: e2e-ios-${{ steps.simulator.outputs.version || env.IOS_VERSION }}-results
-          # Open the .xcresult in Xcode for the log and screenshots of each
-          # test, one per try; build/e2e has the Patrol output of each try.
-          path: |
-            build/ios_results_*.xcresult
-            build/e2e
+          # The Patrol output, console log and attachments of each try.
+          path: build/e2e
           retention-days: 7
       - name: Remove tokens and the password from the app log
         # Anyone signed in to GitHub can download the artifacts of this public
-        # repository. The app logs the web view's sign-in URL with the access
-        # and refresh tokens, so every JWT goes, and the tenant password too.
+        # repository.
         id: app_log_clean
         if: always() && steps.app_log.outcome == 'success'
         env:
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
         run: |
           pkill -f "log stream" || true
-          perl -pe 's/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/<token>/g;
-            s/\Q$ENV{E2E_TENANT_PASSWORD}\E/<password>/g' \
-            "$RUNNER_TEMP/app-raw.log" > "$RUNNER_TEMP/app.log"
-          rm "$RUNNER_TEMP/app-raw.log"
+          mv "$RUNNER_TEMP/app-raw.log" "$RUNNER_TEMP/app.log"
+          .github/scripts/scrub-secrets.sh "$RUNNER_TEMP/app.log"
       - name: Upload the app log
         if: always() && steps.app_log_clean.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

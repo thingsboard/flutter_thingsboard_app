@@ -8,18 +8,15 @@ import 'package:patrol/patrol.dart';
 import '../common/app_steps.dart';
 import '../common/e2e_server.dart';
 
-/// Journey 5: when the server ends the session (here by a password change
-/// elsewhere), the app's next request takes the user back to the login page
-/// instead of looping, crashing or keeping the old data on screen.
+/// When the server ends the session (here by a password change elsewhere),
+/// the app's next request takes the user back to the login page instead of
+/// looping, crashing or keeping the old data on screen.
 void main() {
   patrolTest(
     'app returns to login after the server ends the session',
     config: e2eConfig,
     ($) async {
-      final server = await E2eServer.signIn();
-      await server.deleteStaleCustomers();
-      final user = await server.createCustomerUser();
-      try {
+      await E2eServer.withCustomerUser((_, user) async {
         await $.startApp();
         await $.logIn(user.email, user.password);
         await $.expectHome();
@@ -33,9 +30,7 @@ void main() {
           await $.refreshAlarms();
         }
         await $.expectLoginPage();
-      } finally {
-        await server.cleanUpCustomer(user.customerId);
-      }
+      });
     },
   );
 }
