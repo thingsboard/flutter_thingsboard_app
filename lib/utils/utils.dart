@@ -383,7 +383,7 @@ abstract class Utils {
 
   /// Whether [e] is a request that got no answer from the server: the
   /// connection failed or timed out.
-  static bool isConnectionError(dynamic e) => e is ConnectionFailedError;
+  static bool isConnectionError(Object? e) => e is ConnectionFailedError;
 
   static ColorFilter toColorFilter(Color color) {
     return ColorFilter.mode(color, BlendMode.srcIn);
