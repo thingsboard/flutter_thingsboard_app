@@ -22,8 +22,6 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../helpers/test_dependencies.dart';
 
-class MockOverlayService extends Mock implements IOverlayService {}
-
 class MockTranslations extends Mock implements ICustomTranslationService {}
 
 /// Fails the first page while [online] is false, like the app offline.

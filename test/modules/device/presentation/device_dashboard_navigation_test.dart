@@ -29,10 +29,6 @@ class MockDeviceApi extends Mock implements DeviceControllerApi {}
 
 class MockDeviceProfileApi extends Mock implements DeviceProfileControllerApi {}
 
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
-
-class MockOverlayService extends Mock implements IOverlayService {}
-
 /// The login notifier reads these services when it is created.
 class FakeLogin extends Login {
   @override

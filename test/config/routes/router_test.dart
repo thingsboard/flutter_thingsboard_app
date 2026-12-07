@@ -11,12 +11,9 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
-import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../helpers/test_dependencies.dart';
-
-class MockOverlayService extends Mock implements IOverlayService {}
 
 class MockAuthUser extends Mock implements AuthUser {}
 

@@ -22,13 +22,11 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/connection_error.dart';
 import '../../../../helpers/mock_image_cache.dart';
+import '../../../../helpers/previous_session_mocks.dart'
+    show MockWebViewDataService;
 import '../../../../helpers/test_dependencies.dart';
 
 class MockCommunicationService extends Mock implements ICommunicationService {}
-
-class MockOverlayService extends Mock implements IOverlayService {}
-
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
 
 class MockLiveLocationTrackingService extends Mock
     implements ILiveLocationTrackingService {}
@@ -36,14 +34,10 @@ class MockLiveLocationTrackingService extends Mock
 class MockCustomTranslationService extends Mock
     implements ICustomTranslationService {}
 
-class MockNotificationService extends Mock implements NotificationService {}
-
 class MockMobileAppControllerApi extends Mock
     implements MobileAppControllerApi {}
 
 class MockAuthUser extends Mock implements AuthUser {}
-
-class MockWebViewDataService extends Mock implements IWebViewDataService {}
 
 void main() {
   late MockTbClientService clientService;

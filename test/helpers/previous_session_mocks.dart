@@ -11,12 +11,11 @@ import 'package:thingsboard_app/utils/services/web_view_data/i_web_view_data_ser
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import 'mock_image_cache.dart';
+import 'test_dependencies.dart';
 
 class MockAuthApi extends Mock implements AuthControllerApi {}
 
 class MockUserApi extends Mock implements UserControllerApi {}
-
-class MockNotificationService extends Mock implements NotificationService {}
 
 class MockWebViewDataService extends Mock implements IWebViewDataService {}
 

@@ -21,10 +21,6 @@ import '../helpers/connection_error.dart';
 import '../helpers/mock_image_cache.dart';
 import '../helpers/test_dependencies.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
-
-class MockOverlayService extends Mock implements IOverlayService {}
-
 class MockAuthUser extends Mock implements AuthUser {}
 
 const _endpoint = 'https://tb.example.com:8443';
