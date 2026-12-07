@@ -12,8 +12,6 @@ import 'package:thingsboard_app/utils/services/firebase/i_firebase_service.dart'
 
 import '../../../helpers/test_dependencies.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
-
 void main() {
   late MockFirebaseService firebase;
   late MockEndpointService endpoints;
@@ -33,16 +31,22 @@ void main() {
     addTearDown(getIt.reset);
   });
 
-  Future<void> restore() => restoreDefaultFirebaseApp(
-    init: () async {
-      inits++;
-      apps.add('[DEFAULT]');
-    },
-  );
+  Future<void> sync({required bool removeExisting}) =>
+      syncFirebaseAppWithEndpoint(
+        removeExisting: removeExisting,
+        init: () async {
+          inits++;
+          apps.add('[DEFAULT]');
+        },
+      );
 
-  group('restoreDefaultFirebaseApp', () {
+  void deleteAppsOnClear() {
+    when(firebase.clearApps).thenAnswer((_) async => apps.clear());
+  }
+
+  group('syncFirebaseAppWithEndpoint without removing', () {
     test('re-creates the app on a built-in server that has none', () async {
-      await restore();
+      await sync(removeExisting: false);
 
       expect(inits, 1);
       expect(apps, ['[DEFAULT]']);
@@ -51,7 +55,7 @@ void main() {
     test('leaves a custom server without one', () async {
       when(endpoints.isCustomEndpoint).thenAnswer((_) async => true);
 
-      await restore();
+      await sync(removeExisting: false);
 
       expect(inits, 0);
       expect(apps, isEmpty);
@@ -60,12 +64,45 @@ void main() {
     test('keeps an app that is already there', () async {
       apps.add('[DEFAULT]');
 
-      await restore();
+      await sync(removeExisting: false);
 
       expect(inits, 0);
+      expect(apps, ['[DEFAULT]']);
       verifyNever(endpoints.isCustomEndpoint);
       verifyNever(firebase.clearApps);
-      verifyNever(() => firebase.removeApp(name: any(named: 'name')));
+    });
+  });
+
+  group('syncFirebaseAppWithEndpoint with removing', () {
+    setUp(deleteAppsOnClear);
+
+    test('replaces the app on a built-in server', () async {
+      apps.add('[DEFAULT]');
+
+      await sync(removeExisting: true);
+
+      verifyInOrder([firebase.clearApps, endpoints.isCustomEndpoint]);
+      expect(inits, 1);
+      expect(apps, ['[DEFAULT]']);
+    });
+
+    test('creates the app on a built-in server that has none', () async {
+      await sync(removeExisting: true);
+
+      verify(firebase.clearApps).called(1);
+      expect(inits, 1);
+      expect(apps, ['[DEFAULT]']);
+    });
+
+    test('removes the app on a custom server', () async {
+      apps.add('[DEFAULT]');
+      when(endpoints.isCustomEndpoint).thenAnswer((_) async => true);
+
+      await sync(removeExisting: true);
+
+      verify(firebase.clearApps).called(1);
+      expect(inits, 0);
+      expect(apps, isEmpty);
     });
   });
 }

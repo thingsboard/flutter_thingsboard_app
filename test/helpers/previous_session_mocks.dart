@@ -10,11 +10,11 @@ import 'package:thingsboard_app/modules/notification/application/notification_se
 import 'package:thingsboard_app/utils/services/web_view_data/i_web_view_data_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
+import 'test_dependencies.dart';
+
 class MockAuthApi extends Mock implements AuthControllerApi {}
 
 class MockUserApi extends Mock implements UserControllerApi {}
-
-class MockNotificationService extends Mock implements NotificationService {}
 
 class MockWebViewDataService extends Mock implements IWebViewDataService {}
 
