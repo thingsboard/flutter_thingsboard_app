@@ -5,6 +5,7 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
@@ -156,6 +157,41 @@ void main() {
         ),
       ).called(2);
       verifyNever(() => manager.getFileFromCache(any()));
+    });
+
+    test('clear empties the disk and forgets what the run loaded', () async {
+      final fresh = await _fileInfo('a.png', source: FileSource.Online);
+      serve(() => Stream.value(fresh));
+      when(manager.emptyCache).thenAnswer((_) async {});
+      await cache.load(_url, key: _key).toList();
+
+      await cache.clear();
+      expect(cache.lastFile(_key), isNull);
+      await cache.load(_url, key: _key).toList();
+
+      verify(manager.emptyCache).called(1);
+      verifyNever(() => manager.getFileFromCache(any()));
+      verify(
+        () => manager.getFileStream(
+          any(),
+          key: any(named: 'key'),
+          headers: any(named: 'headers'),
+        ),
+      ).called(2);
+    });
+
+    test('clear deletes the cache folder with files it no longer tracks', () {
+      final folder = Directory.systemTemp.createTempSync('tb_image_cache');
+      addTearDown(() {
+        if (folder.existsSync()) folder.deleteSync(recursive: true);
+      });
+      File('${folder.path}/untracked.png').writeAsBytesSync(_gif);
+      when(manager.emptyCache).thenAnswer((_) async {});
+
+      return TbImageCache(
+        manager,
+        folder: () async => folder,
+      ).clear().then((_) => expect(folder.existsSync(), isFalse));
     });
 
     test('remembers the last file it returned until a load fails', () async {

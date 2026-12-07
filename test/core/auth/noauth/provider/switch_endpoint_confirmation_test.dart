@@ -286,6 +286,7 @@ void main() {
         () => endpoint.setEndpoint(_other),
         () => previous.auth.logout(extra: any(named: 'extra')),
         previous.webData.clear,
+        previous.images.emptyCache,
       ]);
     });
 

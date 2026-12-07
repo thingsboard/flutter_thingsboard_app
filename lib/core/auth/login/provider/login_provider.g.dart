@@ -40,7 +40,7 @@ final class LoginProvider extends $NotifierProvider<Login, LoginState> {
   }
 }
 
-String _$loginHash() => r'14df275f4784d6472e276a09ce3c891cd486a901';
+String _$loginHash() => r'22d28af0435949860e21dd0ae0a3c3d72da2c287';
 
 abstract class _$Login extends $Notifier<LoginState> {
   LoginState build();

@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:jovial_svg/jovial_svg.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:thingsboard_app/locator.dart';
 
 /// Keeps network images on disk with their ETag.
@@ -17,31 +18,50 @@ import 'package:thingsboard_app/locator.dart';
 /// for `no-cache`, the server's default) it is revalidated with
 /// `If-None-Match`. Loads that start while that request is running share its
 /// answer. Once a new file or a 304 has arrived for a key, later loads of it
-/// read the disk only until the app restarts. Anything else, such as no
-/// connection or an error status, is asked again on the next load.
+/// read the disk only until the app restarts or [clear] runs. Anything else,
+/// such as no connection or an error status, is asked again on the next load.
 class TbImageCache {
-  TbImageCache(this._manager);
+  /// [folder] is where the files are kept; [clear] deletes it when given.
+  TbImageCache(this._manager, {this._folder});
 
   /// The app's cache, in its own folder; files unused for 30 days are dropped.
   TbImageCache.disk()
     : this(
         CacheManager(
           Config(
-            'tbImageCache',
+            _cacheKey,
             stalePeriod: const Duration(days: 30),
             maxNrOfCacheObjects: 500,
             fileService: TbImageFileService(),
           ),
         ),
+        folder: () async =>
+            Directory('${(await getTemporaryDirectory()).path}/$_cacheKey'),
       );
 
+  static const _cacheKey = 'tbImageCache';
+
   final BaseCacheManager _manager;
+  final Future<Directory> Function()? _folder;
   final _revalidated = <String>{};
   final _lastFiles = <String, File>{};
 
   /// The file [load] last returned for [key] while the app runs, so an image
   /// can be drawn on its first frame without waiting for the disk.
   File? lastFile(String key) => _lastFiles[key];
+
+  /// Removes every cached image from disk and forgets what this run loaded.
+  Future<void> clear() async {
+    _revalidated.clear();
+    _lastFiles.clear();
+    await _manager.emptyCache();
+    // A download that finished after an earlier clear can leave a file the
+    // cache manager no longer tracks, so emptyCache would not delete it.
+    final folder = await _folder?.call();
+    if (folder != null && await folder.exists()) {
+      await folder.delete(recursive: true);
+    }
+  }
 
   /// The cached file, if there is one, then the file the server returned when
   /// it was revalidated.

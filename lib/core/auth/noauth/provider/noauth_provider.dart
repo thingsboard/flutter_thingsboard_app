@@ -22,6 +22,7 @@ import 'package:thingsboard_app/utils/services/firebase/default_firebase_app.dar
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/services/web_view_data/i_web_view_data_service.dart';
 import 'package:thingsboard_app/utils/silent_request.dart';
+import 'package:thingsboard_app/utils/tb_network_image.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 part 'noauth_provider.g.dart';
@@ -305,6 +306,7 @@ class NoauthProvider extends _$NoauthProvider {
       () => previous.getAuthControllerApi().logout(extra: silentRequestExtra()),
     );
     await _bestEffort('clear web data', getIt<IWebViewDataService>().clear);
+    await _bestEffort('clear cached images', getIt<TbImageCache>().clear);
   }
 
   Future<void> _bestEffort(String step, Future<Object?> Function() run) async {
