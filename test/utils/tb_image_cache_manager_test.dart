@@ -3,6 +3,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
@@ -42,9 +43,11 @@ class _Response implements FileServiceResponse {
 }
 
 /// Answers each request with the next scripted reply and records the headers.
+/// While [gate] is set, replies wait until it completes.
 class _Server extends FileService {
   final replies = <FileServiceResponse Function()>[];
   final requests = <Map<String, String>>[];
+  Completer<void>? gate;
 
   @override
   Future<FileServiceResponse> get(
@@ -52,6 +55,7 @@ class _Server extends FileService {
     Map<String, String>? headers,
   }) async {
     requests.add({...?headers});
+    await gate?.future;
     return replies.removeAt(0)();
   }
 }
@@ -75,10 +79,12 @@ void main() {
     );
   });
 
-  /// One app run: a new [TbImageCache] over the same disk cache. Describes
-  /// each file as it arrives, as `<source> <bytes>`: the cache deletes a
-  /// replaced file once the new one is saved.
-  Future<List<String>> run() => TbImageCache(manager)
+  /// One load; without [cache], in a new app run over the same disk cache.
+  /// Describes each file as it arrives, as `<source> <bytes>`: the cache
+  /// deletes a replaced file once the new one is saved.
+  Future<List<String>> run([
+    TbImageCache? cache,
+  ]) => (cache ?? TbImageCache(manager))
       .load(_url, key: _key)
       .asyncMap(
         (info) async =>
@@ -149,5 +155,59 @@ void main() {
       TbImageCache(manager).load(_url, key: _key),
       emitsError(isA<SocketException>()),
     );
+  });
+
+  test('loads that start during a revalidation share its request', () async {
+    await cacheFirstVersion();
+    final cache = TbImageCache(manager);
+    server
+      ..gate = Completer<void>()
+      ..replies.add(() => _Response(200, eTag: '"v2"', body: [4, 5]));
+
+    final first = run(cache);
+    final second = run(cache);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    server.gate!.complete();
+
+    expect(await first, ['Cache 1,2,3', 'Online 4,5']);
+    expect(await second, ['Cache 1,2,3', 'Online 4,5']);
+    expect(server.requests, hasLength(2));
+  });
+
+  test('a revalidation made offline is tried again in the same run', () async {
+    await cacheFirstVersion();
+    final cache = TbImageCache(manager);
+    server.replies
+      ..add(() => throw const SocketException('offline'))
+      ..add(() => _Response(200, eTag: '"v2"', body: [4, 5]));
+
+    expect(await run(cache), ['Cache 1,2,3']);
+    expect(await run(cache), ['Cache 1,2,3', 'Online 4,5']);
+  });
+
+  test('after a 304 the same run reads the disk only', () async {
+    await cacheFirstVersion();
+    final cache = TbImageCache(manager);
+    server.replies.add(() => _Response(304));
+
+    await run(cache);
+
+    expect(await run(cache), ['Cache 1,2,3']);
+    expect(server.requests, hasLength(2));
+  });
+
+  test('an image the server does not have is asked again', () async {
+    final cache = TbImageCache(manager);
+    server.replies
+      ..add(() => _Response(404))
+      ..add(() => _Response(200, eTag: _etag, body: [1, 2, 3]));
+
+    await expectLater(
+      cache.load(_url, key: _key),
+      emitsError(isA<HttpExceptionWithStatus>()),
+    );
+
+    expect(await run(cache), ['Online 1,2,3']);
+    expect(server.requests, hasLength(2));
   });
 }

@@ -15,9 +15,10 @@ import 'package:thingsboard_app/locator.dart';
 ///
 /// A cached image is returned at once. Once its `max-age` has passed (at once
 /// for `no-cache`, the server's default) it is revalidated with
-/// `If-None-Match`, at most once per key while the app runs: loads that start
-/// while that request is running share its answer, and loads after it read the
-/// disk only.
+/// `If-None-Match`. Loads that start while that request is running share its
+/// answer. Once a new file or a 304 has arrived for a key, later loads of it
+/// read the disk only until the app restarts. Anything else, such as no
+/// connection or an error status, is asked again on the next load.
 class TbImageCache {
   TbImageCache(this._manager);
 
@@ -60,6 +61,7 @@ class TbImageCache {
         return;
       }
     }
+    var answered = false;
     try {
       await for (final response in _manager.getFileStream(
         url,
@@ -67,15 +69,18 @@ class TbImageCache {
         headers: headers,
       )) {
         if (response is FileInfo) {
+          answered |= response.source == FileSource.Online;
           _lastFiles[key] = response.file;
           yield response;
         }
       }
-      _revalidated.add(key);
     } catch (_) {
       _lastFiles.remove(key);
-      _revalidated.add(key);
       rethrow;
+    } finally {
+      if (answered) {
+        _revalidated.add(key);
+      }
     }
   }
 }
@@ -140,7 +145,6 @@ class TbNetworkImage extends StatefulWidget {
     this.width,
     this.height,
     this.semanticLabel,
-    this.cache,
     super.key,
   });
 
@@ -157,9 +161,6 @@ class TbNetworkImage extends StatefulWidget {
   final String? semanticLabel;
   final WidgetBuilder errorBuilder;
 
-  /// Defaults to the [TbImageCache] in the locator.
-  final TbImageCache? cache;
-
   @override
   State<TbNetworkImage> createState() => _TbNetworkImageState();
 }
@@ -171,7 +172,7 @@ class _TbNetworkImageState extends State<TbNetworkImage> {
 
   String _keyOf(TbNetworkImage widget) => widget.cacheKey ?? widget.url;
 
-  TbImageCache get _cache => widget.cache ?? getIt<TbImageCache>();
+  TbImageCache get _cache => getIt<TbImageCache>();
 
   @override
   void initState() {
@@ -232,25 +233,41 @@ class _TbNetworkImageState extends State<TbNetworkImage> {
     );
   }
 
-  Widget _svg(File file) {
-    Widget image = ScalableImageWidget.fromSISource(
-      si: ScalableImageSource.fromSvgFile(file.path, file.readAsString),
-      onError: widget.errorBuilder,
+  Widget _svg(File file) => tbSvgImage(
+    ScalableImageSource.fromSvgFile(file.path, file.readAsString),
+    onError: widget.errorBuilder,
+    color: widget.color,
+    width: widget.width,
+    height: widget.height,
+  );
+}
+
+final _svgCache = ScalableImageCache(size: 50);
+
+/// An SVG from [source], tinted with [color] and sized like an [Image].
+///
+/// Parsed images are kept in a shared cache, so an SVG shown before is drawn
+/// on its first frame.
+Widget tbSvgImage(
+  ScalableImageSource source, {
+  required WidgetBuilder onError,
+  Color? color,
+  double? width,
+  double? height,
+}) {
+  Widget image = ScalableImageWidget.fromSISource(
+    si: source,
+    cache: _svgCache,
+    onError: onError,
+  );
+  if (color != null) {
+    image = ColorFiltered(
+      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+      child: image,
     );
-    final color = widget.color;
-    if (color != null) {
-      image = ColorFiltered(
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        child: image,
-      );
-    }
-    if (widget.width != null || widget.height != null) {
-      image = SizedBox(
-        width: widget.width,
-        height: widget.height,
-        child: image,
-      );
-    }
-    return image;
   }
+  if (width != null || height != null) {
+    image = SizedBox(width: width, height: height, child: image);
+  }
+  return image;
 }

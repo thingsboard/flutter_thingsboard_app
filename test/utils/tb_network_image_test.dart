@@ -5,20 +5,16 @@
 
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jovial_svg/jovial_svg.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/tb_network_image.dart';
 
 import '../helpers/mock_image_cache.dart';
-
-class MockFileService extends Mock implements FileService {}
-
-class MockFileServiceResponse extends Mock implements FileServiceResponse {}
 
 const _url = 'https://tb.example.com/api/images/tenant/logo.png';
 const _key = 'user-1|$_url';
@@ -96,7 +92,7 @@ void main() {
     test(
       'a key loaded before is read from the disk without a request',
       () async {
-        final cached = await _fileInfo('a.png');
+        final cached = await _fileInfo('a.png', source: FileSource.Online);
         serve(() => Stream.value(cached));
         await cache.load(_url, key: _key).toList();
         when(() => manager.getFileFromCache(_key))
@@ -145,43 +141,21 @@ void main() {
       verify(() => manager.getFileStream(_url, key: 'user-2|$_url')).called(1);
     });
 
-    test('loads that start during the revalidation get its answer', () async {
+    test('a revalidation the server did not answer is tried again', () async {
       final cached = await _fileInfo('a.png');
-      final fresh = await _fileInfo('b.png', source: FileSource.Online);
-      final responses = StreamController<FileResponse>.broadcast();
-      serve(() => responses.stream);
+      serve(() => Stream.value(cached));
+      await cache.load(_url, key: _key).toList();
 
-      final first = cache.load(_url, key: _key).toList();
-      final second = cache.load(_url, key: _key).toList();
-      await Future<void>.delayed(Duration.zero);
-      responses
-        ..add(cached)
-        ..add(fresh);
-      await responses.close();
+      await cache.load(_url, key: _key).toList();
 
-      expect(await first, [cached, fresh]);
-      expect(await second, [cached, fresh]);
-      verifyNever(() => manager.getFileFromCache(any()));
-    });
-
-    test('a failed revalidation still counts for the run', () async {
-      final cached = await _fileInfo('a.png');
-      serve(() => Stream.error(const SocketException('offline')));
-      await expectLater(
-        cache.load(_url, key: _key),
-        emitsError(isA<SocketException>()),
-      );
-      when(() => manager.getFileFromCache(_key))
-          .thenAnswer((_) async => cached);
-
-      expect(await cache.load(_url, key: _key).toList(), [cached]);
       verify(
         () => manager.getFileStream(
           any(),
           key: any(named: 'key'),
           headers: any(named: 'headers'),
         ),
-      ).called(1);
+      ).called(2);
+      verifyNever(() => manager.getFileFromCache(any()));
     });
 
     test('remembers the last file it returned until a load fails', () async {
@@ -202,45 +176,17 @@ void main() {
     });
   });
 
-  group('TbImageFileService', () {
-    late MockFileService http;
-    late MockFileServiceResponse response;
-
-    setUp(() {
-      http = MockFileService();
-      response = MockFileServiceResponse();
-      when(() => response.validTill).thenReturn(DateTime(2100));
-      when(() => http.get(any(), headers: any(named: 'headers')))
-          .thenAnswer((_) async => response);
-    });
-
-    test('a 304 leaves the cached file stale', () async {
-      when(() => response.statusCode).thenReturn(HttpStatus.notModified);
-      when(() => response.eTag).thenReturn('"etag"');
-
-      final result = await TbImageFileService(http)
-          .get(_url, headers: _headers);
-
-      expect(result.validTill.isAfter(DateTime.now()), isFalse);
-      expect(result.statusCode, HttpStatus.notModified);
-      expect(result.eTag, '"etag"');
-      verify(() => http.get(_url, headers: _headers)).called(1);
-    });
-
-    test('a new file keeps the freshness the server sent', () async {
-      when(() => response.statusCode).thenReturn(HttpStatus.ok);
-
-      final result = await TbImageFileService(http).get(_url);
-
-      expect(result, same(response));
-    });
-  });
-
   group('TbNetworkImage', () {
+    setUp(() {
+      getIt.registerSingleton(cache);
+      addTearDown(() => getIt.unregister<TbImageCache>());
+    });
+
     /// Pumps the image and returns the controller that feeds its load.
     Future<StreamController<FileResponse>> pumpImage(
-      WidgetTester tester,
-    ) async {
+      WidgetTester tester, {
+      String key = _key,
+    }) async {
       final responses = StreamController<FileResponse>();
       addTearDown(responses.close);
       serve(() => responses.stream);
@@ -249,11 +195,10 @@ void main() {
           home: Center(
             child: TbNetworkImage(
               url: _url,
-              cacheKey: _key,
+              cacheKey: key,
               headers: _headers,
               width: 64,
               height: 64,
-              cache: cache,
               errorBuilder: (_) => const Text('no image'),
             ),
           ),
@@ -393,6 +338,52 @@ void main() {
           headers: any(named: 'headers'),
         ),
       ).called(1);
+    });
+
+    testWidgets('a new key loads its own image instead of the old one', (
+      tester,
+    ) async {
+      final responses = await pumpImage(tester);
+      final info = await tester.runAsync(() => _fileInfo('a.png'));
+      await deliver(tester, responses, info!);
+
+      await pumpImage(tester, key: 'user-2|$_url');
+
+      verify(
+        () =>
+            manager.getFileStream(_url, key: 'user-2|$_url', headers: _headers),
+      ).called(1);
+      expect(find.byType(Image), findsNothing);
+      expect(find.text('no image'), findsNothing);
+    });
+
+    testWidgets('a new key after a failed load shows the empty box again', (
+      tester,
+    ) async {
+      final responses = await pumpImage(tester);
+      responses.addError(const HttpExceptionWithStatus(404, 'Not found'));
+      await tester.pump();
+
+      await pumpImage(tester, key: 'user-2|$_url');
+
+      expect(find.text('no image'), findsNothing);
+      expect(tester.getSize(find.byType(TbNetworkImage)), const Size(64, 64));
+    });
+
+    testWidgets('an SVG shown before is drawn on its first frame', (
+      tester,
+    ) async {
+      Finder svgWidgets() =>
+          find.byWidgetPredicate((widget) => widget is ScalableImageWidget);
+      final responses = await pumpImage(tester);
+      final info = await tester.runAsync(() => _fileInfo('c.svg', text: _svg));
+      await deliver(tester, responses, info!);
+      expect(svgWidgets(), findsNWidgets(2));
+      await tester.pumpWidget(const SizedBox());
+
+      await pumpImage(tester);
+
+      expect(svgWidgets(), findsNWidgets(2));
     });
   });
 }

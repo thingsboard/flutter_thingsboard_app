@@ -247,14 +247,19 @@ abstract class Utils {
   }) {
     final uriData = UriData.parse(base64);
     if (uriData.mimeType == 'image/svg+xml') {
-      return _svgImageFromUrl(
-        context,
-        base64,
+      return tbSvgImage(
+        ScalableImageSource.fromSvgHttpUrl(Uri.parse(base64)),
         color: color,
         width: width,
         height: height,
-        semanticLabel: semanticLabel,
-        onError: onError,
+        onError: (context) => _onErrorImage(
+          context,
+          color: color,
+          width: width,
+          height: height,
+          semanticLabel: semanticLabel,
+          onError: onError,
+        ),
       );
     } else {
       return Image.memory(
@@ -273,36 +278,6 @@ abstract class Utils {
         ),
       );
     }
-  }
-
-  static Widget _svgImageFromUrl(
-    BuildContext context,
-    String imageUrl, {
-    Color? color,
-    double? width,
-    double? height,
-    String? semanticLabel,
-    Widget Function(BuildContext)? onError,
-  }) {
-    Widget image = ScalableImageWidget.fromSISource(
-      si: ScalableImageSource.fromSvgHttpUrl(Uri.parse(imageUrl)),
-      onError: (context) => _onErrorImage(
-        context,
-        color: color,
-        width: width,
-        height: height,
-        semanticLabel: semanticLabel,
-        onError: onError,
-      ),
-    );
-    if (color != null) {
-      final colorFilter = ColorFilter.mode(color, BlendMode.srcIn);
-      image = ColorFiltered(colorFilter: colorFilter, child: image);
-    }
-    if (height != null || width != null) {
-      image = SizedBox(width: width, height: height, child: image);
-    }
-    return image;
   }
 
   static Widget _onErrorImage(
