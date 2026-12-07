@@ -381,8 +381,8 @@ abstract class Utils {
     return url.startsWith(_imageBase64UrlPrefix);
   }
 
-  /// Whether [e] is a request that got no answer from the server: the
-  /// connection failed or timed out.
+  /// Whether [e] is a [ConnectionFailedError], a request that got no answer
+  /// from the server. A receive or send timeout is not one.
   static bool isConnectionError(Object? e) => e is ConnectionFailedError;
 
   static ColorFilter toColorFilter(Color color) {
