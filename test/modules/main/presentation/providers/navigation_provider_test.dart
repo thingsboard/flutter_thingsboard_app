@@ -6,10 +6,10 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
 import 'package:thingsboard_app/core/auth/login/models/mobile_basic_info.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
+import 'package:thingsboard_app/core/logger/tb_logger.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/main/domain/models/navigation_item_data.dart';
 import 'package:thingsboard_app/modules/main/domain/models/navigation_state.dart';
@@ -20,11 +20,8 @@ import 'package:thingsboard_app/utils/services/layouts/pages_layout.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
+import '../../../../helpers/test_dependencies.dart';
 import 'navigation_test_utils.dart';
-
-class MockOverlayService extends Mock implements IOverlayService {}
-
-class MockDeviceInfoService extends Mock implements IDeviceInfoService {}
 
 class FakeLogin extends Login {
   FakeLogin(this.loginState);
@@ -44,6 +41,7 @@ void main() {
   setUp(() {
     getIt
       ..registerLazySingleton<IOverlayService>(() => MockOverlayService())
+      ..registerLazySingleton<TbLogger>(() => MockTbLogger())
       ..registerLazySingleton<IDeviceInfoService>(
         () => MockDeviceInfoService(),
       );

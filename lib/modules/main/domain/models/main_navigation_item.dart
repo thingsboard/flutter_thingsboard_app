@@ -22,6 +22,8 @@ class TbMainNavigationItem extends Equatable {
   final String path;
   final String? id;
   final bool showAdditionalIcon;
+
+  /// Not read by `TbNavigationBarWidget`, which shows [additionalIconLarge].
   final Widget? additionalIconSmall;
   final Widget? additionalIconLarge;
 
