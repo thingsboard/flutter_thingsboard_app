@@ -286,25 +286,20 @@ jobs:
           .github/scripts/run-e2e.sh \
             --dart-define-from-file="$RUNNER_TEMP/e2e_defines.json" \
             --device "$SIMULATOR_UDID" --ios "$SIMULATOR_VERSION"
-      - name: Export the test results and remove tokens
+      - name: Export the test attachments and remove tokens
         # The .xcresult bundle itself is not uploaded: its files are binary and
-        # can't be checked for tokens. Its console log and attachments
-        # (screenshots, recordings, text) are, after they and the Patrol output
-        # are scrubbed. Runs every time, so the job log shows whether any
-        # tokens were there.
+        # can't be checked for tokens. It has no console log; its attachments
+        # (screenshots, recordings, text) are uploaded, after they and the
+        # Patrol output are scrubbed. Runs every time, so the job log shows
+        # whether any tokens were there.
         if: always()
         env:
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
         run: |
           for result in build/ios_results_*.xcresult; do
             [ -d "$result" ] || continue
-            name=$(basename "$result" .xcresult)
-            mkdir -p build/e2e/console
-            xcrun xcresulttool get log --type console --path "$result" \
-              > "build/e2e/console/$name.txt" ||
-              echo "::warning::Could not export the console log of $result."
             xcrun xcresulttool export attachments --path "$result" \
-              --output-path "build/e2e/attachments/$name" ||
+              --output-path "build/e2e/attachments/$(basename "$result" .xcresult)" ||
               echo "::warning::Could not export the attachments of $result."
           done
           .github/scripts/scrub-secrets.sh build/e2e
@@ -314,7 +309,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: e2e-ios-${{ steps.simulator.outputs.version || env.IOS_VERSION }}-results
-          # The Patrol output, console log and attachments of each try.
+          # The Patrol output and the attachments of each try.
           path: build/e2e
           retention-days: 7
       - name: Remove tokens and the password from the app log
