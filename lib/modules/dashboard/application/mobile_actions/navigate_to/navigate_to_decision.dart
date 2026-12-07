@@ -75,6 +75,9 @@ NavigateToDecision decideNavigateTo(
       if (!_isNotEmptyString(dashboardId)) {
         return const InvalidTarget('Dashboard target has no dashboard id.');
       }
+      if (!_isEntityId(dashboardId)) {
+        return InvalidTarget('Dashboard id is not valid: $dashboardId.');
+      }
       return _decideForPage(
         PageLayout(dashboardId: dashboardId as String),
         tabPaths,
@@ -86,20 +89,7 @@ NavigateToDecision decideNavigateTo(
       if (!_isNotEmptyString(path) || !(path as String).startsWith('/')) {
         return const InvalidTarget('Custom page path must start with "/".');
       }
-      if (path.startsWith(_webViewPathPrefix)) {
-        return _decideForWebView(
-          path.substring(_webViewPathPrefix.length),
-          tabPaths,
-          canOpen,
-          routeExists,
-        );
-      }
-      return _decideForPage(
-        PageLayout(path: path),
-        tabPaths,
-        canOpen,
-        routeExists,
-      );
+      return _decideForCustomPath(path, tabPaths, canOpen, routeExists);
     case 'WEB_VIEW':
       return _decideForWebView(json['url'], tabPaths, canOpen, routeExists);
     default:
@@ -110,6 +100,78 @@ NavigateToDecision decideNavigateTo(
 /// A custom path under this prefix opens a web view, so its URL gets the same
 /// check as a web view target.
 const _webViewPathPrefix = '/url/';
+
+/// The built-in pages by their path, so a custom path to one of them gets the
+/// same role check as a `DEFAULT` target.
+final _builtInPageByPath = {
+  for (final page in Pages.values)
+    if (page != Pages.undefined)
+      NavigationHelper.getPath(PageLayout(id: page)): page,
+};
+
+/// Entity details a custom path may open, by the path before the entity id,
+/// with the list page whose role check they share.
+const _detailsListPage = {
+  '/alarms/alarmDetails': Pages.alarms,
+  '/device': Pages.device_list,
+  '/asset': Pages.assets,
+  '/customers/customer': Pages.customers,
+};
+
+/// Opens a custom path only when it is a page of the signed-in app: a built-in
+/// page, a dashboard, entity details, the profile or a web view, each with the
+/// checks its own target type gets. Anything else, including sign-in, sign-up,
+/// server selection and routes that need data a path can't carry, is refused,
+/// because any dashboard script can send this action.
+NavigateToDecision _decideForCustomPath(
+  String path,
+  List<String> tabPaths,
+  bool Function(PageLayout page) canOpen,
+  bool Function(String path) routeExists,
+) {
+  if (path.startsWith(_webViewPathPrefix)) {
+    return _decideForWebView(
+      path.substring(_webViewPathPrefix.length),
+      tabPaths,
+      canOpen,
+      routeExists,
+    );
+  }
+  final uri = Uri.tryParse(path);
+  final segments =
+      uri?.pathSegments.where((s) => s.isNotEmpty).toList() ?? const <String>[];
+  final query = uri?.hasQuery == true ? '?${uri!.query}' : '';
+  NavigateToDecision decide(PageLayout page, {PageLayout? access}) =>
+      _decideForPage(page, tabPaths, canOpen, routeExists, access: access);
+  if (segments.length == 1) {
+    final builtIn = _builtInPageByPath['/${segments.first}'];
+    if (builtIn != null) {
+      return query.isEmpty
+          ? decide(PageLayout(id: builtIn))
+          : decide(
+              PageLayout(path: '/${segments.first}$query'),
+              access: PageLayout(id: builtIn),
+            );
+    }
+    if (segments.first == 'profile') {
+      return decide(PageLayout(path: '/profile$query'));
+    }
+  } else if (segments.length >= 2 && _isEntityId(segments.last)) {
+    final id = segments.last;
+    final prefix = '/${segments.take(segments.length - 1).join('/')}';
+    if (prefix == '/dashboard') {
+      return decide(PageLayout(dashboardId: id));
+    }
+    final listPage = _detailsListPage[prefix];
+    if (listPage != null) {
+      return decide(
+        PageLayout(path: '$prefix/$id'),
+        access: PageLayout(id: listPage),
+      );
+    }
+  }
+  return InvalidTarget("The app doesn't open $path from a widget.");
+}
 
 NavigateToDecision _decideForWebView(
   Object? value,
@@ -124,17 +186,19 @@ NavigateToDecision _decideForWebView(
   return _decideForPage(PageLayout(url: url), tabPaths, canOpen, routeExists);
 }
 
+/// [access] is the page whose role check applies, when it isn't [page] itself.
 NavigateToDecision _decideForPage(
   PageLayout page,
   List<String> tabPaths,
   bool Function(PageLayout page) canOpen,
-  bool Function(String path) routeExists,
-) {
+  bool Function(String path) routeExists, {
+  PageLayout? access,
+}) {
   final path = NavigationHelper.getPath(page);
   if (tabPaths.contains(path)) {
     return SwitchToTab(path);
   }
-  if (!canOpen(page)) {
+  if (!canOpen(access ?? page)) {
     return const NoAccess();
   }
   if (!routeExists(path)) {
@@ -159,6 +223,15 @@ String? _webViewUrl(Object? value) {
   }
   return url;
 }
+
+/// Dashboard and entity ids are UUIDs. Checking that keeps an id from adding
+/// path segments of its own (`../selectRegion`).
+bool _isEntityId(Object? value) =>
+    value is String &&
+    RegExp(
+      r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+      caseSensitive: false,
+    ).hasMatch(value);
 
 bool _isNotEmptyString(Object? value) =>
     value is String && value.trim().isNotEmpty;

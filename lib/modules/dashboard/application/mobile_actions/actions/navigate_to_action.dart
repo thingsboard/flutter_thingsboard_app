@@ -12,12 +12,12 @@ import 'package:thingsboard_app/config/routes/v2/router_2.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/modules/dashboard/application/can_open_dashboard.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/mobile_action.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/navigate_to/navigate_to_decision.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/results/navigation_result.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/widget_mobile_action_result.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/widget_mobile_action_type.dart';
-import 'package:thingsboard_app/modules/main/presentation/home_after_sign_in.dart';
 import 'package:thingsboard_app/modules/main/presentation/providers/navigation_helper.dart';
 import 'package:thingsboard_app/modules/main/presentation/providers/navigation_provider.dart';
 
@@ -52,13 +52,7 @@ class NavigateToAction extends MobileAction {
           .toList(),
       canOpen: (page) =>
           NavigationHelper.isPageVisible(page, container.read(loginProvider)),
-      routeExists: (path) {
-        final match = router.configuration.findMatch(Uri.parse(path));
-        // A route with its own redirect needs `extra`, which a path can't carry.
-        return !match.isError &&
-            match.isNotEmpty &&
-            match.last.route.redirect == null;
-      },
+      routeExists: (path) => appHasRoute(router, path),
     );
     log.debug(
       'navigateTo ${args.length > 1 ? args[1] : null}: '
@@ -96,4 +90,10 @@ class NavigateToAction extends MobileAction {
     WidgetsBinding.instance.addPostFrameCallback((_) => navigate());
     WidgetsBinding.instance.scheduleFrame();
   }
+}
+
+/// Whether [router] has a page at [path].
+bool appHasRoute(GoRouter router, String path) {
+  final match = router.configuration.findMatch(Uri.parse(path));
+  return !match.isError && match.isNotEmpty;
 }

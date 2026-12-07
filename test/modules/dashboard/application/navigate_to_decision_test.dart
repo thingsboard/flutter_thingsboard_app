@@ -27,10 +27,15 @@ void main() {
 
   group('decideNavigateTo', () {
     test('HOME switches to the first page', () {
-      final decision = decide({'type': 'HOME'}, homePath: '/dashboard/abc');
+      final decision = decide({
+        'type': 'HOME',
+      }, homePath: '/dashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d');
 
       expect(decision, isA<SwitchToTab>());
-      expect((decision as SwitchToTab).path, '/dashboard/abc');
+      expect(
+        (decision as SwitchToTab).path,
+        '/dashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      );
     });
 
     test('HOME without a home page is an invalid target', () {
@@ -67,17 +72,32 @@ void main() {
 
     test('a dashboard in the layout switches to its tab', () {
       final decision = decide(
-        {'type': 'DASHBOARD', 'dashboardId': 'abc'},
-        tabPaths: const ['/home', '/dashboard/abc'],
+        {
+          'type': 'DASHBOARD',
+          'dashboardId': '0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+        },
+        tabPaths: const [
+          '/home',
+          '/dashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+        ],
       );
 
-      expect((decision as SwitchToTab).path, '/dashboard/abc');
+      expect(
+        (decision as SwitchToTab).path,
+        '/dashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      );
     });
 
     test('a dashboard outside the layout opens on top', () {
-      final decision = decide({'type': 'DASHBOARD', 'dashboardId': 'abc'});
+      final decision = decide({
+        'type': 'DASHBOARD',
+        'dashboardId': '0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      });
 
-      expect((decision as OpenOnTop).path, '/dashboard/abc');
+      expect(
+        (decision as OpenOnTop).path,
+        '/dashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      );
     });
 
     test('a web view target opens its encoded url', () {
@@ -92,25 +112,129 @@ void main() {
       );
     });
 
-    test('a custom path without a matching route is an invalid target', () {
+    test('an allowed custom path without a route in this app is invalid', () {
       final decision = decide({
         'type': 'CUSTOM',
-        'path': '/nowhere',
-      }, routeExists: (path) => path != '/nowhere');
+        'path': '/liveTracking',
+      }, routeExists: (path) => path != '/liveTracking');
 
       expect(decision, isA<InvalidTarget>());
     });
 
-    test('a custom path that is a route opens on top', () {
+    test('a custom path to a built-in page opens on top', () {
       final decision = decide({'type': 'CUSTOM', 'path': '/notifications'});
 
       expect((decision as OpenOnTop).path, '/notifications');
     });
 
-    test('a dashboard outside the layout carries its id for the check', () {
-      final decision = decide({'type': 'DASHBOARD', 'dashboardId': 'abc'});
+    test('a custom path to a built-in page that is a tab switches to it', () {
+      final decision = decide({'type': 'CUSTOM', 'path': '/alarms'});
 
-      expect((decision as OpenOnTop).dashboardId, 'abc');
+      expect((decision as SwitchToTab).path, '/alarms');
+    });
+
+    test('a custom path to a built-in page gets its role check', () {
+      final decision = decide({
+        'type': 'CUSTOM',
+        'path': '/auditLogs',
+      }, canOpen: (page) => page.id != Pages.audit_logs);
+
+      expect(decision, isA<NoAccess>());
+    });
+
+    test('a custom dashboard path gets the dashboard check', () {
+      final decision = decide({
+        'type': 'CUSTOM',
+        'path': '/dashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      });
+
+      expect(
+        (decision as OpenOnTop).path,
+        '/dashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      );
+      expect(decision.dashboardId, '0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d');
+    });
+
+    test('custom entity details get the role check of their list page', () {
+      const target = {
+        'type': 'CUSTOM',
+        'path': '/device/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      };
+
+      expect(
+        (decide(target) as OpenOnTop).path,
+        '/device/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      );
+      expect(
+        decide(target, canOpen: (page) => page.id != Pages.device_list),
+        isA<NoAccess>(),
+      );
+    });
+
+    test('a custom path keeps its query and its page role check', () {
+      const target = {'type': 'CUSTOM', 'path': '/deviceList?active=true'};
+
+      expect((decide(target) as OpenOnTop).path, '/deviceList?active=true');
+      expect(
+        decide(target, canOpen: (page) => page.id != Pages.device_list),
+        isA<NoAccess>(),
+      );
+      expect(
+        (decide(
+          target,
+          tabPaths: ['/home', '/deviceList?active=true'],
+        ) as SwitchToTab).path,
+        '/deviceList?active=true',
+      );
+    });
+
+    test('a dashboard id that is not an id is refused', () {
+      for (final id in ['../selectRegion', 'abc']) {
+        expect(
+          decide({'type': 'DASHBOARD', 'dashboardId': id}),
+          isA<InvalidTarget>(),
+        );
+      }
+    });
+
+    test('a custom path to the profile opens on top', () {
+      final decision = decide({'type': 'CUSTOM', 'path': '/profile'});
+
+      expect((decision as OpenOnTop).path, '/profile');
+    });
+
+    for (final path in [
+      '/nowhere',
+      '/login',
+      '/register',
+      '/selectRegion',
+      '/api/noauth/qr?host=evil.example&secret=x',
+      '/dashboard',
+      '/fullscreenDashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      '/auditLogDetails',
+      '/espBleProvisioning',
+      '/profile/changePassword',
+      '/profile/edit',
+      '/device/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d/extra',
+      '/dashboard/..%2FselectRegion',
+      '/device/..%2FselectRegion',
+      '/device/not-an-id',
+    ]) {
+      test('custom path "$path" is refused', () {
+        expect(decide({'type': 'CUSTOM', 'path': path}), isA<InvalidTarget>());
+      });
+    }
+
+    test('a dashboard outside the layout carries its id for the check', () {
+      final decision = decide({
+        'type': 'DASHBOARD',
+        'dashboardId': '0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      });
+
+      expect(
+        (decision as OpenOnTop).dashboardId,
+        '0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
+      );
     });
 
     test('a built-in page opened on top carries no dashboard id', () {
@@ -212,9 +336,9 @@ void main() {
         (decide({
           'type': 'DASHBOARD',
           ...leftovers,
-          'dashboardId': 'abc',
+          'dashboardId': '0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
         }) as OpenOnTop).path,
-        '/dashboard/abc',
+        '/dashboard/0b8f2c3e-1d2a-4f5b-9c6d-7e8f9a0b1c2d',
       );
       expect(
         (decide({

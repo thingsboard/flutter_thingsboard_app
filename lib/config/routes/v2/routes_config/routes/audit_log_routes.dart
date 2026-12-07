@@ -26,9 +26,7 @@ final auditLogRoutes = [
   ),
   GoRoute(
     path: AuditLogRoutes.auditLogDetais,
-    // Opened only with the audit log as `extra`; a bare path leads home.
-    redirect: (context, state) =>
-        state.extra is AuditLog ? null : HomeRoutes.home,
+    redirect: requireExtra<AuditLog>(),
     builder: (context, state) => AuditLogDetailsPage(state.extra! as AuditLog),
   ),
 ];

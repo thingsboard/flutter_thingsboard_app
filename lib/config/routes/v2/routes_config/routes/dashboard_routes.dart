@@ -27,9 +27,7 @@ final dashboardRoutes = [
 
   GoRoute(
     path: DashboardRoutes.dashboard,
-    // Opened only with its arguments as `extra`; a bare path leads home.
-    redirect: (context, state) =>
-        state.extra is DashboardArgumentsEntity ? null : HomeRoutes.home,
+    redirect: requireExtra<DashboardArgumentsEntity>(),
     builder: (context, state) {
       final args = state.extra! as DashboardArgumentsEntity;
 

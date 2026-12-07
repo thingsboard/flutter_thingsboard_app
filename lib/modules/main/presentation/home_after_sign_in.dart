@@ -10,19 +10,13 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/dashboard_routes.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
-import 'package:thingsboard_app/core/logger/tb_logger.dart';
-import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/modules/dashboard/application/can_open_dashboard.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/entites/dashboard_arguments.dart';
 import 'package:thingsboard_app/modules/main/presentation/providers/navigation_provider.dart';
-import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
-import 'package:thingsboard_app/utils/silent_request.dart';
-import 'package:thingsboard_client/thingsboard_client.dart';
 
 /// [path] is where the app goes; [dashboardOnTop] opens over it, so Back
 /// leads to the main screen.
 typedef HomeAfterSignIn = ({String path, String? dashboardOnTop});
-
-const _dashboardCheckTimeout = Duration(seconds: 5);
 
 /// Picks the page to open after sign-in from the user's `defaultDashboardId`
 /// and `defaultDashboardFullscreen`, as the web UI does; null when there is
@@ -159,34 +153,4 @@ Future<bool> whenRouterAt(
   return arrived.future.whenComplete(
     () => router.routerDelegate.removeListener(onChange),
   );
-}
-
-/// False only when the server reports the dashboard as missing or forbidden:
-/// after any other failure the dashboard opens and shows its own error.
-Future<bool> canOpenDashboard(String dashboardId) async {
-  try {
-    await getIt<ITbClientService>().client
-        .getDashboardControllerApi()
-        .getDashboardInfoById(
-          dashboardId: dashboardId,
-          extra: silentRequestExtra(),
-        )
-        .timeout(_dashboardCheckTimeout);
-    return true;
-  } catch (e) {
-    if (e is! TimeoutException) {
-      final error = toThingsboardError(e);
-      if (error.status == 403 ||
-          error.status == 404 ||
-          error.errorCode == ThingsBoardErrorCode.permissionDenied ||
-          error.errorCode == ThingsBoardErrorCode.itemNotFound) {
-        return false;
-      }
-    }
-    getIt<TbLogger>().warn(
-      'Could not check the dashboard $dashboardId, opening it anyway',
-      e,
-    );
-    return true;
-  }
 }

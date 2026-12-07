@@ -28,16 +28,12 @@ class EspProvisioningArgs {
   final String pop;
 }
 
-/// Only the provisioning action passes [EspProvisioningArgs] as `extra`; any
-/// other way to these paths leads home.
-String? _withoutArgsGoHome(GoRouterState state) =>
-    state.extra is EspProvisioningArgs ? null : HomeRoutes.home;
-
 // ESP provisioning routes
 final espProvisioningRoutes = [
   GoRoute(
     path: EspProvisioningRoutes.espBleProvisioning,
-    redirect: (context, state) => _withoutArgsGoHome(state),
+    // Only the provisioning action passes the args.
+    redirect: requireExtra<EspProvisioningArgs>(),
     builder: (context, state) {
       final args = state.extra! as EspProvisioningArgs;
       return EspBleProvisioningView(
@@ -51,7 +47,7 @@ final espProvisioningRoutes = [
 
   GoRoute(
     path: EspProvisioningRoutes.espSoftApProvisioning,
-    redirect: (context, state) => _withoutArgsGoHome(state),
+    redirect: requireExtra<EspProvisioningArgs>(),
     builder: (context, state) {
       final args = state.extra! as EspProvisioningArgs;
       return EspSoftApView(
