@@ -128,8 +128,6 @@ class FakeClientService implements ITbClientService {
 
 class MockLiveTracking extends Mock implements ILiveLocationTrackingService {}
 
-class MockDeviceInfo extends Mock implements IDeviceInfoService {}
-
 void main() {
   group('resolveSwitchHost', () {
     const previousEndpoint = 'https://previous';
@@ -205,7 +203,7 @@ void main() {
       when(liveTracking.teardownForLogout).thenAnswer((_) async {});
       firebase = MockFirebaseService();
       when(firebase.clearApps).thenAnswer((_) async {});
-      final deviceInfo = MockDeviceInfo();
+      final deviceInfo = MockDeviceInfoService();
       when(deviceInfo.getApplicationId).thenReturn('org.thingsboard.app');
       when(deviceInfo.getPlatformType).thenReturn(PlatformType.IOS);
 

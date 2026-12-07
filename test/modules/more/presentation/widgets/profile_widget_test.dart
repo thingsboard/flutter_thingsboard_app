@@ -14,7 +14,7 @@ import 'package:thingsboard_app/modules/more/presentation/widgets/profile_widget
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
+import '../../../../helpers/test_dependencies.dart';
 
 void main() {
   late MockEndpointService endpoints;

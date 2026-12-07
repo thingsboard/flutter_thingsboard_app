@@ -18,8 +18,7 @@ import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart'
 import 'package:thingsboard_app/utils/services/wl_provider.dart';
 
 import '../../../../../helpers/fake_wl.dart';
-
-class MockEndpointService extends Mock implements IEndpointService {}
+import '../../../../../helpers/test_dependencies.dart';
 
 void main() {
   late MockEndpointService endpoints;

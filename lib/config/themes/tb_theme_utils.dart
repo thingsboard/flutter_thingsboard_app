@@ -12,8 +12,6 @@ abstract class TbThemeUtils {
       // ignore: deprecated_member_use
       _mergeColors(Colors.teal, {'500': Colors.teal[800]!.value});
   static final tbAccent = _mergeColors(Colors.deepOrange, {});
-  static final tbPrimaryColor = tbPrimary[500]!;
-  static final tbAccentColor = tbAccent[500]!;
   static ThemeData createTheme(PaletteSettings? paletteSettings) {
     final primarySwatch = materialColorFromPalette(
       paletteSettings?.primaryPalette,

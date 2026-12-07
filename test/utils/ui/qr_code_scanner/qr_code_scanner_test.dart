@@ -14,7 +14,7 @@ import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service
 import 'package:thingsboard_app/utils/translation_utils.dart';
 import 'package:thingsboard_app/utils/ui/qr_code_scanner/qr_code_scanner.dart';
 
-class MockOverlayService extends Mock implements IOverlayService {}
+import '../../../helpers/test_dependencies.dart';
 
 const _permissions = MethodChannel('flutter.baseflow.com/permissions/methods');
 const _cameraPermission = 1;

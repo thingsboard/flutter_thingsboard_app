@@ -2,13 +2,29 @@
 
 ## Unreleased
 
+### Breaking
+
+Unused code was removed. An app built on this one that references any of the following no longer compiles:
+
+- `IUserService` and `UserService`, and the `UserLoggedInEvent` and `AppLifecycleStateChangedEvent` communication events.
+- `MobileBasicInfo.storeInfo` and `versionInfo`.
+- `Region.regionFromString`: use `Region.values.byName`.
+- The `PrivacyPolicy` and `TermsOfUse` pages: use `SignUpAgreementPage(agreement: SignUpAgreement.privacyPolicy)` or `SignUpAgreement.termsOfUse`.
+- `SingUpFieldWidget` is renamed `SignUpFieldWidget`, and its `suffixIcon` parameter is removed.
+- `TbThemeUtils.tbPrimaryColor` and `tbAccentColor`: use `TbThemeUtils.tbPrimary.shade500` and `tbAccent.shade500`.
+- `NavigationHelper.getLabel` and the `LocationActionResultMapper` mixin.
+- `PageDataPagingController.items`: the `items` extension from `infinite_scroll_pagination` returns the same list; import `package:infinite_scroll_pagination/infinite_scroll_pagination.dart` to use it.
+- Parameters and fields nothing passed or read: `DashboardWidget.pageController`, `ProfilePreviewWidget.loadingNotifier`, `AlarmQueryV2.affectedEntityId`, `AlarmDetailsErrorState.message`, `LastTrackingRecord.lastError` and the `plugin` parameter of `LiveTrackingNotifications`.
+- `Wl.loadLoginWhiteLabelingParams` no longer takes a `context`.
+
 ### Added
 
-- Dashboards: the **Navigate to page** widget mobile action. A widget button can take the user to the app's Home (the first page of the layout), a built-in page, a dashboard, a custom page or a web view. A page that is a tab switches to that tab, closing what was open on top of the tabs; any other page opens on top of the current one, even if the layout hides it. When the user's role can't read the page, the dashboard doesn't exist or the user has no access to it, or the target isn't valid, the app stays where it is and the widget's error handling shows the reason. The action is configured in the ThingsBoard widget action editor (thingsboard/thingsboard#16890).
+- Dashboards: the **Navigate to page** widget mobile action. A widget button can take the user to the app's Home (the first page of the layout), a built-in page, a dashboard, a custom page or a web view. A custom page must be one a signed-in user can open from the app (a built-in page, a dashboard, alarm, device, asset or customer details, the profile, or a web view); sign-in, sign-up and server selection pages are refused. A page that is a tab switches to that tab, closing what was open on top of the tabs; any other page opens on top of the current one, even if the layout hides it. When the user's role can't read the page, the dashboard doesn't exist or the user has no access to it, or the target isn't valid, the app stays where it is and the widget's error handling shows the reason. The action is configured in the ThingsBoard widget action editor (thingsboard/thingsboard#16890).
 
 ### Fixed
 
 - Web view pages in the mobile bundle layout saved without a scheme (no `https://` or `http://`, for example `thingsboard.io/docs`) no longer load forever: the app opens them over `https://`.
+- `TbNavigationBarWidget` applies `selectedTextStyle` and `unSelectedTextStyle`; they were ignored.
 - iOS: builds made with Xcode 27 (iOS 27 SDK) no longer close at launch on iOS 27. The app now uses the UIScene life cycle, which iOS 27 requires of such builds. `url_launcher_ios` (6.4.2) and `image_picker_ios` (0.8.13+16) are updated for it.
 
 ## 2.0.0 (2026-11-25)
