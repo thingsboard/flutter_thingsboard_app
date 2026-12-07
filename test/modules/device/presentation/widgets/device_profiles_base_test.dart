@@ -146,6 +146,8 @@ void main() {
     late MockDeviceProfileApi profiles;
     late DeviceProfilesPageLinkController keys;
     late DeviceProfilesGrid grid;
+    // The (page size, page) of each server page read.
+    late List<(int, int)> serverReads;
 
     setUp(() {
       profiles = MockDeviceProfileApi();
@@ -153,12 +155,14 @@ void main() {
       getIt.registerLazySingleton<ICustomTranslationService>(
         () => MockTranslations(),
       );
-      keys = DeviceProfilesPageLinkController(pageSize: 2);
+      keys = DeviceProfilesPageLinkController(pageSize: 3);
       grid = DeviceProfilesGrid(keys);
+      serverReads = [];
     });
 
-    /// One list of profile names per server page.
-    void profilePages(List<List<String>> pages) =>
+    /// The tenant's profile names, in server order; each server page is the
+    /// slice its page size and page select.
+    void tenantProfiles(List<String> names) =>
         when(
           () => profiles.getDeviceProfileInfos(
             pageSize: any(named: 'pageSize'),
@@ -168,16 +172,19 @@ void main() {
             sortOrder: any(named: 'sortOrder'),
           ),
         ).thenAnswer((invocation) async {
+          final pageSize = invocation.namedArguments[#pageSize] as int;
           final page = invocation.namedArguments[#page] as int;
+          serverReads.add((pageSize, page));
           return Response(
             data: PageDataDeviceProfileInfo(
               (b) => b
                 ..data.addAll(
-                  pages[page].map(
-                    (name) => DeviceProfileInfo((b) => b..name = name),
-                  ),
+                  names
+                      .skip(page * pageSize)
+                      .take(pageSize)
+                      .map((name) => DeviceProfileInfo((b) => b..name = name)),
                 )
-                ..hasNext = page < pages.length - 1,
+                ..hasNext = (page + 1) * pageSize < names.length,
             ),
             requestOptions: RequestOptions(),
           );
@@ -209,10 +216,11 @@ void main() {
     List<String?> names(PageData<DeviceProfileInfo> page) =>
         page.data.map((profile) => profile.name).toList();
 
+    List<String> unused(int count, String prefix) =>
+        List.generate(count, (i) => '$prefix $i');
+
     test('hides device profiles that have no devices', () async {
-      profilePages([
-        ['Thermometer', 'Unused', 'Gateway'],
-      ]);
+      tenantProfiles(['Thermometer', 'Unused', 'Gateway']);
       deviceCounts({'Thermometer': 3, 'Gateway': 1});
 
       final page = await grid.fetchEntities(keys.value.pageKey);
@@ -222,9 +230,7 @@ void main() {
     });
 
     test('keeps a device profile whose device count fails', () async {
-      profilePages([
-        ['Broken', 'Unused'],
-      ]);
+      tenantProfiles(['Broken', 'Unused']);
       deviceCounts({});
 
       final page = await grid.fetchEntities(keys.value.pageKey);
@@ -233,10 +239,7 @@ void main() {
     });
 
     test('ends the list when no device profile has devices', () async {
-      profilePages([
-        ['Unused', 'Spare'],
-        ['Old'],
-      ]);
+      tenantProfiles(unused(5, 'Unused'));
       deviceCounts({});
 
       final page = await grid.fetchEntities(keys.value.pageKey);
@@ -245,27 +248,29 @@ void main() {
       expect(page.hasNext, isFalse);
     });
 
-    test(
-      'skips server pages without devices and continues after them',
-      () async {
-        profilePages([
-          ['Unused', 'Spare'],
-          ['Old', 'Thermometer'],
-          ['Gateway'],
-        ]);
-        deviceCounts({'Thermometer': 2, 'Gateway': 5});
+    test('skips server pages without devices in growing pages and continues '
+        'after them', () async {
+      tenantProfiles([
+        ...unused(30, 'Unused'),
+        'Thermometer',
+        ...unused(5, 'Spare'),
+        'Gateway',
+      ]);
+      deviceCounts({'Thermometer': 2, 'Gateway': 5});
 
-        final first = keys.value.pageKey;
-        final firstPage = await grid.fetchEntities(first);
-        expect(names(firstPage), ['Thermometer']);
-        expect(firstPage.hasNext, isTrue);
+      final first = keys.value.pageKey;
+      final firstPage = await grid.fetchEntities(first);
+      expect(names(firstPage), ['Thermometer']);
+      expect(firstPage.hasNext, isTrue);
+      // Profiles 0-35: the page size doubles while a page starts where the
+      // last one ended, up to four times the list's page size.
+      expect(serverReads, [(3, 0), (3, 1), (6, 1), (12, 1), (12, 2)]);
 
-        final next = keys.nextPageKey(first);
-        expect(next.page, 2);
-        expect(names(await grid.fetchEntities(next)), ['Gateway']);
-        expect(first.page, 0);
-      },
-    );
+      final next = keys.nextPageKey(first);
+      expect((next.pageSize, next.page), (3, 12));
+      expect(names(await grid.fetchEntities(next)), ['Gateway']);
+      expect(first.page, 0);
+    });
   });
 
   // Android's largest font size: a clipped count is a layout overflow.

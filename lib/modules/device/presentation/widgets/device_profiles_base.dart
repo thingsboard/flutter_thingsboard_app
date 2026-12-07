@@ -36,7 +36,9 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   final tbClient = getIt<ITbClientService>().client;
 
   /// Reads server pages from [pageLink] on until one has a profile with
-  /// devices or the server has no more pages.
+  /// devices or the server has no more pages. Each server page after one
+  /// without devices can be larger (see [_nextServerPageLink]), so a long run of
+  /// profiles without devices takes fewer requests.
   @override
   Future<PageData<DeviceProfileInfo>> fetchEntities(
     PageLink pageLink, {
@@ -56,7 +58,10 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
         page.data,
       );
       if (withDevices.isNotEmpty || !page.hasNext) {
-        profilePageKeys.setLastServerPage(pageLink, serverPageLink.page);
+        profilePageKeys.setNextOffset(
+          pageLink,
+          (serverPageLink.page + 1) * serverPageLink.pageSize,
+        );
         return PageData(
           withDevices,
           page.totalPages,
@@ -64,7 +69,7 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
           page.hasNext,
         );
       }
-      serverPageLink = serverPageLink.nextPageLink();
+      serverPageLink = _nextServerPageLink(serverPageLink, pageLink.pageSize);
     }
   }
 
@@ -103,20 +108,43 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   }
 }
 
+/// How many times the list's page size a server page read by
+/// [DeviceProfilesBase] can grow to.
+const _maxServerPageGrowth = 4;
+
+/// The server page after [pageLink]: the largest page size, from
+/// [pageLink]'s up to [pageSize] × [_maxServerPageGrowth] and doubling, at
+/// which a page starts where [pageLink] ends.
+PageLink _nextServerPageLink(PageLink pageLink, int pageSize) {
+  final offset = (pageLink.page + 1) * pageLink.pageSize;
+  var size = pageLink.pageSize;
+  while (size * 2 <= pageSize * _maxServerPageGrowth &&
+      offset % (size * 2) == 0) {
+    size *= 2;
+  }
+  return PageLink(
+    size,
+    offset ~/ size,
+    pageLink.textSearch,
+    pageLink.sortOrder,
+  );
+}
+
 /// Page keys for [DeviceProfilesBase]: a page can span several server pages,
-/// so the next page starts after the last server page it read.
+/// so the next page starts after the last profile it read.
 class DeviceProfilesPageLinkController extends PageLinkController {
   DeviceProfilesPageLinkController({super.pageSize});
 
-  final _lastServerPage = Expando<int>();
+  final _nextOffset = Expando<int>();
 
-  void setLastServerPage(PageLink pageKey, int page) =>
-      _lastServerPage[pageKey] = page;
+  void setNextOffset(PageLink pageKey, int offset) =>
+      _nextOffset[pageKey] = offset;
 
   @override
   PageLink nextPageKey(PageLink pageKey) => PageLink(
     pageKey.pageSize,
-    (_lastServerPage[pageKey] ?? pageKey.page) + 1,
+    (_nextOffset[pageKey] ?? (pageKey.page + 1) * pageKey.pageSize) ~/
+        pageKey.pageSize,
     pageKey.textSearch,
     pageKey.sortOrder,
   );
