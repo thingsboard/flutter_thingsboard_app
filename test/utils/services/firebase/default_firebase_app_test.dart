@@ -12,8 +12,6 @@ import 'package:thingsboard_app/utils/services/firebase/i_firebase_service.dart'
 
 import '../../../helpers/test_dependencies.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
-
 void main() {
   late MockFirebaseService firebase;
   late MockEndpointService endpoints;

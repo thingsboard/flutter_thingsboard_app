@@ -52,22 +52,26 @@ class TbNavigationBarWidget extends StatelessWidget {
                     lineIndicatorWidth: lineIndicatorWidth,
                     index: index,
                     onTap: onTap,
-                    selectedTextStyle: TextStyle(
-                      fontFamily: 'Roboto',
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      height: 1.3,
-                      letterSpacing: .4,
-                      color: bottomTheme.selectedItemColor,
-                    ),
-                    unSelectedTextStyle: TextStyle(
-                      fontFamily: 'Roboto',
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      height: 1.3,
-                      letterSpacing: .4,
-                      color: bottomTheme.unselectedItemColor,
-                    ),
+                    selectedTextStyle:
+                        selectedTextStyle ??
+                        TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          height: 1.3,
+                          letterSpacing: .4,
+                          color: bottomTheme.selectedItemColor,
+                        ),
+                    unSelectedTextStyle:
+                        unSelectedTextStyle ??
+                        TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          height: 1.3,
+                          letterSpacing: .4,
+                          color: bottomTheme.unselectedItemColor,
+                        ),
                     showAdditionalIcon: item.showAdditionalIcon,
                     additionalIcon: item.additionalIconLarge,
                   ),

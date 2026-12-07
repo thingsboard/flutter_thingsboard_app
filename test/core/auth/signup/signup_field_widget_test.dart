@@ -36,7 +36,7 @@ Future<void> _pumpForm(
         builder: (_, _) => Scaffold(
           body: ReactiveForm(
             formGroup: form,
-            child: SingUpFieldWidget(field: field, phoneController: phone),
+            child: SignUpFieldWidget(field: field, phoneController: phone),
           ),
         ),
       ),

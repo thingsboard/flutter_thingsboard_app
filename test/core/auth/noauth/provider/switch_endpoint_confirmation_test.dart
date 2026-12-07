@@ -22,13 +22,9 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 import '../../../../helpers/previous_session_mocks.dart';
 import '../../../../helpers/test_dependencies.dart';
 
-class MockEndpointService extends Mock implements IEndpointService {}
-
 class MockStorage extends Mock implements TbStorage<dynamic> {}
 
 class MockLiveTracking extends Mock implements ILiveLocationTrackingService {}
-
-class MockDeviceInfo extends Mock implements IDeviceInfoService {}
 
 /// The target host's answer to `/api/auth/user`: the account of the pair.
 class _UserAdapter implements HttpClientAdapter {
@@ -106,7 +102,7 @@ void main() {
 
     liveTracking = MockLiveTracking();
     when(liveTracking.teardownForLogout).thenAnswer((_) async {});
-    final deviceInfo = MockDeviceInfo();
+    final deviceInfo = MockDeviceInfoService();
     when(deviceInfo.getApplicationId).thenReturn('org.thingsboard.app');
     when(deviceInfo.getPlatformType).thenReturn(PlatformType.IOS);
 
