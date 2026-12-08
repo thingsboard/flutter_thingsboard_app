@@ -153,6 +153,54 @@ void main() {
     return title;
   }
 
+  group('NavigationHelper.getPath', () {
+    String webView(String url) => '/url/${Uri.encodeComponent(url)}';
+
+    test('a web view page saved without a scheme opens over https', () {
+      expect(
+        NavigationHelper.getPath(const PageLayout(url: 'thingsboard.io/docs')),
+        webView('https://thingsboard.io/docs'),
+      );
+    });
+
+    test('a web view page with a scheme keeps it', () {
+      for (final url in ['https://thingsboard.io', 'http://localhost:8080']) {
+        expect(NavigationHelper.getPath(PageLayout(url: url)), webView(url));
+      }
+    });
+
+    test('a web view page with another scheme, or none at all, is kept', () {
+      for (final url in ['mailto:ops@thingsboard.io', 'about:blank', '']) {
+        expect(NavigationHelper.getPath(PageLayout(url: url)), webView(url));
+      }
+    });
+
+    test('a custom /url/ page already percent-encoded is kept', () {
+      final encoded = Uri.encodeComponent('https://thingsboard.io/docs');
+
+      expect(
+        NavigationHelper.getPath(PageLayout(path: '/url/$encoded')),
+        webView(encoded),
+      );
+    });
+
+    test('a custom /url/ page keeps a /url/ inside its address', () {
+      expect(
+        NavigationHelper.getPath(
+          const PageLayout(path: '/url/https://x.io/url/report'),
+        ),
+        webView('https://x.io/url/report'),
+      );
+    });
+
+    test('a custom /url/ page saved without a scheme opens over https', () {
+      expect(
+        NavigationHelper.getPath(const PageLayout(path: '/url/thingsboard.io')),
+        webView('https://thingsboard.io'),
+      );
+    });
+  });
+
   group('NavigationHelper.toNavigationItem', () {
     testWidgets('shows the title of a renamed built-in page', (tester) async {
       final item = NavigationHelper.toNavigationItem(

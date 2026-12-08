@@ -1665,4 +1665,8 @@ class SCs extends S {
 
   @override
   String get downloadTxt => 'Stáhnout (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Tento dashboard neexistuje nebo k němu nemáte přístup';
 }

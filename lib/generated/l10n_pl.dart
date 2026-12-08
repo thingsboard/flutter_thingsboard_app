@@ -1672,4 +1672,8 @@ class SPl extends S {
 
   @override
   String get downloadTxt => 'Pobierz (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Ten pulpit nie istnieje lub nie masz do niego dostępu';
 }

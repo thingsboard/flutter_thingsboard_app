@@ -1660,4 +1660,8 @@ class SLt extends S {
 
   @override
   String get downloadTxt => 'Atsisiųsti (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Šis skydelis neegzistuoja arba neturite prie jo prieigos';
 }

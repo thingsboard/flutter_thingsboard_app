@@ -1647,4 +1647,8 @@ class SDa extends S {
 
   @override
   String get downloadTxt => 'Download (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Dette dashboard findes ikke, eller du har ikke adgang til det';
 }

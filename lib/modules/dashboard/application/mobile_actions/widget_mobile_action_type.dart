@@ -15,6 +15,7 @@ enum WidgetMobileActionType {
   stopLiveLocation,
   takeScreenshot,
   deviceProvision,
+  navigateTo,
   unknown;
 
   static WidgetMobileActionType fromString(String value) {

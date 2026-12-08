@@ -222,14 +222,41 @@ class NavigationHelper {
       case Pages.undefined:
       case null:
         if (pageLayout.url != null) {
-          return '${UrlRoutes.url}/${Uri.encodeComponent(pageLayout.url!)}';
+          return '${UrlRoutes.url}/${Uri.encodeComponent(withWebScheme(pageLayout.url!))}';
         } else if (pageLayout.dashboardId != null) {
           return '${DashboardRoutes.dashboard}/${pageLayout.dashboardId}';
-        } else if (pageLayout.path?.startsWith('${UrlRoutes.url}/') == true) {
-          return '${UrlRoutes.url}/${Uri.encodeComponent(pageLayout.path!.split('${UrlRoutes.url}/').last)}';
+        } else if (pageLayout.path?.startsWith(_webViewPrefix) == true) {
+          final url = pageLayout.path!.substring(_webViewPrefix.length);
+          return '${UrlRoutes.url}/${Uri.encodeComponent(withWebScheme(url))}';
         }
 
         return pageLayout.path ?? '/error';
     }
   }
+
+  /// [url] with `https://` in front when it has no scheme at all, plain or
+  /// percent-encoded; `localhost:8080` counts as having none. The layout
+  /// editor accepts web view addresses without a scheme, and the web view
+  /// can't load them. Any other scheme is kept, so the result isn't always
+  /// http(s).
+  static String withWebScheme(String url) {
+    final trimmed = url.trim();
+    if (trimmed.isEmpty ||
+        _scheme.hasMatch(trimmed) ||
+        _encodedScheme.hasMatch(trimmed)) {
+      return trimmed;
+    }
+    return 'https://$trimmed';
+  }
+
+  static const _webViewPrefix = '${UrlRoutes.url}/';
+
+  /// A scheme, but not a host followed by a port number.
+  static final _scheme = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.\-]*:(?!\d)');
+
+  /// The same with its colon percent-encoded.
+  static final _encodedScheme = RegExp(
+    r'^[a-zA-Z][a-zA-Z0-9+.\-]*%3A(?!\d)',
+    caseSensitive: false,
+  );
 }

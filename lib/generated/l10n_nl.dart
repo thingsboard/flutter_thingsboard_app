@@ -1652,6 +1652,10 @@ class SNl extends S {
 
   @override
   String get downloadTxt => 'Downloaden (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Dit dashboard bestaat niet of je hebt er geen toegang toe';
 }
 
 /// The translations for Dutch Flemish, as used in Belgium (`nl_BE`).

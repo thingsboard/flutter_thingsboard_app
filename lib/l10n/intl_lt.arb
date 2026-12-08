@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Atsispausdinkite kodus, kad jie būtų po ranka, kai prireiks jais prisijungti prie savo paskyros. Kiekvieną atsarginį kodą galite naudoti vieną kartą.",
   "backupCodesWarning": "Kai išeisite iš šio puslapio, šių kodų nebebus galima parodyti dar kartą. Išsaugokite juos saugioje vietoje naudodami toliau pateiktas parinktis.",
-  "downloadTxt": "Atsisiųsti (txt)"
+  "downloadTxt": "Atsisiųsti (txt)",
+  "navigateToDashboardUnavailable": "Šis skydelis neegzistuoja arba neturite prie jo prieigos"
 }

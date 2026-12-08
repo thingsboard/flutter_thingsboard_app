@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "コードを印刷しておくと、アカウントへのログインに必要なときにすぐ使えます。各バックアップコードは1回のみ使用できます。",
   "backupCodesWarning": "このページを離れると、これらのコードは再表示できません。以下のオプションを使用して安全に保管してください。",
-  "downloadTxt": "ダウンロード (txt)"
+  "downloadTxt": "ダウンロード (txt)",
+  "navigateToDashboardUnavailable": "このダッシュボードは存在しないか、アクセス権がありません"
 }

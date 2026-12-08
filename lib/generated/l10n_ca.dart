@@ -1663,4 +1663,8 @@ class SCa extends S {
 
   @override
   String get downloadTxt => 'Baixa (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Aquest tauler no existeix o no hi teniu accés';
 }

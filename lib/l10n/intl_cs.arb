@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Vytiskněte si kódy, abyste je měli po ruce, až je budete potřebovat k přihlášení ke svému účtu. Každý záložní kód lze použít pouze jednou.",
   "backupCodesWarning": "Jakmile tuto stránku opustíte, tyto kódy již nebude možné znovu zobrazit. Bezpečně si je uložte pomocí níže uvedených možností.",
-  "downloadTxt": "Stáhnout (txt)"
+  "downloadTxt": "Stáhnout (txt)",
+  "navigateToDashboardUnavailable": "Tento dashboard neexistuje nebo k němu nemáte přístup"
 }

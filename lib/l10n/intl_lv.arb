@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Izdrukājiet kodus, lai tie būtu pie rokas, kad tie būs nepieciešami, lai pierakstītos savā kontā. Katru rezerves kodu var izmantot vienu reizi.",
   "backupCodesWarning": "Pēc šīs lapas aizvēršanas šos kodus vairs nevarēs parādīt. Saglabājiet tos drošā vietā, izmantojot tālāk norādītās iespējas.",
-  "downloadTxt": "Lejupielādēt (txt)"
+  "downloadTxt": "Lejupielādēt (txt)",
+  "navigateToDashboardUnavailable": "Šis infopanelis neeksistē vai jums nav tam piekļuves"
 }

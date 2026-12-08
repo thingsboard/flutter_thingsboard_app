@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Stampa i codici per averli a portata di mano quando ti servono per accedere al tuo account. Puoi usare ogni codice di backup una sola volta.",
   "backupCodesWarning": "Una volta lasciata questa pagina, questi codici non potranno essere mostrati di nuovo. Conservali in modo sicuro usando le opzioni qui sotto.",
-  "downloadTxt": "Scarica (txt)"
+  "downloadTxt": "Scarica (txt)",
+  "navigateToDashboardUnavailable": "Questa dashboard non esiste o non hai accesso"
 }

@@ -1669,4 +1669,8 @@ class SEl extends S {
 
   @override
   String get downloadTxt => 'Λήψη (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Αυτός ο πίνακας ελέγχου δεν υπάρχει ή δεν έχετε πρόσβαση σε αυτόν';
 }

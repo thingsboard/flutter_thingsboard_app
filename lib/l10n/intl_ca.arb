@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "Imprimiu els codis per tenir-los a mà quan els necessiteu per iniciar la sessió al vostre compte. Podeu utilitzar cada codi de reserva una sola vegada.",
   "backupCodesWarning": "Un cop sortiu d'aquesta pàgina, aquests codis no es podran tornar a mostrar. Deseu-los de manera segura amb les opcions següents.",
-  "downloadTxt": "Baixa (txt)"
+  "downloadTxt": "Baixa (txt)",
+  "navigateToDashboardUnavailable": "Aquest tauler no existeix o no hi teniu accés"
 }

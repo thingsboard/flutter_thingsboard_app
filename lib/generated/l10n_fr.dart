@@ -1660,4 +1660,8 @@ class SFr extends S {
 
   @override
   String get downloadTxt => 'Télécharger (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Ce tableau de bord n’existe pas ou vous n’y avez pas accès';
 }

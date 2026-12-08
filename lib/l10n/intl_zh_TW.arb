@@ -570,5 +570,6 @@
   },
   "backupCodesDescription": "請列印這些驗證碼，以便在需要登入帳戶時使用。每個備用驗證碼只能使用一次。",
   "backupCodesWarning": "離開此頁面後，這些驗證碼將無法再次顯示。請使用以下選項安全儲存。",
-  "downloadTxt": "下載（txt）"
+  "downloadTxt": "下載（txt）",
+  "navigateToDashboardUnavailable": "此儀表板不存在，或您沒有存取權限"
 }

@@ -2963,6 +2963,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Download (txt)'**
   String get downloadTxt;
+
+  /// No description provided for @navigateToDashboardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This dashboard doesn\'t exist or you don\'t have access to it'**
+  String get navigateToDashboardUnavailable;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

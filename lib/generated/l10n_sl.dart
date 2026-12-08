@@ -1665,4 +1665,8 @@ class SSl extends S {
 
   @override
   String get downloadTxt => 'Prenesi (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Ta nadzorna plošča ne obstaja ali do nje nimate dostopa';
 }

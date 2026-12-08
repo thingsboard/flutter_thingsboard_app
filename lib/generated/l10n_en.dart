@@ -1647,4 +1647,8 @@ class SEn extends S {
 
   @override
   String get downloadTxt => 'Download (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'This dashboard doesn\'t exist or you don\'t have access to it';
 }
