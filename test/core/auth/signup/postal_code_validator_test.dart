@@ -36,7 +36,7 @@ void main() {
     expect(_zipValid(IsoCode.AU, '2000'), isTrue);
     expect(_zipValid(IsoCode.AU, 'abc2000xyz'), isFalse);
     expect(_zipValid(IsoCode.US, '12345@example.com'), isFalse);
-    expect(_zipValid(IsoCode.US, ' 12345 '), isTrue);
+    expect(_zipValid(IsoCode.US, ' 12345 '), isFalse);
   });
 
   test('any zip code passes for a country without a known format', () {
@@ -72,10 +72,19 @@ void main() {
     final form = FormGroup(
       {
         'COUNTRY': FormControl<IsoCode>(value: IsoCode.US),
-        'ZIP': FormControl<String>(validators: [Validators.required]),
+        'ZIP': FormControl<String>(
+          value: '1234',
+          validators: [Validators.minLength(10)],
+        ),
       },
       validators: [const PostalCodeValidator('COUNTRY', 'ZIP')],
     );
-    expect(form.control('ZIP').errors, contains(ValidationMessage.required));
+    expect(
+      form.control('ZIP').errors.keys,
+      containsAll([
+        ValidationMessage.minLength,
+        TbValicationMessages.postalCode,
+      ]),
+    );
   });
 }

@@ -34,7 +34,7 @@ const _postalCodePatterns = <IsoCode, String>{
 /// zip control when it does not fit the postal code format of the country
 /// picked in the country control.
 ///
-/// The whole trimmed value has to match. A country without a known format,
+/// The whole value has to match, spaces around it included, as it is sent. A country without a known format,
 /// no country, or an empty zip passes.
 class PostalCodeValidator extends Validator<dynamic> {
   const PostalCodeValidator(this.countryControlName, this.zipControlName);
@@ -48,7 +48,7 @@ class PostalCodeValidator extends Validator<dynamic> {
     final zip = control.control(zipControlName);
     final country = control.control(countryControlName).value as IsoCode?;
     final pattern = _postalCodePatterns[country];
-    final value = (zip.value as String?)?.trim() ?? '';
+    final value = zip.value as String? ?? '';
 
     if (pattern != null &&
         value.isNotEmpty &&
