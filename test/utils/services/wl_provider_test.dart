@@ -118,8 +118,7 @@ void main() {
     when(() => liveClient.getWhiteLabelingControllerApi()).thenReturn(liveApi);
     // What HttpInterceptor.onRequest does on a client whose in-memory JWT is
     // null: the request is rejected before it leaves the device.
-    when(() => staleApi.getWhiteLabelParams())
-        .thenThrow(ThingsboardError(message: 'Unauthorized!'));
+    when(() => staleApi.getWhiteLabelParams()).thenThrow(MissingTokenError());
     // What the server answers when no admin typed a platform version into the
     // white-labeling settings: the field is simply null.
     when(() => liveApi.getWhiteLabelParams()).thenAnswer(

@@ -4,10 +4,8 @@
 // found in the LICENSE file.
 
 import 'dart:convert';
-import 'dart:io';
 import 'dart:math';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:jovial_svg/jovial_svg.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
@@ -383,21 +381,9 @@ abstract class Utils {
     return url.startsWith(_imageBase64UrlPrefix);
   }
 
-  /// Whether [e] is a request that got no answer from the server: the
-  /// connection failed or timed out.
-  ///
-  /// Mirrors the branches in which the client's `convertToThingsboardError`
-  /// builds its "Unable to connect" error: the two must change together.
-  static bool isConnectionError(dynamic e) {
-    if (e is! ThingsboardError || e.status != null) {
-      return false;
-    }
-    final cause = e.error;
-    return cause is DioException &&
-        (cause.type == DioExceptionType.connectionError ||
-            cause.type == DioExceptionType.connectionTimeout ||
-            cause.error is SocketException);
-  }
+  /// Whether [e] is a [ConnectionFailedError], a request that got no answer
+  /// from the server. A receive or send timeout is not one.
+  static bool isConnectionError(Object? e) => e is ConnectionFailedError;
 
   static ColorFilter toColorFilter(Color color) {
     return ColorFilter.mode(color, BlendMode.srcIn);

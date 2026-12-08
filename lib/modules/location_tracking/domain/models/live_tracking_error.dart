@@ -50,12 +50,7 @@ enum LiveTrackingError {
     if (Utils.isConnectionError(error)) {
       return noConnection;
     }
-    // The interceptor reports a missing token as a bare 'Unauthorized!'
-    // message with no status or error code.
-    if (error.status == 401 ||
-        error.message == 'Unauthorized!' ||
-        error.errorCode == ThingsBoardErrorCode.authentication ||
-        error.errorCode == ThingsBoardErrorCode.jwtTokenExpired) {
+    if (error is MissingTokenError || error.isUnauthorized) {
       return unauthorized;
     }
     if (error.status == 404 ||
