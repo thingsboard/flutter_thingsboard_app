@@ -9,8 +9,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
+import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/device/data/device_profile/device_profile_cache.dart';
 import 'package:thingsboard_app/modules/device/presentation/widgets/device_profiles_base.dart';
+import 'package:thingsboard_app/modules/device/presentation/widgets/device_profiles_grid.dart';
+import 'package:thingsboard_app/utils/services/custom_translation/i_custom_translation_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/test_dependencies.dart';
@@ -18,6 +21,8 @@ import '../../../../helpers/test_dependencies.dart';
 class MockEntityQueryApi extends Mock implements EntityQueryControllerApi {}
 
 class MockDeviceProfileApi extends Mock implements DeviceProfileControllerApi {}
+
+class MockTranslations extends Mock implements ICustomTranslationService {}
 
 void main() {
   late MockThingsboardClient client;
@@ -135,6 +140,137 @@ void main() {
 
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.text('–'), findsNWidgets(2));
+  });
+
+  group('device profiles without devices', () {
+    late MockDeviceProfileApi profiles;
+    late DeviceProfilesPageLinkController keys;
+    late DeviceProfilesGrid grid;
+    // The (page size, page) of each server page read.
+    late List<(int, int)> serverReads;
+
+    setUp(() {
+      profiles = MockDeviceProfileApi();
+      when(() => client.getDeviceProfileControllerApi()).thenReturn(profiles);
+      getIt.registerLazySingleton<ICustomTranslationService>(
+        () => MockTranslations(),
+      );
+      keys = DeviceProfilesPageLinkController(pageSize: 3);
+      grid = DeviceProfilesGrid(keys);
+      serverReads = [];
+    });
+
+    /// The tenant's profile names, in server order; each server page is the
+    /// slice its page size and page select.
+    void tenantProfiles(List<String> names) =>
+        when(
+          () => profiles.getDeviceProfileInfos(
+            pageSize: any(named: 'pageSize'),
+            page: any(named: 'page'),
+            textSearch: any(named: 'textSearch'),
+            sortProperty: any(named: 'sortProperty'),
+            sortOrder: any(named: 'sortOrder'),
+          ),
+        ).thenAnswer((invocation) async {
+          final pageSize = invocation.namedArguments[#pageSize] as int;
+          final page = invocation.namedArguments[#page] as int;
+          serverReads.add((pageSize, page));
+          return Response(
+            data: PageDataDeviceProfileInfo(
+              (b) => b
+                ..data.addAll(
+                  names
+                      .skip(page * pageSize)
+                      .take(pageSize)
+                      .map((name) => DeviceProfileInfo((b) => b..name = name)),
+                )
+                ..hasNext = (page + 1) * pageSize < names.length,
+            ),
+            requestOptions: RequestOptions(),
+          );
+        });
+
+    /// Devices per profile name; counting 'Broken' fails.
+    void deviceCounts(Map<String, int> counts) =>
+        when(
+          () => entityQuery.countEntitiesByQuery(
+            entityCountQuery: any(named: 'entityCountQuery'),
+          ),
+        ).thenAnswer((invocation) async {
+          final query =
+              invocation.namedArguments[#entityCountQuery] as EntityCountQuery;
+          final type =
+              (query.entityFilter! as DeviceTypeFilter).deviceTypes!.first;
+          if (type == 'Broken') {
+            throw DioException.connectionError(
+              requestOptions: RequestOptions(),
+              reason: 'offline',
+            );
+          }
+          return Response(
+            data: counts[type] ?? 0,
+            requestOptions: RequestOptions(),
+          );
+        });
+
+    List<String?> names(PageData<DeviceProfileInfo> page) =>
+        page.data.map((profile) => profile.name).toList();
+
+    List<String> unused(int count, String prefix) =>
+        List.generate(count, (i) => '$prefix $i');
+
+    test('hides device profiles that have no devices', () async {
+      tenantProfiles(['Thermometer', 'Unused', 'Gateway']);
+      deviceCounts({'Thermometer': 3, 'Gateway': 1});
+
+      final page = await grid.fetchEntities(keys.value.pageKey);
+
+      expect(names(page), ['Thermometer', 'Gateway']);
+      expect(page.hasNext, isFalse);
+    });
+
+    test('keeps a device profile whose device count fails', () async {
+      tenantProfiles(['Broken', 'Unused']);
+      deviceCounts({});
+
+      final page = await grid.fetchEntities(keys.value.pageKey);
+
+      expect(names(page), ['Broken']);
+    });
+
+    test('ends the list when no device profile has devices', () async {
+      tenantProfiles(unused(5, 'Unused'));
+      deviceCounts({});
+
+      final page = await grid.fetchEntities(keys.value.pageKey);
+
+      expect(page.data, isEmpty);
+      expect(page.hasNext, isFalse);
+    });
+
+    test('skips server pages without devices in growing pages and continues '
+        'after them', () async {
+      tenantProfiles([
+        ...unused(30, 'Unused'),
+        'Thermometer',
+        ...unused(5, 'Spare'),
+        'Gateway',
+      ]);
+      deviceCounts({'Thermometer': 2, 'Gateway': 5});
+
+      final first = keys.value.pageKey;
+      final firstPage = await grid.fetchEntities(first);
+      expect(names(firstPage), ['Thermometer']);
+      expect(firstPage.hasNext, isTrue);
+      // Profiles 0-35: the page size doubles while a page starts where the
+      // last one ended, up to four times the list's page size.
+      expect(serverReads, [(3, 0), (3, 1), (6, 1), (12, 1), (12, 2)]);
+
+      final next = keys.nextPageKey(first);
+      expect((next.pageSize, next.page), (3, 12));
+      expect(names(await grid.fetchEntities(next)), ['Gateway']);
+      expect(first.page, 0);
+    });
   });
 
   // Android's largest font size: a clipped count is a layout overflow.

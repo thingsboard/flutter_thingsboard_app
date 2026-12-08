@@ -8,6 +8,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
@@ -48,7 +49,7 @@ class NavigateToAction extends MobileAction {
           .read(navigationProvider)
           .bottomBarPages
           .map((page) => page.path)
-          .where((path) => path != morePath)
+          .where((path) => path != MoreRoutes.more)
           .toList(),
       canOpen: (page) =>
           NavigationHelper.isPageVisible(page, container.read(loginProvider)),

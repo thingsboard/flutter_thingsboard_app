@@ -6,11 +6,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/audit_log_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/dashboard_routes.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/home_routes.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/actions/navigate_to_action.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/navigate_to/navigate_to_decision.dart';
 import 'package:thingsboard_app/modules/main/presentation/providers/navigation_helper.dart';

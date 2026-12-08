@@ -4,18 +4,13 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/home_routes.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/entites/dashboard_arguments.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/view/dashboards_page.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/view/fullscreen_dashboard_page.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/view/single_dashboard_view.dart';
-
-class DashboardRoutes {
-  static const dashboards = '/dashboards';
-  static const dashboard = '/dashboard';
-  static const fullscreenDashboard = '/fullscreenDashboard';
-}
 
 // Dashboard routes
 final dashboardRoutes = [

@@ -4,15 +4,11 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/home_routes.dart';
 import 'package:thingsboard_app/modules/audit_log/presentation/view/audit_log_details_page.dart';
 import 'package:thingsboard_app/modules/audit_log/presentation/view/audit_logs_page.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
-
-class AuditLogRoutes {
-  static const auditLogs = '/auditLogs';
-  static const auditLogDetais = '/auditLogDetails';
-}
 
 // Audit log routes
 final auditLogRoutes = [

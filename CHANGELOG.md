@@ -24,6 +24,7 @@ Unused code was removed. An app built on this one that references any of the fol
 ### Fixed
 
 - Web view pages in the mobile bundle layout saved without a scheme (no `https://` or `http://`, for example `thingsboard.io/docs`) no longer load forever: the app opens them over `https://`.
+- Devices: device profiles with no device the user can see are no longer listed. A customer user saw every device profile of the tenant, the unrelated ones as 0 active / 0 inactive. This applies to every user: a tenant administrator no longer sees a profile without devices either, such as one just created.
 - `TbNavigationBarWidget` applies `selectedTextStyle` and `unSelectedTextStyle`; they were ignored.
 - iOS: builds made with Xcode 27 (iOS 27 SDK) no longer close at launch on iOS 27. The app now uses the UIScene life cycle, which iOS 27 requires of such builds. `url_launcher_ios` (6.4.2) and `image_picker_ios` (0.8.13+16) are updated for it.
 

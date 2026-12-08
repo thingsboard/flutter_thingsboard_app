@@ -15,8 +15,8 @@ import 'package:recaptcha_enterprise_flutter/recaptcha.dart';
 import 'package:recaptcha_enterprise_flutter/recaptcha_action.dart';
 import 'package:recaptcha_enterprise_flutter/recaptcha_client.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/login_routes.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/register_routes.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
+import 'package:thingsboard_app/core/auth/login/back_to_login.dart';
 import 'package:thingsboard_app/core/auth/login/provider/oauth_provider.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/login_page_background.dart';
 import 'package:thingsboard_app/core/auth/signup/provider/signup_provider.dart';
@@ -354,7 +354,7 @@ Future<void> _openRecaptcha(
       };
       final String? recaptchaResponse = await getIt<ThingsboardAppRouter>()
           .navigateTo(
-            '/tbRecaptcha?siteKey=${siteKey ?? ''}'
+            '${RegisterRoutes.reacaptcha}?siteKey=${siteKey ?? ''}'
             '&version=${captcha.version}'
             '&logActionName=${logActionName ?? ''}',
           );
@@ -468,7 +468,7 @@ Future<void> _signUp(
         log.info('Sign up success!');
         recaptchaResponseNotifier.value = null;
         getIt<ThingsboardAppRouter>().navigateTo(
-          '/emailVerification?email=$encoded',
+          '${RegisterRoutes.verifyEmail}?email=$encoded',
         );
       }
     } catch (_) {
@@ -508,7 +508,7 @@ Future<void> _promptToResendEmailVerification(
     final encoded = Uri.encodeQueryComponent(email);
 
     getIt<ThingsboardAppRouter>().navigateTo(
-      '/emailVerification?email=$encoded',
+      '${RegisterRoutes.verifyEmail}?email=$encoded',
     );
   }
 }

@@ -4,11 +4,8 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/modules/home/presentation/view/home_page.dart';
-
-class HomeRoutes {
-  static const home = '/home';
-}
 
 /// Guard for a route that only works with a [T] as `extra`: opened by a bare
 /// path (a link, a layout custom page, a widget action), it leads home.

@@ -6,7 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/login_routes.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/core/usecases/user_details_usecase.dart';
@@ -208,7 +208,9 @@ String languageName(BuildContext context, Locale locale) =>
     : nativeLanguageName(locale);
 
 Future<void> _changePassword(BuildContext context) async {
-  final res = await context.push('/profile/changePassword');
+  final res = await context.push(
+    '${ProfileRoutes.profile}${ProfileRoutes.changePassword}',
+  );
   if (res == true && context.mounted) {
     getIt<IOverlayService>().showSuccessNotification(
       (_) => S.of(context).passwordSuccessNotification,

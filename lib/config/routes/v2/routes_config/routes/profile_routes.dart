@@ -4,15 +4,10 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/modules/profile/presentation/view/change_password_page.dart';
 import 'package:thingsboard_app/modules/profile/presentation/view/profile_edit_page.dart';
 import 'package:thingsboard_app/modules/profile/presentation/view/profile_page.dart';
-
-class ProfileRoutes {
-  static const profile = '/profile';
-  static const changePassword = '/changePassword';
-  static const editeProfile = '/edit';
-}
 
 // Profile routes
 final List<GoRoute> profileRoutes = [

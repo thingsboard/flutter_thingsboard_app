@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
@@ -22,8 +23,11 @@ import 'package:thingsboard_app/utils/ui/content_direction.dart';
 import 'package:thingsboard_app/utils/utils.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
+/// Lists the device profiles that have at least one device the user can see.
 mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   final RefreshDeviceCounts refreshDeviceCounts = RefreshDeviceCounts();
+
+  DeviceProfilesPageLinkController get profilePageKeys;
 
   @override
   String title(BuildContext context) => S.of(context).devices(2);
@@ -31,22 +35,49 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   @override
   String noItemsFoundText(BuildContext context) => S.of(context).noDevicesFound;
   final tbClient = getIt<ITbClientService>().client;
+
+  /// Reads server pages from [pageLink] on until one has a profile with
+  /// devices or the server has no more pages. Each server page after one
+  /// without devices can be larger (see [_nextServerPageLink]), so a long run of
+  /// profiles without devices takes fewer requests.
   @override
   Future<PageData<DeviceProfileInfo>> fetchEntities(
     PageLink pageLink, {
     bool refresh = false,
-  }) {
-    return DeviceProfileCache.getDeviceProfileInfos(
-      tbClient,
-      pageLink,
-      invalidateCache: refresh,
-    );
+  }) async {
+    var serverPageLink = pageLink;
+    var invalidateCache = refresh;
+    while (true) {
+      final page = await DeviceProfileCache.getDeviceProfileInfos(
+        tbClient,
+        serverPageLink,
+        invalidateCache: invalidateCache,
+      );
+      invalidateCache = false;
+      final withDevices = await DeviceProfileCache.withDevices(
+        tbClient,
+        page.data,
+      );
+      if (withDevices.isNotEmpty || !page.hasNext) {
+        profilePageKeys.setNextOffset(
+          pageLink,
+          (serverPageLink.page + 1) * serverPageLink.pageSize,
+        );
+        return PageData(
+          withDevices,
+          page.totalPages,
+          page.totalElements,
+          page.hasNext,
+        );
+      }
+      serverPageLink = _nextServerPageLink(serverPageLink, pageLink.pageSize);
+    }
   }
 
   @override
   void onEntityTap(DeviceProfileInfo deviceProfile, WidgetRef ref) {
     getIt<ThingsboardAppRouter>().navigateTo(
-      '/devices/deviceList?deviceType=${Uri.encodeComponent(deviceProfile.name ?? '')}',
+      '${DeviceRoutes.devicesDeviceList}?deviceType=${Uri.encodeComponent(deviceProfile.name ?? '')}',
     );
   }
 
@@ -76,6 +107,48 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   double? gridChildAspectRatio() {
     return 156 / 200;
   }
+}
+
+/// How many times the list's page size a server page read by
+/// [DeviceProfilesBase] can grow to.
+const _maxServerPageGrowth = 4;
+
+/// The server page after [pageLink]: the largest page size, from
+/// [pageLink]'s up to [pageSize] × [_maxServerPageGrowth] and doubling, at
+/// which a page starts where [pageLink] ends.
+PageLink _nextServerPageLink(PageLink pageLink, int pageSize) {
+  final offset = (pageLink.page + 1) * pageLink.pageSize;
+  var size = pageLink.pageSize;
+  while (size * 2 <= pageSize * _maxServerPageGrowth &&
+      offset % (size * 2) == 0) {
+    size *= 2;
+  }
+  return PageLink(
+    size,
+    offset ~/ size,
+    pageLink.textSearch,
+    pageLink.sortOrder,
+  );
+}
+
+/// Page keys for [DeviceProfilesBase]: a page can span several server pages,
+/// so the next page starts after the last profile it read.
+class DeviceProfilesPageLinkController extends PageLinkController {
+  DeviceProfilesPageLinkController({super.pageSize});
+
+  final _nextOffset = Expando<int>();
+
+  void setNextOffset(PageLink pageKey, int offset) =>
+      _nextOffset[pageKey] = offset;
+
+  @override
+  PageLink nextPageKey(PageLink pageKey) => PageLink(
+    pageKey.pageSize,
+    (_nextOffset[pageKey] ?? (pageKey.page + 1) * pageKey.pageSize) ~/
+        pageKey.pageSize,
+    pageKey.textSearch,
+    pageKey.sortOrder,
+  );
 }
 
 class RefreshDeviceCounts {
@@ -232,7 +305,9 @@ class _AllDevicesCardState extends State<AllDevicesCard> {
                         onTap: () {
                           getIt<ThingsboardAppRouter>()
                           // translate-me-ignore-next-line
-                          .navigateTo('/devices/deviceList?active=true');
+                          .navigateTo(
+                            '${DeviceRoutes.devicesDeviceList}?active=true',
+                          );
                         },
                       ),
                     ),
@@ -273,7 +348,9 @@ class _AllDevicesCardState extends State<AllDevicesCard> {
                         onTap: () {
                           getIt<ThingsboardAppRouter>()
                           // translate-me-ignore-next-line
-                          .navigateTo('/devices/deviceList?active=false');
+                          .navigateTo(
+                            '${DeviceRoutes.devicesDeviceList}?active=false',
+                          );
                         },
                       ),
                     ),
@@ -285,7 +362,9 @@ class _AllDevicesCardState extends State<AllDevicesCard> {
         ),
       ),
       onTap: () {
-        getIt<ThingsboardAppRouter>().navigateTo('/devices/deviceList');
+        getIt<ThingsboardAppRouter>().navigateTo(
+          DeviceRoutes.devicesDeviceList,
+        );
       },
     );
   }
@@ -399,7 +478,7 @@ class _DeviceProfileCardState extends State<DeviceProfileCard> {
             onTap: () {
               getIt<ThingsboardAppRouter>().navigateTo(
                 // translate-me-ignore-next-line
-                '/devices/deviceList?active=true&deviceType=${Uri.encodeComponent(entity.name ?? '')}',
+                '${DeviceRoutes.devicesDeviceList}?active=true&deviceType=${Uri.encodeComponent(entity.name ?? '')}',
               );
             },
           ),
@@ -432,7 +511,7 @@ class _DeviceProfileCardState extends State<DeviceProfileCard> {
             onTap: () {
               getIt<ThingsboardAppRouter>().navigateTo(
                 // translate-me-ignore-next-line
-                '/devices/deviceList?active=false&deviceType=${Uri.encodeComponent(entity.name ?? '')}',
+                '${DeviceRoutes.devicesDeviceList}?active=false&deviceType=${Uri.encodeComponent(entity.name ?? '')}',
               );
             },
           ),

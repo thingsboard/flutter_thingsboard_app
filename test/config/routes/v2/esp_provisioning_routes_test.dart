@@ -6,8 +6,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/esp_provisioning_routes.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/home_routes.dart';
+import 'package:thingsboard_app/modules/device_provisioning/domain/models/esp_provisioning_args.dart';
 
 void main() {
   late GoRouter router;

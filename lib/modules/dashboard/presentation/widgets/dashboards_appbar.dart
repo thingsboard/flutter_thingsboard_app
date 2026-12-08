@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/services/wl_provider.dart';
@@ -48,7 +49,7 @@ class DashboardsAppbar extends ConsumerWidget {
               onPressed: () {
                 getIt<ThingsboardAppRouter>()
                 // translate-me-ignore-next-line
-                .navigateTo('/tenants?search=true');
+                .navigateTo('${TenantRoutes.tenants}?search=true');
               },
             ),
           if (leading != null && title == null) const SizedBox(width: 56),

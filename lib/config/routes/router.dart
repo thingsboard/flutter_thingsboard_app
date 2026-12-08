@@ -5,10 +5,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/login_routes.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/noauth_routes.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/register_routes.dart';
 import 'package:thingsboard_app/core/logger/tb_logger.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/entites/dashboard_arguments.dart';
@@ -71,7 +69,7 @@ class ThingsboardAppRouter {
     bool animate = true,
   }) async {
     context?.push(
-      '/dashboard',
+      DashboardRoutes.dashboard,
       extra: DashboardArgumentsEntity(
         id: dashboardId,
         title: dashboardTitle,

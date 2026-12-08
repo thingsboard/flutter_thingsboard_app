@@ -4,11 +4,8 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/modules/notification/presentation/view/notification_page.dart';
-
-class NotificationRoutes {
-  static const notifications = '/notifications';
-}
 
 // Notification routes
 final notificationRoutes = [
