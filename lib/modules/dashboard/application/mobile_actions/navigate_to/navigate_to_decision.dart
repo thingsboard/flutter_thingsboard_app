@@ -3,6 +3,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/modules/main/presentation/providers/navigation_helper.dart';
 import 'package:thingsboard_app/utils/services/layouts/pages_layout.dart';
 
@@ -99,7 +100,7 @@ NavigateToDecision decideNavigateTo(
 
 /// A custom path under this prefix opens a web view, so its URL gets the same
 /// check as a web view target.
-const _webViewPathPrefix = '/url/';
+const _webViewPathPrefix = '${UrlRoutes.url}/';
 
 /// The built-in pages by their path, so a custom path to one of them gets the
 /// same role check as a `DEFAULT` target.
@@ -112,10 +113,10 @@ final _builtInPageByPath = {
 /// Entity details a custom path may open, by the path before the entity id,
 /// with the list page whose role check they share.
 const _detailsListPage = {
-  '/alarms/alarmDetails': Pages.alarms,
-  '/device': Pages.device_list,
-  '/asset': Pages.assets,
-  '/customers/customer': Pages.customers,
+  '${AlarmRoutes.alarms}${AlarmRoutes.alarmDetails}': Pages.alarms,
+  DeviceRoutes.device: Pages.device_list,
+  AssetRoutes.asset: Pages.assets,
+  '${CustomerRoutes.customers}${CustomerRoutes.customer}': Pages.customers,
 };
 
 /// Opens a custom path only when it is a page of the signed-in app: a built-in
@@ -153,13 +154,13 @@ NavigateToDecision _decideForCustomPath(
               access: PageLayout(id: builtIn),
             );
     }
-    if (segments.first == 'profile') {
-      return decide(PageLayout(path: '/profile$query'));
+    if ('/${segments.first}' == ProfileRoutes.profile) {
+      return decide(PageLayout(path: '${ProfileRoutes.profile}$query'));
     }
   } else if (segments.length >= 2 && _isEntityId(segments.last)) {
     final id = segments.last;
     final prefix = '/${segments.take(segments.length - 1).join('/')}';
-    if (prefix == '/dashboard') {
+    if (prefix == DashboardRoutes.dashboard) {
       return decide(PageLayout(dashboardId: id));
     }
     final listPage = _detailsListPage[prefix];
@@ -170,7 +171,13 @@ NavigateToDecision _decideForCustomPath(
       );
     }
   }
-  return InvalidTarget("The app doesn't open $path from a widget.");
+  return InvalidTarget(
+    "The app doesn't open $path from a widget. A custom page can be "
+    'a built-in page (${_builtInPageByPath.keys.join(', ')}), '
+    '${ProfileRoutes.profile}, ${DashboardRoutes.dashboard}/<id>, '
+    '${_detailsListPage.keys.map((prefix) => '$prefix/<id>').join(', ')} '
+    'or ${UrlRoutes.url}/<address>; ids are UUIDs.',
+  );
 }
 
 NavigateToDecision _decideForWebView(

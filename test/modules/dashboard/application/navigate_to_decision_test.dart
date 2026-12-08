@@ -197,6 +197,15 @@ void main() {
       }
     });
 
+    test('a refused custom path names the paths that work', () {
+      final decision = decide({'type': 'CUSTOM', 'path': '/alarmDetails/x'});
+
+      final reason = (decision as InvalidTarget).reason;
+      expect(reason, contains('/alarms/alarmDetails/<id>'));
+      expect(reason, contains('/customers/customer/<id>'));
+      expect(reason, contains('/notifications'));
+    });
+
     test('a custom path to the profile opens on top', () {
       final decision = decide({'type': 'CUSTOM', 'path': '/profile'});
 
