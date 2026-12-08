@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/widgets/alarms_base.dart';
@@ -149,11 +150,10 @@ class _AlarmCardState extends State<AlarmCard> {
                             color: Theme.of(context).primaryColor,
                           ),
                           padding: const EdgeInsets.all(7.0),
-                          onPressed: () =>
-                              getIt<ThingsboardAppRouter>().navigateTo(
-                                // translate-me-ignore-next-line
-                                '/alarms/alarmDetails/${widget.alarm.id?.id}',
-                              ),
+                          onPressed: () => getIt<ThingsboardAppRouter>().navigateTo(
+                            // translate-me-ignore-next-line
+                            '${AlarmRoutes.alarms}${AlarmRoutes.alarmDetails}/${widget.alarm.id?.id}',
+                          ),
                         ),
                       ),
                     ],

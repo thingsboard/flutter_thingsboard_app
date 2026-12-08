@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/modules/main/domain/models/navigation_item_data.dart';
@@ -226,7 +227,7 @@ void main() {
         const NavigationItemData(
           title: 'Profile',
           icon: Icons.person,
-          path: fullScreenProfile,
+          path: ProfileRoutes.fullscreenProfile,
         ),
       );
 

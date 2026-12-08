@@ -4,6 +4,7 @@
 // found in the LICENSE file.
 
 import 'package:collection/collection.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 
 enum TbNavigationType {
   /// The default: tabs switch in place; Back closes the pages opened in a
@@ -30,6 +31,7 @@ enum TbNavigationType {
   bool pushesTab(String path) => switch (this) {
     TbNavigationType.tabs => false,
     TbNavigationType.push => true,
-    TbNavigationType.mixed => !path.contains('/home') && !path.contains('/url'),
+    TbNavigationType.mixed =>
+      !path.contains(HomeRoutes.home) && !path.contains(UrlRoutes.url),
   };
 }

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:preload_page_view/preload_page_view.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -95,7 +96,7 @@ class _AlarmsPageState extends State<AlarmsPage>
                       onPressed: () {
                         getIt<ThingsboardAppRouter>()
                         // translate-me-ignore-next-line
-                        .navigateTo('/alarms?search=true');
+                        .navigateTo('${AlarmRoutes.alarms}?search=true');
                       },
                     ),
                   ],

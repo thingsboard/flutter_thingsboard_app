@@ -6,6 +6,7 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
 import 'package:thingsboard_app/core/auth/login/models/mobile_basic_info.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
@@ -92,7 +93,12 @@ void main() {
     test('sysadmin without a mobile bundle gets the allowlisted pages', () {
       expect(
         pathsOf(navigationFor(loginAs(Authority.SYS_ADMIN)).bottomBarPages),
-        ['/home', '/notifications', '/auditLogs', fullScreenProfile],
+        [
+          '/home',
+          '/notifications',
+          '/auditLogs',
+          ProfileRoutes.fullscreenProfile,
+        ],
       );
     });
 
@@ -177,7 +183,7 @@ void main() {
         navigation.morePages.map((e) => e.path),
         contains('/notifications'),
       );
-      expect(moreItem(navigation).path, morePath);
+      expect(moreItem(navigation).path, MoreRoutes.more);
       expect(moreItem(navigation).showNotificationBadge, isTrue);
     });
 
@@ -200,7 +206,7 @@ void main() {
         (e) => e.path == '/notifications',
       );
       expect(notifications.showNotificationBadge, isTrue);
-      expect(moreItem(navigation).path, morePath);
+      expect(moreItem(navigation).path, MoreRoutes.more);
       expect(moreItem(navigation).showNotificationBadge, isFalse);
     });
   });

@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/device/presentation/widgets/devices_base.dart';
@@ -109,7 +110,9 @@ class _DevicesListPageState extends State<DevicesListPage>
               }
               getIt<ThingsboardAppRouter>()
               // translate-me-ignore-next-line
-              .navigateTo('/devices/deviceList?${params.join('&')}');
+              .navigateTo(
+                '${DeviceRoutes.devicesDeviceList}?${params.join('&')}',
+              );
             },
           ),
         ],

@@ -8,6 +8,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/core/auth/login/provider/oauth_provider.dart';
@@ -121,5 +122,5 @@ Future<void> onChangeEndpoint(Region region, WidgetRef ref) async {
   }
   // The login info was fetched for the previous endpoint, or for none.
   container.invalidate(oauthProvider);
-  getIt<ThingsboardAppRouter>().navigateTo('/');
+  getIt<ThingsboardAppRouter>().navigateTo(RootRoutes.root);
 }

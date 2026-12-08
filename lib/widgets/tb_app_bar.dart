@@ -8,11 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:super_tooltip/super_tooltip.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/main/domain/models/navigation_item_data.dart';
-import 'package:thingsboard_app/modules/main/presentation/providers/navigation_helper.dart';
 import 'package:thingsboard_app/modules/main/presentation/providers/navigation_provider.dart';
 import 'package:thingsboard_app/utils/services/loading_service/i_loading_service.dart';
 
@@ -91,7 +91,9 @@ class TbAppBar extends HookConsumerWidget implements PreferredSizeWidget {
     if (canGoBack && !isMainPage && (context.canPop() || isMorePage)) {
       return IconButton(
         icon: backIcon ?? const Icon(Icons.arrow_back),
-        onPressed: context.canPop() ? context.pop : () => context.go(morePath),
+        onPressed: context.canPop()
+            ? context.pop
+            : () => context.go(MoreRoutes.more),
       );
     }
     return const EmptyLeading();

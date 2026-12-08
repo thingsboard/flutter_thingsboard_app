@@ -4,13 +4,9 @@
 // found in the LICENSE file.
 
 import 'package:go_router/go_router.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/modules/asset/presentation/view/asset_details_page.dart';
 import 'package:thingsboard_app/modules/asset/presentation/view/assets_page.dart';
-
-class AssetRoutes {
-  static const assets = '/assets';
-  static const asset = '/asset';
-}
 
 // Asset management routes
 final assetRoutes = [

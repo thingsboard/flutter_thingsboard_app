@@ -6,6 +6,7 @@
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
 
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/mobile_action.dart';
@@ -27,7 +28,7 @@ class ScanQrAction extends MobileAction {
   Future<WidgetMobileActionResult> _scanQrCode() async {
     try {
       final Barcode? barcode = await globalNavigatorKey.currentContext!.push(
-        '/qrCodeScan',
+        UiUtilsRoutes.qrCodeScan,
       );
       if (barcode != null && barcode.rawValue != null) {
         return WidgetMobileActionResult.successResult(
