@@ -261,14 +261,14 @@ void main() {
           .called(1);
     });
 
-    test('removes the cached images', () async {
+    test('removes the cached images before the client logs out', () async {
       final container = await buildLogin();
 
       await container.read(loginProvider.notifier).logout();
 
       verifyInOrder([
-        () => client.logout(requestConfig: any(named: 'requestConfig')),
         images.emptyCache,
+        () => client.logout(requestConfig: any(named: 'requestConfig')),
       ]);
     });
 

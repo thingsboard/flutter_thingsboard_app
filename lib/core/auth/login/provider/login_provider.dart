@@ -70,18 +70,20 @@ class Login extends _$Login {
       await getIt<NotificationService>().logout();
     }
     getIt<ICustomTranslationService>().clear();
-    await _tbClient.logout(requestConfig: RequestConfig(ignoreErrors: true));
-    // Dashboard pages keep the session in web storage, and the user's images
-    // stay on disk. A failure here must not undo the logout.
-    try {
-      await getIt<IWebViewDataService>().clear();
-    } catch (e) {
-      log('clearing web view data failed: $e');
-    }
+    // Before the client logout, after which the login page starts loading its
+    // logo into the same cache. A failure here must not stop the logout.
     try {
       await getIt<TbImageCache>().clear();
     } catch (e) {
       log('clearing cached images failed: $e');
+    }
+    await _tbClient.logout(requestConfig: RequestConfig(ignoreErrors: true));
+    // Dashboard pages keep the session in web storage. A failure here must
+    // not undo the logout.
+    try {
+      await getIt<IWebViewDataService>().clear();
+    } catch (e) {
+      log('clearing web view data failed: $e');
     }
   }
 

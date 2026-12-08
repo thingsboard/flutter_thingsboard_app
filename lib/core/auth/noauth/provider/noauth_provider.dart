@@ -279,7 +279,8 @@ class NoauthProvider extends _$NoauthProvider {
   /// Drops the push registration now: the server removes a device token for
   /// every user of the tenant, so later it could drop the new session's. Then
   /// closes the client so it stops writing the shared token storage; its
-  /// token stays in memory for [_endSession].
+  /// token stays in memory for [_endSession]. Clears the cached images before
+  /// the next session can load any of its own.
   Future<ThingsboardClient?> _holdSignedInClient() async {
     final client = getIt<ITbClientService>().client;
     if (!client.isAuthenticated()) return null;
@@ -294,6 +295,7 @@ class NoauthProvider extends _$NoauthProvider {
       );
     }
     await client.close();
+    await _bestEffort('clear cached images', getIt<TbImageCache>().clear);
     return client;
   }
 
@@ -306,7 +308,6 @@ class NoauthProvider extends _$NoauthProvider {
       () => previous.getAuthControllerApi().logout(extra: silentRequestExtra()),
     );
     await _bestEffort('clear web data', getIt<IWebViewDataService>().clear);
-    await _bestEffort('clear cached images', getIt<TbImageCache>().clear);
   }
 
   Future<void> _bestEffort(String step, Future<Object?> Function() run) async {

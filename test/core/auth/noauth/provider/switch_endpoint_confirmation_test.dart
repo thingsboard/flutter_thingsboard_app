@@ -278,11 +278,11 @@ void main() {
           extra: any(named: 'extra'),
         ),
         client.close,
+        previous.images.emptyCache,
         () => storage.deleteItem('jwt_token'),
         () => endpoint.setEndpoint(_other),
         () => previous.auth.logout(extra: any(named: 'extra')),
         previous.webData.clear,
-        previous.images.emptyCache,
       ]);
     });
 
@@ -297,6 +297,7 @@ void main() {
           extra: any(named: 'extra'),
         ),
         client.close,
+        previous.images.emptyCache,
         () => storage.setItem('jwt_token', 'access'),
         () => previous.auth.logout(extra: any(named: 'extra')),
       ]);
@@ -308,6 +309,7 @@ void main() {
       await switching;
 
       verifyNever(client.close);
+      verifyNever(previous.images.emptyCache);
       verifyNever(() => previous.auth.logout(extra: any(named: 'extra')));
       verifyNever(
         () => previous.users.removeMobileSession(
