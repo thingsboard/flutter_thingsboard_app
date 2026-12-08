@@ -12,9 +12,9 @@ const webViewCacheClearTimeout = Duration(seconds: 2);
 
 /// Clears the web view cache, but waits at most [timeout] for it.
 ///
-/// On iOS 17 WebKit sometimes takes a minute to clear the cache, or never
-/// finishes, and a web view that waited for it showed only its loading
-/// spinner. The clear removes cached files only, not cookies or local
+/// On iOS (seen on 17 and 26) WebKit sometimes takes a minute to clear the
+/// cache, or never finishes, and a web view that waited for it showed only
+/// its loading spinner. Used by the dashboard and the reCAPTCHA page. The clear removes cached files only, not cookies or local
 /// storage, so the page can load while it is still running. [onTimeout] is
 /// called when the wait ends before the clear. A failed clear still completes
 /// with its error, as before.

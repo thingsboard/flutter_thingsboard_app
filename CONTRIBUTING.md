@@ -89,7 +89,7 @@ The `E2E` workflow runs them on an Android emulator and an iOS simulator after e
 
 It needs, in the repository settings:
 
-- variable `E2E_SERVER_URL`, the server (for example `https://thingsboard.example.com`);
+- secret `E2E_SERVER_URL`, the server (for example `https://thingsboard.example.com`); a secret, not a variable, so GitHub masks it in the job logs;
 - secrets `E2E_TENANT_EMAIL` and `E2E_TENANT_PASSWORD`, a tenant administrator on that server without two-factor login.
 
 Until they are set, the workflow skips E2E with a warning. The tests never retry a sign-in the server refused, so a wrong password cannot lock the account; only a connection that failed before the request reached the server is retried.

@@ -54,7 +54,7 @@ jobs:
       - name: Check the E2E secrets
         id: check
         env:
-          E2E_SERVER_URL: ${{ vars.E2E_SERVER_URL }}
+          E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
           E2E_TENANT_EMAIL: ${{ secrets.E2E_TENANT_EMAIL }}
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
         run: |
@@ -121,7 +121,7 @@ jobs:
         # A file rather than --dart-define arguments, so the password is not
         # on a command line and needs no shell quoting.
         env:
-          E2E_SERVER_URL: ${{ vars.E2E_SERVER_URL }}
+          E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
           E2E_TENANT_EMAIL: ${{ secrets.E2E_TENANT_EMAIL }}
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
           E2E_RUN_ID: gh${{ github.run_id }}-${{ github.run_attempt }}
@@ -141,7 +141,7 @@ jobs:
       - name: Run the ${{ env.SUITE }} suite on Android API ${{ env.API_LEVEL }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
-          E2E_SERVER_URL: ${{ vars.E2E_SERVER_URL }}
+          E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
         with:
           api-level: ${{ env.API_LEVEL }}
           target: google_apis
@@ -151,18 +151,24 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           # Tries the failed tests once more; see the script.
           script: bash .github/scripts/run-e2e.sh --dart-define-from-file=${{ runner.temp }}/e2e_defines.json
-      - name: Remove tokens and the password from the test reports
+      - name: Remove tokens, the password and the server from the test reports
         # The logcat in the reports holds system and web view logs too. Runs
         # every time, so the job log shows whether any were there.
+        id: scrub
         if: always()
         env:
+          E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
         run: |
           .github/scripts/scrub-secrets.sh build/app/outputs/androidTest-results \
             build/app/reports/androidTests build/e2e
       - name: Upload the test reports
         # Also after a second try that passed, to show why the first failed.
-        if: failure() || hashFiles('build/e2e/retried.txt') != ''
+        # Only after the scrub finished: a scrub that failed halfway would
+        # leave the rest of the files as they were.
+        if: >-
+          steps.scrub.outcome == 'success' &&
+          (failure() || hashFiles('build/e2e/retried.txt') != '')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: e2e-android-${{ env.API_LEVEL }}-reports
@@ -219,7 +225,7 @@ jobs:
         # A file rather than --dart-define arguments, so the password is not
         # on a command line and needs no shell quoting.
         env:
-          E2E_SERVER_URL: ${{ vars.E2E_SERVER_URL }}
+          E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
           E2E_TENANT_EMAIL: ${{ secrets.E2E_TENANT_EMAIL }}
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
           E2E_RUN_ID: gh${{ github.run_id }}-${{ github.run_attempt }}
@@ -280,7 +286,7 @@ jobs:
         env:
           SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
           SIMULATOR_VERSION: ${{ steps.simulator.outputs.version }}
-          E2E_SERVER_URL: ${{ vars.E2E_SERVER_URL }}
+          E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
         # Tries the failed tests once more; see the script.
         run: |
           .github/scripts/run-e2e.sh \
@@ -292,8 +298,10 @@ jobs:
         # (screenshots, recordings, text) are uploaded, after they and the
         # Patrol output are scrubbed. Runs every time, so the job log shows
         # whether any tokens were there.
+        id: scrub
         if: always()
         env:
+          E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
         run: |
           for result in build/ios_results_*.xcresult; do
@@ -305,7 +313,10 @@ jobs:
           .github/scripts/scrub-secrets.sh build/e2e
       - name: Upload the test results
         # Also after a second try that passed, to show why the first failed.
-        if: failure() || hashFiles('build/e2e/retried.txt') != ''
+        # Only after the scrub finished, as on Android.
+        if: >-
+          steps.scrub.outcome == 'success' &&
+          (failure() || hashFiles('build/e2e/retried.txt') != '')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: e2e-ios-${{ steps.simulator.outputs.version || env.IOS_VERSION }}-results
@@ -318,6 +329,7 @@ jobs:
         id: app_log_clean
         if: always() && steps.app_log.outcome == 'success'
         env:
+          E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
         run: |
           pkill -f "log stream" || true

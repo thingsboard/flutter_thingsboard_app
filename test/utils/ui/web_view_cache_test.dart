@@ -6,7 +6,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:thingsboard_app/modules/dashboard/presentation/widgets/web_view_cache.dart';
+import 'package:thingsboard_app/utils/ui/web_view_cache.dart';
 
 void main() {
   const timeout = Duration(milliseconds: 100);

@@ -111,7 +111,7 @@ done
 echo "$failed" > "$results/retried.txt"
 
 if ! wait_for_server; then
-  echo "::error::The E2E server ($E2E_SERVER_URL) did not answer for 3 minutes; the failed tests were not tried again."
+  echo "::error::The E2E server did not answer for 3 minutes; the failed tests were not tried again."
   echo "The E2E server did not answer for 3 minutes, so the failed tests were not tried again." >> "$summary"
   exit "$status"
 fi
