@@ -36,7 +36,7 @@ void main() {
     expect(_zipValid(IsoCode.AU, '2000'), isTrue);
     expect(_zipValid(IsoCode.AU, 'abc2000xyz'), isFalse);
     expect(_zipValid(IsoCode.US, '12345@example.com'), isFalse);
-    expect(_zipValid(IsoCode.US, ' 12345 '), isFalse);
+    expect(_zipValid(IsoCode.US, ' 12345 '), isTrue);
   });
 
   test('any zip code passes for a country without a known format', () {

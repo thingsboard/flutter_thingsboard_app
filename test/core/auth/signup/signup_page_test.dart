@@ -105,20 +105,30 @@ void main() {
   });
 
   test('the country is sent by the name the web UI looks it up by', () {
-    expect(signUpFieldValue(IsoCode.UA), 'Ukraine');
-    expect(signUpFieldValue(IsoCode.RU), 'Russian Federation');
-    expect(signUpFieldValue(IsoCode.TR), 'Turkey');
-    expect(signUpFieldValue(IsoCode.CI), "Côte d'Ivoire");
-    expect(signUpFieldValue(IsoCode.CO), 'Colombia');
+    expect(signUpFieldValue(SignUpFieldId.COUNTRY, IsoCode.UA), 'Ukraine');
+    expect(
+      signUpFieldValue(SignUpFieldId.COUNTRY, IsoCode.RU),
+      'Russian Federation',
+    );
+    expect(signUpFieldValue(SignUpFieldId.COUNTRY, IsoCode.TR), 'Turkey');
+    expect(
+      signUpFieldValue(SignUpFieldId.COUNTRY, IsoCode.CI),
+      "Côte d'Ivoire",
+    );
+    expect(signUpFieldValue(SignUpFieldId.COUNTRY, IsoCode.CO), 'Colombia');
   });
 
   test('a country the web UI does not list is sent by its English name', () {
-    expect(signUpFieldValue(IsoCode.AC), 'Ascension Island');
+    expect(
+      signUpFieldValue(SignUpFieldId.COUNTRY, IsoCode.AC),
+      'Ascension Island',
+    );
   });
 
   test('the phone is sent in E.164 format', () {
     expect(
       signUpFieldValue(
+        SignUpFieldId.PHONE,
         const PhoneNumber(isoCode: IsoCode.UA, nsn: '501234567'),
       ),
       '+380501234567',
@@ -127,13 +137,25 @@ void main() {
 
   test('an empty phone or field is not sent', () {
     expect(
-      signUpFieldValue(const PhoneNumber(isoCode: IsoCode.US, nsn: '')),
+      signUpFieldValue(
+        SignUpFieldId.PHONE,
+        const PhoneNumber(isoCode: IsoCode.US, nsn: ''),
+      ),
       isNull,
     );
-    expect(signUpFieldValue(null), isNull);
+    expect(signUpFieldValue(SignUpFieldId.CITY, null), isNull);
   });
 
   test('text fields are sent as typed', () {
-    expect(signUpFieldValue('Kyiv'), 'Kyiv');
+    expect(signUpFieldValue(SignUpFieldId.CITY, 'Kyiv'), 'Kyiv');
+    expect(
+      signUpFieldValue(SignUpFieldId.PASSWORD, ' pass word '),
+      ' pass word ',
+    );
+  });
+
+  test('the zip code is sent trimmed', () {
+    expect(signUpFieldValue(SignUpFieldId.ZIP, ' 10115 '), '10115');
+    expect(signUpFieldValue(SignUpFieldId.ZIP, '   '), isNull);
   });
 }

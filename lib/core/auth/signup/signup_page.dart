@@ -429,7 +429,7 @@ Future<void> _signUp(
     final fields = <SignUpFieldId, String>{
       for (final field in signUpFields)
         if (field.id != SignUpFieldId.unknownDefaultOpenApi)
-          field.id: ?signUpFieldValue(formValue[field.id.name]),
+          field.id: ?signUpFieldValue(field.id, formValue[field.id.name]),
     };
 
     final signUpRequest = await ref
@@ -514,11 +514,13 @@ List<Validator<dynamic>> signUpFormValidators(List<SignUpField> fields) {
   ];
 }
 
-/// The text the server gets for a field value: a country by the web UI's
-/// name for it, a phone in E.164 format, null for an empty value.
+/// The text the server gets for the value of field [id]: a country by the web
+/// UI's name for it, a phone in E.164 format, a zip trimmed, null for an empty
+/// value. Other text goes as typed: a password may hold spaces.
 @visibleForTesting
-String? signUpFieldValue(Object? value) => switch (value) {
+String? signUpFieldValue(SignUpFieldId id, Object? value) => switch (value) {
   null => null,
+  final String zip when id == SignUpFieldId.ZIP => trimmedPostalCode(zip),
   final IsoCode isoCode => webCountryName(isoCode),
   final PhoneNumber phone =>
     phone.nsn.trim().isEmpty ? null : phone.international,

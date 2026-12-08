@@ -30,12 +30,18 @@ const _postalCodePatterns = <IsoCode, String>{
   IsoCode.US: r'(\d{5}(-\d{4})?)',
 };
 
+/// The zip as it is both checked and sent: trimmed, null when nothing is left.
+String? trimmedPostalCode(String? zip) {
+  final value = zip?.trim();
+  return value == null || value.isEmpty ? null : value;
+}
+
 /// A form group validator that sets [TbValicationMessages.postalCode] on the
 /// zip control when it does not fit the postal code format of the country
 /// picked in the country control.
 ///
-/// The whole value has to match, spaces around it included, as it is sent. A country without a known format,
-/// no country, or an empty zip passes.
+/// The whole [trimmedPostalCode] has to match. A country without a known
+/// format, no country, or an empty zip passes.
 class PostalCodeValidator extends Validator<dynamic> {
   const PostalCodeValidator(this.countryControlName, this.zipControlName);
 
@@ -48,10 +54,10 @@ class PostalCodeValidator extends Validator<dynamic> {
     final zip = control.control(zipControlName);
     final country = control.control(countryControlName).value as IsoCode?;
     final pattern = _postalCodePatterns[country];
-    final value = zip.value as String? ?? '';
+    final value = trimmedPostalCode(zip.value as String?);
 
     if (pattern != null &&
-        value.isNotEmpty &&
+        value != null &&
         !RegExp('^(?:$pattern)\$').hasMatch(value)) {
       zip.setErrors({...zip.errors, TbValicationMessages.postalCode: true});
     } else {
