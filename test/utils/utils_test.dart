@@ -13,14 +13,19 @@ import 'package:mocktail/mocktail.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
+import 'package:thingsboard_app/utils/tb_network_image.dart';
 import 'package:thingsboard_app/utils/utils.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../helpers/connection_error.dart';
+import '../helpers/mock_image_cache.dart';
 import '../helpers/test_dependencies.dart';
+
+class MockAuthUser extends Mock implements AuthUser {}
 
 const _endpoint = 'https://tb.example.com:8443';
 const _token = 'access-token';
+const _userId = 'user-1';
 
 void main() {
   late MockThingsboardClient client;
@@ -38,10 +43,14 @@ void main() {
     getIt.registerSingleton<IEndpointService>(endpointService);
     when(() => client.apiEndpoint).thenReturn(_endpoint);
     when(() => client.getJwtToken()).thenReturn(_token);
+    final user = MockAuthUser();
+    when(() => user.userId).thenReturn(_userId);
+    when(client.getAuthUser).thenReturn(user);
+    useMockImageCache();
   });
 
   /// The network images the helper asked for, with the headers it sent.
-  Future<List<NetworkImage>> requestedImages(
+  Future<List<TbNetworkImage>> requestedImages(
     WidgetTester tester,
     String value,
   ) async {
@@ -53,9 +62,7 @@ void main() {
       ),
     );
     return tester
-        .widgetList<Image>(find.byType(Image))
-        .map((image) => image.image)
-        .whereType<NetworkImage>()
+        .widgetList<TbNetworkImage>(find.byType(TbNetworkImage))
         .toList();
   }
 
@@ -69,6 +76,20 @@ void main() {
 
     expect(images.single.url, '$_endpoint/api/images/tenant/logo.png');
     expect(images.single.headers, {'X-Authorization': 'Bearer $_token'});
+  });
+
+  testWidgets('a server image is cached for the signed-in user', (
+    tester,
+  ) async {
+    final images = await requestedImages(
+      tester,
+      'tb-image;/api/images/tenant/logo.png',
+    );
+
+    expect(
+      images.single.cacheKey,
+      '$_userId|$_endpoint/api/images/tenant/logo.png',
+    );
   });
 
   for (final value in [
@@ -97,6 +118,7 @@ void main() {
       'https://other.example/api/images/tenant/logo.png',
     );
     expect(images.single.headers, isNull);
+    expect(images.single.cacheKey, isNull);
   });
 
   testWidgets('the token goes to the server that issued it while the saved '

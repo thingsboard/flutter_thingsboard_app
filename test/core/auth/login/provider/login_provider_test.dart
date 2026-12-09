@@ -21,6 +21,7 @@ import 'package:thingsboard_app/utils/services/web_view_data/i_web_view_data_ser
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/connection_error.dart';
+import '../../../../helpers/mock_image_cache.dart';
 import '../../../../helpers/previous_session_mocks.dart'
     show MockWebViewDataService;
 import '../../../../helpers/test_dependencies.dart';
@@ -44,6 +45,7 @@ void main() {
   late MockMobileAppControllerApi mobileApi;
   late MockOverlayService overlay;
   late MockWebViewDataService webViewData;
+  late MockCacheManager images;
 
   setUpAll(() {
     registerFallbackValue(RequestConfig());
@@ -77,6 +79,8 @@ void main() {
         .thenAnswer((_) async {});
     webViewData = MockWebViewDataService();
     when(() => webViewData.clear()).thenAnswer((_) async {});
+    images = useMockImageCache();
+    when(images.emptyCache).thenAnswer((_) async {});
     final liveLocation = MockLiveLocationTrackingService();
     when(() => liveLocation.teardownForLogout()).thenAnswer((_) async {});
     getIt
@@ -249,6 +253,27 @@ void main() {
 
     test('finishes when clearing web page data fails', () async {
       when(() => webViewData.clear()).thenThrow(Exception('platform'));
+      final container = await buildLogin();
+
+      await container.read(loginProvider.notifier).logout();
+
+      verify(() => client.logout(requestConfig: any(named: 'requestConfig')))
+          .called(1);
+    });
+
+    test('removes the cached images before the client logs out', () async {
+      final container = await buildLogin();
+
+      await container.read(loginProvider.notifier).logout();
+
+      verifyInOrder([
+        images.emptyCache,
+        () => client.logout(requestConfig: any(named: 'requestConfig')),
+      ]);
+    });
+
+    test('finishes when clearing cached images fails', () async {
+      when(images.emptyCache).thenThrow(Exception('disk'));
       final container = await buildLogin();
 
       await container.read(loginProvider.notifier).logout();

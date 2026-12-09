@@ -22,6 +22,7 @@ import 'package:thingsboard_app/utils/services/firebase/default_firebase_app.dar
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/services/web_view_data/i_web_view_data_service.dart';
 import 'package:thingsboard_app/utils/silent_request.dart';
+import 'package:thingsboard_app/utils/tb_network_image.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 part 'noauth_provider.g.dart';
@@ -278,7 +279,8 @@ class NoauthProvider extends _$NoauthProvider {
   /// Drops the push registration now: the server removes a device token for
   /// every user of the tenant, so later it could drop the new session's. Then
   /// closes the client so it stops writing the shared token storage; its
-  /// token stays in memory for [_endSession].
+  /// token stays in memory for [_endSession]. Clears the cached images before
+  /// the next session can load any of its own.
   Future<ThingsboardClient?> _holdSignedInClient() async {
     final client = getIt<ITbClientService>().client;
     if (!client.isAuthenticated()) return null;
@@ -293,6 +295,7 @@ class NoauthProvider extends _$NoauthProvider {
       );
     }
     await client.close();
+    await _bestEffort('clear cached images', getIt<TbImageCache>().clear);
     return client;
   }
 

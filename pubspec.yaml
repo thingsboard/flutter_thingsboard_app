@@ -85,6 +85,7 @@ dependencies:
   barcode: ^2.2.9
   riverpod_annotation: ^4.0.7
   path_provider: ^2.1.5
+  flutter_cache_manager: ^3.5.0
 dev_dependencies:
   integration_test:
     sdk: flutter

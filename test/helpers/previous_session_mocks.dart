@@ -10,6 +10,7 @@ import 'package:thingsboard_app/modules/notification/application/notification_se
 import 'package:thingsboard_app/utils/services/web_view_data/i_web_view_data_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
+import 'mock_image_cache.dart';
 import 'test_dependencies.dart';
 
 class MockAuthApi extends Mock implements AuthControllerApi {}
@@ -19,7 +20,8 @@ class MockUserApi extends Mock implements UserControllerApi {}
 class MockWebViewDataService extends Mock implements IWebViewDataService {}
 
 /// What ending the session of [client] on its server goes through: its
-/// logout and push-session calls, the device's push token and web data.
+/// logout and push-session calls, the device's push token, web data and
+/// cached images.
 class PreviousSessionMocks {
   PreviousSessionMocks(ThingsboardClient client) {
     when(client.close).thenAnswer((_) async {});
@@ -35,6 +37,7 @@ class PreviousSessionMocks {
     ).thenAnswer((_) async => Response(requestOptions: RequestOptions()));
     when(() => notifications.mobileToken).thenReturn(pushToken);
     when(webData.clear).thenAnswer((_) async {});
+    when(images.emptyCache).thenAnswer((_) async {});
     getIt
       ..registerSingleton<NotificationService>(notifications)
       ..registerSingleton<IWebViewDataService>(webData);
@@ -46,4 +49,5 @@ class PreviousSessionMocks {
   final users = MockUserApi();
   final notifications = MockNotificationService();
   final webData = MockWebViewDataService();
+  final images = useMockImageCache();
 }

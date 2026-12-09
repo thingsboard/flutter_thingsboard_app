@@ -23,6 +23,7 @@ import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/services/web_view_data/i_web_view_data_service.dart';
 import 'package:thingsboard_app/utils/silent_request.dart';
+import 'package:thingsboard_app/utils/tb_network_image.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
 import 'package:thingsboard_app/utils/utils.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
@@ -69,6 +70,13 @@ class Login extends _$Login {
       await getIt<NotificationService>().logout();
     }
     getIt<ICustomTranslationService>().clear();
+    // Before the client logout, after which the login page starts loading its
+    // logo into the same cache. A failure here must not stop the logout.
+    try {
+      await getIt<TbImageCache>().clear();
+    } catch (e) {
+      log('clearing cached images failed: $e');
+    }
     await _tbClient.logout(requestConfig: RequestConfig(ignoreErrors: true));
     // Dashboard pages keep the session in web storage. A failure here must
     // not undo the logout.
