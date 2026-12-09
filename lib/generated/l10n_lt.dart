@@ -1336,6 +1336,9 @@ class SLt extends S {
   String get phoneIsInvalid => 'Neteisingas telefono numeris';
 
   @override
+  String get postalCodeIsInvalid => 'Neteisingas pašto kodas';
+
+  @override
   String get addVerificationMethod => 'Pridėti patvirtinimo būdą';
 
   @override

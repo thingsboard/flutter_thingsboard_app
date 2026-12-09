@@ -1331,6 +1331,9 @@ class SNl extends S {
   String get phoneIsInvalid => 'Telefoonnummer is ongeldig';
 
   @override
+  String get postalCodeIsInvalid => 'Postcode is ongeldig';
+
+  @override
   String get addVerificationMethod => 'Verificatiemethode toevoegen';
 
   @override

@@ -1292,6 +1292,9 @@ class SZh extends S {
   String get phoneIsInvalid => '电话无效。';
 
   @override
+  String get postalCodeIsInvalid => '邮政编码无效。';
+
+  @override
   String get addVerificationMethod => '添加验证方式';
 
   @override
@@ -2887,6 +2890,9 @@ class SZhTw extends SZh {
 
   @override
   String get phoneIsInvalid => '電話無效。';
+
+  @override
+  String get postalCodeIsInvalid => '郵遞區號無效。';
 
   @override
   String get addVerificationMethod => '新增驗證方式';

@@ -439,6 +439,7 @@
   "queueStats": "Køstatistik",
   "phoneIsRequired": "Telefonnummer er påkrævet",
   "phoneIsInvalid": "Telefonnummer er ugyldigt",
+  "postalCodeIsInvalid": "Postnummeret er ugyldigt",
   "addVerificationMethod": "Tilføj verifikationsmetode",
   "imageSavedToGallery": "Gemt i platformens 'Billedgalleri'",
   "failedToSaveImage": "Kunne ikke gemme billedet",

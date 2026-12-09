@@ -1347,6 +1347,9 @@ class SPl extends S {
   String get phoneIsInvalid => 'Telefon jest nieprawidłowy';
 
   @override
+  String get postalCodeIsInvalid => 'Kod pocztowy jest nieprawidłowy';
+
+  @override
   String get addVerificationMethod => 'Dodaj metodę weryfikacji';
 
   @override

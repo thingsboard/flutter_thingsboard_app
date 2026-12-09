@@ -16,6 +16,8 @@ class TbValicationMessages {
 
   /// Carries the server's own message as `{'message': ...}`.
   static const rejected = 'rejected';
+
+  static const postalCode = 'postalCode';
 }
 
 extension RejectCode on AbstractControl<Object?> {
@@ -181,6 +183,8 @@ class TbTextField extends HookWidget {
             S.of(context).verificationCodeIncorrect,
         TbValicationMessages.rejected: (error) =>
             (error as Map)['message'] as String? ?? S.of(context).unknownError,
+        TbValicationMessages.postalCode: (error) =>
+            S.of(context).postalCodeIsInvalid,
       },
       style: TbTextStyles.bodyLarge.copyWith(
         color: isErrorState.value ? errorColor : null,

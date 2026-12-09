@@ -439,6 +439,7 @@
   "queueStats": "Warteschlangenstatistiken",
   "phoneIsRequired": "Telefonnummer ist erforderlich",
   "phoneIsInvalid": "Telefonnummer ist ungültig",
+  "postalCodeIsInvalid": "Postleitzahl ist ungültig",
   "addVerificationMethod": "Verifizierungsmethode hinzufügen",
   "imageSavedToGallery": "In der „Bildergalerie“ der Plattform gespeichert",
   "failedToSaveImage": "Bild konnte nicht gespeichert werden",

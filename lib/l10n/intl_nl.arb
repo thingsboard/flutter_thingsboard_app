@@ -439,6 +439,7 @@
   "queueStats": "Wachtrijstatistieken",
   "phoneIsRequired": "Telefoonnummer is verplicht",
   "phoneIsInvalid": "Telefoonnummer is ongeldig",
+  "postalCodeIsInvalid": "Postcode is ongeldig",
   "addVerificationMethod": "Verificatiemethode toevoegen",
   "imageSavedToGallery": "Opgeslagen in de 'Afbeeldingengalerij' van het platform",
   "failedToSaveImage": "Afbeelding opslaan mislukt",

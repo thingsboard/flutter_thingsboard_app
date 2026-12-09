@@ -439,6 +439,7 @@
   "queueStats": "Eilės statistika",
   "phoneIsRequired": "Telefonas yra privalomas",
   "phoneIsInvalid": "Neteisingas telefono numeris",
+  "postalCodeIsInvalid": "Neteisingas pašto kodas",
   "addVerificationMethod": "Pridėti patvirtinimo būdą",
   "imageSavedToGallery": "Išsaugota platformos paveikslėlių galerijoje",
   "failedToSaveImage": "Nepavyko išsaugoti paveikslėlio",

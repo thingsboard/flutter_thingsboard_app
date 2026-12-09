@@ -1327,6 +1327,9 @@ class STr extends S {
   String get phoneIsInvalid => 'Telefon geçersiz.';
 
   @override
+  String get postalCodeIsInvalid => 'Posta kodu geçersiz.';
+
+  @override
   String get addVerificationMethod => 'Doğrulama yöntemi ekle';
 
   @override

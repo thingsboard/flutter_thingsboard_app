@@ -439,6 +439,7 @@
   "queueStats": "Statystyki kolejek",
   "phoneIsRequired": "Telefon jest wymagany",
   "phoneIsInvalid": "Telefon jest nieprawidłowy",
+  "postalCodeIsInvalid": "Kod pocztowy jest nieprawidłowy",
   "addVerificationMethod": "Dodaj metodę weryfikacji",
   "imageSavedToGallery": "Zapisano w „Galerii obrazów” platformy",
   "failedToSaveImage": "Nie udało się zapisać obrazu",

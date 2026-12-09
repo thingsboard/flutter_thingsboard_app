@@ -1337,6 +1337,9 @@ class SDe extends S {
   String get phoneIsInvalid => 'Telefonnummer ist ungültig';
 
   @override
+  String get postalCodeIsInvalid => 'Postleitzahl ist ungültig';
+
+  @override
   String get addVerificationMethod => 'Verifizierungsmethode hinzufügen';
 
   @override

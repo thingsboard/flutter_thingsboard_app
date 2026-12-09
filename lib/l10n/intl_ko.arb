@@ -439,6 +439,7 @@
   "queueStats": "큐 통계",
   "phoneIsRequired": "전화번호는 필수 항목입니다.",
   "phoneIsInvalid": "전화번호가 유효하지 않습니다.",
+  "postalCodeIsInvalid": "우편 번호가 유효하지 않습니다.",
   "addVerificationMethod": "확인 방법 추가",
   "imageSavedToGallery": "플랫폼 '이미지 갤러리'에 저장되었습니다.",
   "failedToSaveImage": "이미지 저장에 실패했습니다.",

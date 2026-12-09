@@ -1342,6 +1342,9 @@ class SEl extends S {
   String get phoneIsInvalid => 'Μη έγκυρο τηλέφωνο';
 
   @override
+  String get postalCodeIsInvalid => 'Μη έγκυρος ταχυδρομικός κώδικας';
+
+  @override
   String get addVerificationMethod => 'Προσθήκη μεθόδου επαλήθευσης';
 
   @override

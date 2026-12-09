@@ -439,6 +439,7 @@
   "queueStats": "Статистика черги",
   "phoneIsRequired": "Потрібно вказати номер телефону",
   "phoneIsInvalid": "Некоректний номер телефону",
+  "postalCodeIsInvalid": "Некоректний поштовий індекс",
   "addVerificationMethod": "Додати метод підтвердження",
   "imageSavedToGallery": "Збережено в «Галерею зображень» платформи",
   "failedToSaveImage": "Не вдалося зберегти зображення",

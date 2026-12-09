@@ -439,6 +439,7 @@
   "queueStats": "Statistiques de file d’attente",
   "phoneIsRequired": "Le téléphone est requis",
   "phoneIsInvalid": "Le numéro de téléphone est invalide",
+  "postalCodeIsInvalid": "Le code postal est invalide",
   "addVerificationMethod": "Ajouter une méthode de vérification",
   "imageSavedToGallery": "Enregistré dans la « Galerie d’images » de la plateforme",
   "failedToSaveImage": "Échec de l’enregistrement de l’image",

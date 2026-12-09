@@ -1329,6 +1329,9 @@ class SHi extends S {
   String get phoneIsInvalid => 'फ़ोन नंबर अमान्य है';
 
   @override
+  String get postalCodeIsInvalid => 'डाक कोड अमान्य है';
+
+  @override
   String get addVerificationMethod => 'सत्यापन विधि जोड़ें';
 
   @override

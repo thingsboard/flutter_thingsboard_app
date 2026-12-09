@@ -439,6 +439,7 @@
   "queueStats": "क्यू आँकड़े",
   "phoneIsRequired": "फ़ोन नंबर आवश्यक है",
   "phoneIsInvalid": "फ़ोन नंबर अमान्य है",
+  "postalCodeIsInvalid": "डाक कोड अमान्य है",
   "addVerificationMethod": "सत्यापन विधि जोड़ें",
   "imageSavedToGallery": "प्लेटफ़ॉर्म की 'इमेज गैलरी' में सहेजा गया",
   "failedToSaveImage": "इमेज सहेजने में विफल",

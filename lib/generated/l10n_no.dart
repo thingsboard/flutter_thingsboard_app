@@ -1327,6 +1327,9 @@ class SNo extends S {
   String get phoneIsInvalid => 'Telefonnummeret er ugyldig';
 
   @override
+  String get postalCodeIsInvalid => 'Postnummeret er ugyldig';
+
+  @override
   String get addVerificationMethod => 'Legg til verifiseringsmetode';
 
   @override

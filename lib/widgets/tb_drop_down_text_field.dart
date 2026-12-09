@@ -32,8 +32,15 @@ class TbDropDownTextField<T> extends HookWidget {
     final val = control?.value as T?;
     final isRequired =
         control?.validators.contains(Validators.required) ?? false;
+    // The shown field validates and is touched like the picked value's
+    // control, so a required error shows here.
     final form = useMemoized(
-      () => FormGroup({"value": FormControl(value: selectedItemBuilder(val))}),
+      () => FormGroup({
+        "value": FormControl(
+          value: selectedItemBuilder(val),
+          validators: [if (isRequired) Validators.required],
+        ),
+      }),
     );
     // The shown text is built per value: rebuild it on a language change.
     final locale = Localizations.localeOf(context);
@@ -52,8 +59,15 @@ class TbDropDownTextField<T> extends HookWidget {
             .control('value')
             .patchValue(e == null ? null : selectedItemBuilder(e as T));
       });
+      final touches = topForm?.control(formControlName).touchChanges.listen((
+        touched,
+      ) {
+        final shown = form.control('value');
+        touched ? shown.markAsTouched() : shown.markAsUntouched();
+      });
       return () {
         stream?.cancel();
+        touches?.cancel();
       };
     }, []);
     return ReactiveForm(

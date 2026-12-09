@@ -439,6 +439,7 @@
   "queueStats": "რიგის სტატისტიკა",
   "phoneIsRequired": "ტელეფონი სავალდებულოა.",
   "phoneIsInvalid": "ტელეფონი არასწორია.",
+  "postalCodeIsInvalid": "საფოსტო ინდექსი არასწორია.",
   "addVerificationMethod": "დამოწმების მეთოდის დამატება",
   "imageSavedToGallery": "შენახულია პლატფორმის 'სურათების გალერეაში'",
   "failedToSaveImage": "სურათის შენახვა ვერ მოხერხდა",

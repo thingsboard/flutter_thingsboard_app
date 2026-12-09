@@ -4,13 +4,18 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:reactive_phone_form_field/reactive_phone_form_field.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/text_field.dart';
+import 'package:thingsboard_app/widgets/tb_country_picker.dart';
+import 'package:thingsboard_app/widgets/tb_drop_down_text_field.dart';
+import 'package:thingsboard_app/widgets/tb_phone_field.dart';
 import 'package:thingsboard_client/thingsboard_client.dart'
     show SignUpField, SignUpFieldId;
 
 class SignUpFieldWidget extends StatelessWidget {
   const SignUpFieldWidget({
     required this.field,
+    required this.phoneController,
     this.obscureText = false,
     super.key,
   });
@@ -18,10 +23,36 @@ class SignUpFieldWidget extends StatelessWidget {
   final SignUpField field;
   final bool obscureText;
 
+  /// Drives the [SignUpFieldId.PHONE] field, and follows the country picked
+  /// in the [SignUpFieldId.COUNTRY] field while no number is typed.
+  final PhoneController phoneController;
+
   @override
   Widget build(BuildContext context) {
     if (field.id == SignUpFieldId.unknownDefaultOpenApi) {
       return const SizedBox.shrink();
+    }
+    if (field.id == SignUpFieldId.COUNTRY) {
+      return TbDropDownTextField<IsoCode>(
+        formControlName: field.id.name,
+        label: field.label,
+        selectedItemBuilder: (value) => countryDisplayName(context, value),
+        bottomSheetBuilder: (_, _) => const TbCountryPicker(),
+        onSelected: (country) {
+          if (country != null && phoneController.value.nsn.isEmpty) {
+            phoneController.value = PhoneNumber(isoCode: country, nsn: '');
+          }
+        },
+      );
+    }
+    if (field.id == SignUpFieldId.PHONE) {
+      return TbPhoneField(
+        controller: phoneController,
+        formControlName: field.id.name,
+        label: _requiredLabel(),
+        border: const OutlineInputBorder(),
+        isCountrySelectionEnabled: true,
+      );
     }
 
     return TbTextField(
@@ -42,14 +73,10 @@ class SignUpFieldWidget extends StatelessWidget {
         return [AutofillHints.givenName];
       case SignUpFieldId.LAST_NAME:
         return [AutofillHints.familyName];
-      case SignUpFieldId.PHONE:
-        return [AutofillHints.telephoneNumber];
       case SignUpFieldId.ADDRESS:
         return [AutofillHints.streetAddressLine1];
       case SignUpFieldId.ADDRESS2:
         return [AutofillHints.streetAddressLine2];
-      case SignUpFieldId.COUNTRY:
-        return [AutofillHints.countryName];
       case SignUpFieldId.CITY:
         return [AutofillHints.addressCity];
       case SignUpFieldId.STATE:
@@ -71,13 +98,12 @@ class SignUpFieldWidget extends StatelessWidget {
       case SignUpFieldId.FIRST_NAME:
       case SignUpFieldId.LAST_NAME:
         return TextInputType.name;
-      case SignUpFieldId.PHONE:
-        return TextInputType.phone;
       case SignUpFieldId.ADDRESS:
         return TextInputType.streetAddress;
       case SignUpFieldId.ADDRESS2:
         return TextInputType.streetAddress;
       case SignUpFieldId.unknownDefaultOpenApi:
+      case SignUpFieldId.PHONE:
       case SignUpFieldId.COUNTRY:
       case SignUpFieldId.CITY:
       case SignUpFieldId.STATE:
@@ -92,4 +118,9 @@ class SignUpFieldWidget extends StatelessWidget {
   String labelText(BuildContext context) {
     return field.label;
   }
+
+  /// [TbTextField]'s required mark, which the phone field can't read from its
+  /// validators.
+  String _requiredLabel() =>
+      (field.required_ ?? false) ? '${field.label}*' : field.label;
 }

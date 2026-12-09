@@ -1335,6 +1335,9 @@ class SUk extends S {
   String get phoneIsInvalid => 'Некоректний номер телефону';
 
   @override
+  String get postalCodeIsInvalid => 'Некоректний поштовий індекс';
+
+  @override
   String get addVerificationMethod => 'Додати метод підтвердження';
 
   @override
