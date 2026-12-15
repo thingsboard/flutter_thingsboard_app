@@ -26,6 +26,12 @@ on:
 permissions:
   contents: read
 
+# The Patrol CLI both jobs install. patrol_cli 4.7+ works with the patrol
+# 4.9+ package in pubspec.yaml; bump it here when a patrol update needs a
+# newer CLI. CONTRIBUTING.md points here for local runs.
+env:
+  PATROL_CLI_VERSION: 4.9.0
+
 # Concurrency is set per platform job, not here: a run started by an
 # unrelated label would otherwise cancel the E2E run in progress.
 
@@ -113,9 +119,8 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle', 'android/gradle/wrapper/gradle-wrapper.properties', 'pubspec.lock') }}
           restore-keys: gradle-${{ runner.os }}-
       - name: Install Patrol CLI
-        # patrol_cli 4.7+ works with the patrol 4.9+ package in pubspec.yaml.
         run: |
-          dart pub global activate patrol_cli 4.9.0
+          dart pub global activate patrol_cli "$PATROL_CLI_VERSION"
           echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
       - name: Write the test settings
         # A file rather than --dart-define arguments, so the password is not
@@ -217,9 +222,8 @@ jobs:
           key: pods-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock', 'pubspec.lock') }}
           restore-keys: pods-${{ runner.os }}-
       - name: Install Patrol CLI
-        # patrol_cli 4.7+ works with the patrol 4.9+ package in pubspec.yaml.
         run: |
-          dart pub global activate patrol_cli 4.9.0
+          dart pub global activate patrol_cli "$PATROL_CLI_VERSION"
           echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
       - name: Write the test settings
         # A file rather than --dart-define arguments, so the password is not

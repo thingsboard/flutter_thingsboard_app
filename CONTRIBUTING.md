@@ -100,7 +100,7 @@ The connection from the CI runners to the server drops now and then, so both ret
 - the workflow tries the failed test files once more after the server answers again (`.github/scripts/run-e2e.sh`). A test that fails twice fails the job; one that passed only on the second try is listed in the job summary and as a warning, and the reports of the first try are uploaded.
 - a run that stopped before any test on a Maven download limit or on Xcode not finding the simulator is started again once, after 60 s.
 
-To run them locally, install the Patrol CLI once (`dart pub global activate patrol_cli 4.9.0`), start an Android emulator and put the same values in a file outside the repository, for example `~/e2e_defines.json`:
+To run them locally, install the Patrol CLI once, at the version CI uses (`PATROL_CLI_VERSION` in `.github/workflows/e2e.yml`): `dart pub global activate patrol_cli <version>`. Then start an Android emulator and put the same values in a file outside the repository, for example `~/e2e_defines.json`:
 
 ```json
 {

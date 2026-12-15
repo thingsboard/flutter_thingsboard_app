@@ -48,8 +48,7 @@ extension AppSteps on PatrolIntegrationTester {
   /// The app asks for notification permission after sign-in. Flutter finders
   /// work behind the system prompt, but native ones such as
   /// [expectDashboardText] see only the prompt, and it stays up into the
-  /// next test. Allow, not deny: without the permission the iOS app icon
-  /// badge call throws an unhandled error, which fails the test.
+  /// next test.
   ///
   /// On an iOS CI simulator a tap on Allow can be lost while the prompt is
   /// still appearing, and the prompt stays up until the next step, so the
