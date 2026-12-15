@@ -405,8 +405,9 @@ class E2eServer {
   ///    process ended before its cleanup could run;
   ///  * those older than a day, for example from a cancelled job.
   ///
-  /// Parallel runs and other attempts have their own run id, so their
-  /// customers of today are left alone.
+  /// Parallel runs, other attempts and the other platform's job of the same
+  /// workflow run have their own run id, so their customers of today are left
+  /// alone.
   Future<void> deleteStaleCustomers() async {
     final thisRun = '${E2eEnv.entityPrefix}${E2eEnv.runId}-';
     final page = (await _read(

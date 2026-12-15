@@ -56,6 +56,8 @@ jobs:
     timeout-minutes: 5
     outputs:
       ready: ${{ steps.check.outputs.ready }}
+      suite: ${{ steps.suite.outputs.suite }}
+      targets: ${{ steps.suite.outputs.targets }}
     steps:
       - name: Check the E2E secrets
         id: check
@@ -69,6 +71,19 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Pick the suite
+        id: suite
+        env:
+          # The label e2e:full picks the full suite on a pull request.
+          SUITE: ${{ inputs.suite || (contains(github.event.pull_request.labels.*.name, 'e2e:full') && 'full') || 'smoke' }}
+        run: |
+          echo "suite=$SUITE" >> "$GITHUB_OUTPUT"
+          # The full suite runs the smoke tests too.
+          if [ "$SUITE" = full ]; then
+            echo "targets=patrol_test/smoke,patrol_test/full" >> "$GITHUB_OUTPUT"
+          else
+            echo "targets=patrol_test/smoke" >> "$GITHUB_OUTPUT"
           fi
 
   android:
@@ -93,10 +108,8 @@ jobs:
       # reasons outside the app (the connection to the E2E server, the iOS 17
       # simulator download), so older versions are tested by hand for now.
       API_LEVEL: '36'
-      # The label e2e:full picks the full suite on a pull request.
-      SUITE: ${{ inputs.suite || (contains(github.event.pull_request.labels.*.name, 'e2e:full') && 'full') || 'smoke' }}
-      # The full suite runs the smoke tests too.
-      TARGETS: ${{ (inputs.suite || (contains(github.event.pull_request.labels.*.name, 'e2e:full') && 'full') || 'smoke') == 'full' && 'patrol_test/smoke,patrol_test/full' || 'patrol_test/smoke' }}
+      SUITE: ${{ needs.settings.outputs.suite }}
+      TARGETS: ${{ needs.settings.outputs.targets }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Free disk space
@@ -129,7 +142,8 @@ jobs:
           E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
           E2E_TENANT_EMAIL: ${{ secrets.E2E_TENANT_EMAIL }}
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
-          E2E_RUN_ID: gh${{ github.run_id }}-${{ github.run_attempt }}
+          # Per platform: both jobs of a run use the same tenant at once.
+          E2E_RUN_ID: gh${{ github.run_id }}-${{ github.run_attempt }}-android
         run: |
           jq -n '{
             thingsboardApiEndpoint: env.E2E_SERVER_URL,
@@ -208,10 +222,8 @@ jobs:
       # about older versions.
       IOS_VERSION: '26'
       DEVICE_TYPE: iPhone 17
-      # The label e2e:full picks the full suite on a pull request.
-      SUITE: ${{ inputs.suite || (contains(github.event.pull_request.labels.*.name, 'e2e:full') && 'full') || 'smoke' }}
-      # The full suite runs the smoke tests too.
-      TARGETS: ${{ (inputs.suite || (contains(github.event.pull_request.labels.*.name, 'e2e:full') && 'full') || 'smoke') == 'full' && 'patrol_test/smoke,patrol_test/full' || 'patrol_test/smoke' }}
+      SUITE: ${{ needs.settings.outputs.suite }}
+      TARGETS: ${{ needs.settings.outputs.targets }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup-flutter
@@ -232,7 +244,8 @@ jobs:
           E2E_SERVER_URL: ${{ secrets.E2E_SERVER_URL }}
           E2E_TENANT_EMAIL: ${{ secrets.E2E_TENANT_EMAIL }}
           E2E_TENANT_PASSWORD: ${{ secrets.E2E_TENANT_PASSWORD }}
-          E2E_RUN_ID: gh${{ github.run_id }}-${{ github.run_attempt }}
+          # Per platform: both jobs of a run use the same tenant at once.
+          E2E_RUN_ID: gh${{ github.run_id }}-${{ github.run_attempt }}-ios
         run: |
           jq -n '{
             thingsboardApiEndpoint: env.E2E_SERVER_URL,
