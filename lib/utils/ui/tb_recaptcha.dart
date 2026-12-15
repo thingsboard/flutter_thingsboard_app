@@ -13,6 +13,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
+import 'package:thingsboard_app/utils/ui/web_view_cache.dart';
 
 class TbRecaptcha extends StatefulWidget {
   const TbRecaptcha({
@@ -37,8 +38,13 @@ class TbRecaptcha extends StatefulWidget {
 }
 
 class _TbRecaptchaState extends State<TbRecaptcha> {
-  late final Future<void> _cacheCleared =
-      InAppWebViewController.clearAllCache();
+  late final Future<void> _cacheCleared = clearWebViewCache(
+    onTimeout: () => log(
+      // translate-me-ignore-next-line
+      'Web view cache not cleared after $webViewCacheClearTimeout, '
+      'starting reCAPTCHA anyway',
+    ),
+  );
 
   final _webViewController = Completer<InAppWebViewController>();
 
@@ -92,8 +98,9 @@ class _TbRecaptchaState extends State<TbRecaptcha> {
       children: [
         FutureBuilder<void>(
           future: _cacheCleared,
-          // Start the WebView with a cleared cache; a failed clear still
-          // lets it start.
+          // Start the WebView after the cache is cleared, or after
+          // webViewCacheClearTimeout if WebKit is still clearing it; a failed
+          // clear still lets it start.
           builder: (context, snapshot) =>
               snapshot.connectionState == ConnectionState.done
               ? InAppWebView(
