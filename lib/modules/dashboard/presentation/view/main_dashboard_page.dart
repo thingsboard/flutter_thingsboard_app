@@ -103,7 +103,6 @@ class _MainDashboardPageState extends ConsumerState<MainDashboardPage>
               valueListenable: getIt<IEndpointService>().listenEndpointChanges,
               builder: (context, value, _) {
                 return SafeArea(
-                  bottom: false,
                   child: DashboardWidget(
                     titleCallback: (title) {
                       dashboardTitleValue.value = title;

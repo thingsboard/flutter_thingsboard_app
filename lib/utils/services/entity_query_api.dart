@@ -125,8 +125,8 @@ abstract class EntityQueryApi {
         )
       : EntityTypeFilter((b) => b..entityType = EntityType.DEVICE);
 
-  /// Entity data sort order for [sort]: entity fields, except last activity,
-  /// which is the server attribute the platform keeps for each device.
+  /// Entity data sort order for [sort]: every option sorts by an entity
+  /// field (`createdTime` or `name`).
   static EntityDataSortOrder deviceSortOrder(EntitySortOption sort) {
     EntityDataSortOrder order(EntityKeyType type, String key, Direction d) =>
         EntityDataSortOrder(

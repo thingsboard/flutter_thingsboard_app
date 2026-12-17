@@ -86,9 +86,10 @@ class DeviceQueryController extends PageKeyController<EntityDataQuery> {
   DeviceQueryController({
     int pageSize = 20,
     String? searchText,
-    this.deviceType,
+    String? deviceType,
     bool? active,
-  }) : super(
+  }) : _deviceType = deviceType,
+       super(
          EntityQueryApi.createDefaultDeviceQuery(
            pageSize: pageSize,
            searchText: searchText,
@@ -105,8 +106,10 @@ class DeviceQueryController extends PageKeyController<EntityDataQuery> {
     );
   }
 
-  /// Only devices of this type (profile name), or all when null.
-  String? deviceType;
+  /// Only devices of this type (profile name), or all when null. Changed
+  /// through [onDeviceType], which also updates the query.
+  String? get deviceType => _deviceType;
+  String? _deviceType;
 
   void onSearchText(String searchText) {
     value = PageKeyValue(
@@ -134,7 +137,7 @@ class DeviceQueryController extends PageKeyController<EntityDataQuery> {
   }
 
   void onDeviceType(String? type) {
-    deviceType = type;
+    _deviceType = type;
     value = PageKeyValue(
       value.pageKey.rebuild(
         (b) => b

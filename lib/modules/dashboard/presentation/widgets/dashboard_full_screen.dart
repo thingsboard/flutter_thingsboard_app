@@ -6,7 +6,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:thingsboard_app/config/routes/v2/router_2.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/providers/dashboard_full_screen_provider.dart';
 
@@ -24,8 +26,8 @@ class DashboardFullScreenButton extends ConsumerWidget {
 }
 
 /// Hosts a dashboard page body. Draws the exit button while full screen and
-/// leaves full screen when the page goes away. [active] is false while the
-/// page shows no dashboard.
+/// leaves full screen when the page goes away or another page opens on top of
+/// it. [active] is false while the page shows no dashboard.
 class DashboardFullScreenArea extends ConsumerStatefulWidget {
   const DashboardFullScreenArea({
     required this.child,
@@ -44,11 +46,35 @@ class DashboardFullScreenArea extends ConsumerStatefulWidget {
 class _DashboardFullScreenAreaState
     extends ConsumerState<DashboardFullScreenArea> {
   late final DashboardFullScreen _fullScreen;
+  late final GoRouterDelegate _routes;
+  late Key? _topPage;
 
   @override
   void initState() {
     super.initState();
     _fullScreen = ref.read(dashboardFullScreenProvider.notifier);
+    _routes = ref.read(routerProvider).routerDelegate;
+    _topPage = _topPageKey();
+    _routes.addListener(_onRoutesChanged);
+  }
+
+  /// A page opened on top keeps the dashboard mounted, and it may open on
+  /// another navigator, so watch the router rather than this page's route.
+  void _onRoutesChanged() {
+    final topPage = _topPageKey();
+    if (topPage == _topPage) return;
+    _topPage = topPage;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _fullScreen.exit());
+  }
+
+  Key? _topPageKey() {
+    Key? top(List<RouteMatchBase> matches) {
+      if (matches.isEmpty) return null;
+      final last = matches.last;
+      return last is ShellRouteMatch ? top(last.matches) : last.pageKey;
+    }
+
+    return top(_routes.currentConfiguration.matches);
   }
 
   @override
@@ -61,6 +87,7 @@ class _DashboardFullScreenAreaState
 
   @override
   void dispose() {
+    _routes.removeListener(_onRoutesChanged);
     // Providers can't change while the tree is being finalized.
     WidgetsBinding.instance.addPostFrameCallback((_) => _fullScreen.exit());
     super.dispose();
