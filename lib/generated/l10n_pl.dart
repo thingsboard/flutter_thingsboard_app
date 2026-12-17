@@ -1133,6 +1133,10 @@ class SPl extends S {
   String get actionTypeChangeOwner => 'Zmieniono właściciela';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Potwierdzono użycie nieprodukcyjne';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Nie masz uprawnień do wykonania tej operacji!';
 
@@ -1700,6 +1704,9 @@ class SPl extends S {
 
   @override
   String get allProfiles => 'Wszystkie profile';
+
+  @override
+  String get auditLogTypes => 'Typy dziennika audytu';
 
   @override
   String get starred => 'Oznaczone gwiazdką';

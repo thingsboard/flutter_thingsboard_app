@@ -2093,6 +2093,12 @@ abstract class S {
   /// **'Owner Changed'**
   String get actionTypeChangeOwner;
 
+  /// No description provided for @actionTypeNonProductionConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-Production Use Confirmed'**
+  String get actionTypeNonProductionConfirmed;
+
   /// No description provided for @youDontHavePermissionsToPerformThisOperation.
   ///
   /// In en, this message translates to:
@@ -3017,6 +3023,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'All profiles'**
   String get allProfiles;
+
+  /// No description provided for @auditLogTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log types'**
+  String get auditLogTypes;
 
   /// No description provided for @starred.
   ///

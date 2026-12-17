@@ -1122,6 +1122,10 @@ class SPt extends S {
   String get actionTypeChangeOwner => 'Proprietário alterado';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Uso fora de produção confirmado';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Você não tem permissões para executar esta operação!';
 
@@ -1687,6 +1691,9 @@ class SPt extends S {
 
   @override
   String get allProfiles => 'Todos os perfis';
+
+  @override
+  String get auditLogTypes => 'Tipos de log de auditoria';
 
   @override
   String get starred => 'Favoritos';

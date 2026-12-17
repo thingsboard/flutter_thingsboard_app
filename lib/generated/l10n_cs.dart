@@ -1124,6 +1124,10 @@ class SCs extends S {
   String get actionTypeChangeOwner => 'Vlastník změněn';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Neprodukční použití potvrzeno';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Nemáte oprávnění k provedení této operace!';
 
@@ -1693,6 +1697,9 @@ class SCs extends S {
 
   @override
   String get allProfiles => 'Všechny profily';
+
+  @override
+  String get auditLogTypes => 'Typy auditních záznamů';
 
   @override
   String get starred => 'S hvězdičkou';

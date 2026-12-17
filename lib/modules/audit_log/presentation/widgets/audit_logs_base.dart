@@ -11,13 +11,30 @@ import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/modules/audit_log/presentation/widgets/action_type_filter.dart';
 import 'package:thingsboard_app/utils/services/new_client_page_data.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
 import 'package:thingsboard_app/utils/ui/content_direction.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
+/// The audit logs page link, plus the action types to list.
+class AuditLogsPageLinkController extends TimePageLinkController {
+  AuditLogsPageLinkController({super.pageSize, super.searchText});
+
+  Set<ActionType> actionTypes = {};
+
+  void onActionTypes(Set<ActionType> types) {
+    value.pageKey.page = 0;
+    actionTypes = types;
+    notifyListeners();
+  }
+}
+
 mixin AuditLogsBase on EntitiesBase<AuditLog, TimePageLink> {
+  /// Only logs of these action types, or all when empty.
+  Set<ActionType> get actionTypes;
+
   @override
   String title(BuildContext context) => S.of(context).auditLogs;
 
@@ -38,6 +55,7 @@ mixin AuditLogsBase on EntitiesBase<AuditLog, TimePageLink> {
       sortOrder: pageLink.sortOrder?.direction.name,
       startTime: pageLink.startTime,
       endTime: pageLink.endTime,
+      actionTypes: actionTypesParam(actionTypes),
     );
     final p = r.data!;
     return toPageData(p.data, p.totalPages, p.totalElements, p.hasNext);

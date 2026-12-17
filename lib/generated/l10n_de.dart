@@ -1122,6 +1122,10 @@ class SDe extends S {
   String get actionTypeChangeOwner => 'Besitzer geändert';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Nicht-Produktivnutzung bestätigt';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Sie haben keine Berechtigung, diese Aktion auszuführen!';
 
@@ -1687,6 +1691,9 @@ class SDe extends S {
 
   @override
   String get allProfiles => 'Alle Profile';
+
+  @override
+  String get auditLogTypes => 'Audit-Protokoll-Typen';
 
   @override
   String get starred => 'Mit Stern';

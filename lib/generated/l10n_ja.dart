@@ -1097,6 +1097,9 @@ class SJa extends S {
   String get actionTypeChangeOwner => '所有者を変更';
 
   @override
+  String get actionTypeNonProductionConfirmed => '非本番環境での使用を確認';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'この操作を実行する権限がありません！';
 
@@ -1637,6 +1640,9 @@ class SJa extends S {
 
   @override
   String get allProfiles => 'すべてのプロファイル';
+
+  @override
+  String get auditLogTypes => '監査ログタイプ';
 
   @override
   String get starred => 'スター付き';

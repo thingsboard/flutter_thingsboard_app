@@ -1121,6 +1121,10 @@ class SKa extends S {
   String get actionTypeChangeOwner => 'მფლობელი შეცვლილია';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'არასაწარმოო გამოყენება დადასტურებულია';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'თქვენ არ გაქვთ ამ ოპერაციის შესრულების უფლება!';
 
@@ -1687,6 +1691,9 @@ class SKa extends S {
 
   @override
   String get allProfiles => 'ყველა პროფილი';
+
+  @override
+  String get auditLogTypes => 'აუდიტის ჟურნალის ტიპები';
 
   @override
   String get starred => 'ვარსკვლავიანი';

@@ -1114,6 +1114,9 @@ class SEn extends S {
   String get actionTypeChangeOwner => 'Owner Changed';
 
   @override
+  String get actionTypeNonProductionConfirmed => 'Non-Production Use Confirmed';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'You don\'t have permissions to perform this operation!';
 
@@ -1675,6 +1678,9 @@ class SEn extends S {
 
   @override
   String get allProfiles => 'All profiles';
+
+  @override
+  String get auditLogTypes => 'Audit log types';
 
   @override
   String get starred => 'Starred';

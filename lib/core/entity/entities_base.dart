@@ -203,6 +203,12 @@ class TimePageLinkController extends PageKeyController<TimePageLink> {
     value.pageKey.textSearch = searchText;
     notifyListeners();
   }
+
+  void onSortOrder(SortOrder sortOrder) {
+    value.pageKey.page = 0;
+    value.pageKey.sortOrder = sortOrder;
+    notifyListeners();
+  }
 }
 
 abstract class BaseEntitiesWidget<T, P> extends ConsumerStatefulWidget

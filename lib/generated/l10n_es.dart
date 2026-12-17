@@ -1123,6 +1123,10 @@ class SEs extends S {
   String get actionTypeChangeOwner => 'Propietario cambiado';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Uso fuera de producción confirmado';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       '¡No tienes permisos para realizar esta operación!';
 
@@ -1690,6 +1694,9 @@ class SEs extends S {
 
   @override
   String get allProfiles => 'Todos los perfiles';
+
+  @override
+  String get auditLogTypes => 'Tipos de registro de auditoría';
 
   @override
   String get starred => 'Destacados';

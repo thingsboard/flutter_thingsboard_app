@@ -1121,6 +1121,10 @@ class SFr extends S {
   String get actionTypeChangeOwner => 'Propriétaire changé';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Usage hors production confirmé';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Vous n’avez pas les autorisations pour effectuer cette opération !';
 
@@ -1688,6 +1692,9 @@ class SFr extends S {
 
   @override
   String get allProfiles => 'Tous les profils';
+
+  @override
+  String get auditLogTypes => 'Types de journal d’audit';
 
   @override
   String get starred => 'Favoris';

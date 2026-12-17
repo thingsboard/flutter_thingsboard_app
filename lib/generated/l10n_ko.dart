@@ -1098,6 +1098,9 @@ class SKo extends S {
   String get actionTypeChangeOwner => '소유자 변경됨';
 
   @override
+  String get actionTypeNonProductionConfirmed => '비프로덕션 사용 확인됨';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       '이 작업을 수행할 권한이 없습니다!';
 
@@ -1641,6 +1644,9 @@ class SKo extends S {
 
   @override
   String get allProfiles => '모든 프로필';
+
+  @override
+  String get auditLogTypes => '감사 로그 유형';
 
   @override
   String get starred => '별표';

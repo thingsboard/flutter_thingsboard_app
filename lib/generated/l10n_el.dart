@@ -1126,6 +1126,10 @@ class SEl extends S {
   String get actionTypeChangeOwner => 'Ο ιδιοκτήτης άλλαξε';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Επιβεβαιώθηκε χρήση εκτός παραγωγής';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Δεν έχετε δικαιώματα για την εκτέλεση αυτής της λειτουργίας!';
 
@@ -1697,6 +1701,9 @@ class SEl extends S {
 
   @override
   String get allProfiles => 'Όλα τα προφίλ';
+
+  @override
+  String get auditLogTypes => 'Τύποι καταγραφής ελέγχου';
 
   @override
   String get starred => 'Με αστέρι';

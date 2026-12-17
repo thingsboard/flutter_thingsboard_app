@@ -1092,6 +1092,9 @@ class SZh extends S {
   String get actionTypeChangeOwner => '所有者已变更';
 
   @override
+  String get actionTypeNonProductionConfirmed => '已确认非生产用途';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation => '您没有权限执行此操作！';
 
   @override
@@ -1616,6 +1619,9 @@ class SZh extends S {
 
   @override
   String get allProfiles => '所有配置文件';
+
+  @override
+  String get auditLogTypes => '审计日志类型';
 
   @override
   String get starred => '已加星标';
@@ -2733,6 +2739,9 @@ class SZhTw extends SZh {
   String get actionTypeChangeOwner => '所有者已變更';
 
   @override
+  String get actionTypeNonProductionConfirmed => '已確認用於非正式環境';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation => '您沒有執行此操作的權限！';
 
   @override
@@ -3261,6 +3270,9 @@ class SZhTw extends SZh {
 
   @override
   String get allProfiles => '所有設定檔';
+
+  @override
+  String get auditLogTypes => '稽核記錄類型';
 
   @override
   String get starred => '已加星號';

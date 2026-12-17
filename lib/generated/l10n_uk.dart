@@ -1121,6 +1121,10 @@ class SUk extends S {
   String get actionTypeChangeOwner => 'Власника змінено';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Невиробниче використання підтверджено';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'У вас немає дозволів для виконання цієї операції!';
 
@@ -1694,6 +1698,9 @@ class SUk extends S {
 
   @override
   String get allProfiles => 'Усі профілі';
+
+  @override
+  String get auditLogTypes => 'Типи журналу аудиту';
 
   @override
   String get starred => 'З зірочкою';

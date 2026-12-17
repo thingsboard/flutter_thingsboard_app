@@ -1115,6 +1115,10 @@ class SNl extends S {
   String get actionTypeChangeOwner => 'Eigenaar gewijzigd';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Niet-productiegebruik bevestigd';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Je hebt geen rechten om deze bewerking uit te voeren!';
 
@@ -1680,6 +1684,9 @@ class SNl extends S {
 
   @override
   String get allProfiles => 'Alle profielen';
+
+  @override
+  String get auditLogTypes => 'Auditlogtypen';
 
   @override
   String get starred => 'Met ster';

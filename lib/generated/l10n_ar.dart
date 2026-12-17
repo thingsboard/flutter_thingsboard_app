@@ -1125,6 +1125,10 @@ class SAr extends S {
   String get actionTypeChangeOwner => 'تم تغيير المالك';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'تم تأكيد الاستخدام لغير أغراض الإنتاج';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'ليس لديك الأذونات لتنفيذ هذه العملية!';
 
@@ -1691,6 +1695,9 @@ class SAr extends S {
 
   @override
   String get allProfiles => 'كل الملفات الشخصية';
+
+  @override
+  String get auditLogTypes => 'أنواع سجل التدقيق';
 
   @override
   String get starred => 'المميزة بنجمة';

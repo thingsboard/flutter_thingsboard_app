@@ -1124,6 +1124,10 @@ class SSl extends S {
   String get actionTypeChangeOwner => 'Lastnik spremenjen';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Potrjena neprodukcijska uporaba';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Nimate dovoljenj za izvedbo te operacije!';
 
@@ -1693,6 +1697,9 @@ class SSl extends S {
 
   @override
   String get allProfiles => 'Vsi profili';
+
+  @override
+  String get auditLogTypes => 'Vrste revizijskega dnevnika';
 
   @override
   String get starred => 'Z zvezdico';

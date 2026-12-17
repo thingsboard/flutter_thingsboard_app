@@ -1115,6 +1115,10 @@ class SDa extends S {
   String get actionTypeChangeOwner => 'Ejer ændret';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Ikke-produktionsbrug bekræftet';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Du har ikke tilladelse til at udføre denne handling!';
 
@@ -1675,6 +1679,9 @@ class SDa extends S {
 
   @override
   String get allProfiles => 'Alle profiler';
+
+  @override
+  String get auditLogTypes => 'Revisionslogtyper';
 
   @override
   String get starred => 'Stjernemarkerede';

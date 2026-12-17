@@ -1114,6 +1114,10 @@ class STr extends S {
   String get actionTypeChangeOwner => 'Sahip değiştirildi';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Üretim dışı kullanım onaylandı';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Bu işlemi gerçekleştirmek için izniniz yok!';
 
@@ -1676,6 +1680,9 @@ class STr extends S {
 
   @override
   String get allProfiles => 'Tüm profiller';
+
+  @override
+  String get auditLogTypes => 'Denetim günlüğü türleri';
 
   @override
   String get starred => 'Yıldızlı';

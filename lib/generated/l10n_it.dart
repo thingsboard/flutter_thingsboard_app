@@ -1120,6 +1120,10 @@ class SIt extends S {
   String get actionTypeChangeOwner => 'Proprietario cambiato';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Uso non di produzione confermato';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Non hai i permessi per eseguire questa operazione!';
 
@@ -1686,6 +1690,9 @@ class SIt extends S {
 
   @override
   String get allProfiles => 'Tutti i profili';
+
+  @override
+  String get auditLogTypes => 'Tipi di log di audit';
 
   @override
   String get starred => 'Preferiti';

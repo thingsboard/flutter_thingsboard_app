@@ -1124,6 +1124,9 @@ class SCa extends S {
   String get actionTypeChangeOwner => 'Propietari canviat';
 
   @override
+  String get actionTypeNonProductionConfirmed => 'Ús no productiu confirmat';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'No teniu permisos per realitzar aquesta operació.';
 
@@ -1691,6 +1694,9 @@ class SCa extends S {
 
   @override
   String get allProfiles => 'Tots els perfils';
+
+  @override
+  String get auditLogTypes => 'Tipus de registre d\'auditoria';
 
   @override
   String get starred => 'Destacats';

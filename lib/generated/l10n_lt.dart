@@ -1122,6 +1122,10 @@ class SLt extends S {
   String get actionTypeChangeOwner => 'Savininkas pakeistas';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Patvirtintas naudojimas ne gamybos tikslais';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Neturite leidimų atlikti šio veiksmo!';
 
@@ -1688,6 +1692,9 @@ class SLt extends S {
 
   @override
   String get allProfiles => 'Visi profiliai';
+
+  @override
+  String get auditLogTypes => 'Audito žurnalo tipai';
 
   @override
   String get starred => 'Pažymėti žvaigždute';

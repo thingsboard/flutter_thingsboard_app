@@ -1116,6 +1116,10 @@ class SHi extends S {
   String get actionTypeChangeOwner => 'ओनर बदला गया';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'गैर-प्रोडक्शन उपयोग की पुष्टि की गई';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'यह ऑपरेशन करने के लिए आपके पास अनुमतियाँ नहीं हैं!';
 
@@ -1678,6 +1682,9 @@ class SHi extends S {
 
   @override
   String get allProfiles => 'सभी प्रोफ़ाइल';
+
+  @override
+  String get auditLogTypes => 'ऑडिट लॉग प्रकार';
 
   @override
   String get starred => 'तारांकित';

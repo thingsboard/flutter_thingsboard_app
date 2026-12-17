@@ -1112,6 +1112,10 @@ class SNo extends S {
   String get actionTypeChangeOwner => 'Eier endret';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Ikke-produksjonsbruk bekreftet';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Du har ikke tillatelse til å utføre denne operasjonen!';
 
@@ -1674,6 +1678,9 @@ class SNo extends S {
 
   @override
   String get allProfiles => 'Alle profiler';
+
+  @override
+  String get auditLogTypes => 'Revisjonsloggtyper';
 
   @override
   String get starred => 'Stjernemerket';

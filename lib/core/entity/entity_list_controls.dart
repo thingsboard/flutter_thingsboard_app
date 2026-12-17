@@ -38,11 +38,15 @@ class EntitySortButton extends StatelessWidget {
   const EntitySortButton({
     required this.selected,
     required this.onSelected,
+    this.options = EntitySortOption.values,
     super.key,
   });
 
   final EntitySortOption selected;
   final ValueChanged<EntitySortOption> onSelected;
+
+  /// The orders to offer; lists without a name to sort by leave out A–Z.
+  final List<EntitySortOption> options;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +67,7 @@ class EntitySortButton extends StatelessWidget {
           builder: (context) => _PickerSheet(
             title: S.of(context).sortBy,
             children: [
-              for (final option in EntitySortOption.values)
+              for (final option in options)
                 _PickerTile(
                   label: option.label(context),
                   selected: option == selected,

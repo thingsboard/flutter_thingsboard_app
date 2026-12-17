@@ -1114,6 +1114,10 @@ class SLv extends S {
   String get actionTypeChangeOwner => 'Īpašnieks mainīts';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Neražošanas lietojums apstiprināts';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Jums nav atļauju veikt šo darbību!';
 
@@ -1677,6 +1681,9 @@ class SLv extends S {
 
   @override
   String get allProfiles => 'Visi profili';
+
+  @override
+  String get auditLogTypes => 'Audita žurnāla veidi';
 
   @override
   String get starred => 'Ar zvaigznīti';

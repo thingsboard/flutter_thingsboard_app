@@ -1127,6 +1127,10 @@ class SRo extends S {
   String get actionTypeChangeOwner => 'Proprietar schimbat';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Utilizare în afara producției confirmată';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Nu aveți permisiunea de a efectua această operațiune!';
 
@@ -1695,6 +1699,9 @@ class SRo extends S {
 
   @override
   String get allProfiles => 'Toate profilurile';
+
+  @override
+  String get auditLogTypes => 'Tipuri de jurnal de audit';
 
   @override
   String get starred => 'Cu stea';
