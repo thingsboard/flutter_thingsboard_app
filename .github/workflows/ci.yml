@@ -14,6 +14,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # No Android build here: build locally after native changes (see CONTRIBUTING).
+# The iOS build runs only on pull requests that change the iOS project, the
+# local packages, the dependencies or the Flutter version.
 jobs:
   checks:
     name: Analyze
@@ -50,3 +52,53 @@ jobs:
       - uses: ./.github/actions/setup-flutter
       - name: Test
         run: flutter test
+
+  native-changes:
+    name: Native changes
+    # A push to master was checked on its pull request.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      ios: ${{ steps.files.outputs.ios }}
+    steps:
+      - name: List the changed files
+        id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        # This workflow and the Flutter setup action are on the list, so a
+        # change to the iOS build job is built too.
+        run: |
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')
+          if grep -qE '^(ios/|packages/|pubspec\.(yaml|lock)$|\.fvmrc$|\.github/workflows/ci\.yml$|\.github/actions/)' <<< "$files"; then
+            echo "ios=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ios=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  ios-build:
+    name: iOS build
+    needs: native-changes
+    if: needs.native-changes.outputs.ios == 'true'
+    # The Xcode the app is released with, as in the E2E iOS job.
+    runs-on: xcode-27
+    timeout-minutes: 40
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: ./.github/actions/setup-flutter
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          # The plugins without Swift Package Manager support; the same key
+          # as in the E2E iOS job.
+          path: ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock', 'pubspec.lock') }}
+          restore-keys: pods-${{ runner.os }}-
+      - name: Build for the iOS simulator
+        # A simulator build needs no signing, so it runs on fork pull
+        # requests too.
+        run: flutter build ios --simulator --debug
