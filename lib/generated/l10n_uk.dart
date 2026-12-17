@@ -1673,4 +1673,47 @@ class SUk extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Цей дашборд не існує або у вас немає доступу до нього';
+
+  @override
+  String get sortBy => 'Сортування';
+
+  @override
+  String get sortNewestFirst => 'Спочатку нові';
+
+  @override
+  String get sortOldestFirst => 'Спочатку старі';
+
+  @override
+  String get sortNameAsc => 'Назва А–Я';
+
+  @override
+  String get sortNameDesc => 'Назва Я–А';
+
+  @override
+  String get filterByProfile => 'Фільтр за профілем';
+
+  @override
+  String get allProfiles => 'Усі профілі';
+
+  @override
+  String get starred => 'З зірочкою';
+
+  @override
+  String get addToStarred => 'Позначити зірочкою';
+
+  @override
+  String get removeFromStarred => 'Зняти зірочку';
+
+  @override
+  String get noStarredDashboards => 'Немає дашбордів із зірочкою';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Торкніться зірочки на дашборді, щоб він був тут.';
+
+  @override
+  String get fullScreen => 'На весь екран';
+
+  @override
+  String get exitFullScreen => 'Вийти з повноекранного режиму';
 }

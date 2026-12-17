@@ -9,6 +9,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/modules/dashboard/presentation/providers/dashboard_full_screen_provider.dart';
 import 'package:thingsboard_app/modules/location_tracking/presentation/providers/live_tracking_provider.dart';
 import 'package:thingsboard_app/modules/location_tracking/presentation/widgets/live_tracking_bar.dart';
 import 'package:thingsboard_app/modules/main/domain/models/main_navigation_item.dart';
@@ -44,6 +45,7 @@ class NavigationPage extends HookConsumerWidget {
       return null;
     }, [screenSize]);
     final trackingBarVisible = ref.watch(liveTrackingProvider).session != null;
+    final dashboardFullScreen = ref.watch(dashboardFullScreenProvider);
     useOnAppLifecycleStateChange((prev, next) {
       if (next == AppLifecycleState.resumed) {
         getIt<NotificationService>().updateNotificationsCount();
@@ -108,7 +110,7 @@ class NavigationPage extends HookConsumerWidget {
             ),
           ],
         ),
-        bottomNavigationBar: currentIndex.value == null
+        bottomNavigationBar: currentIndex.value == null || dashboardFullScreen
             ? null
             : TbNavigationBarWidget(
                 currentIndex: currentIndex.value!,

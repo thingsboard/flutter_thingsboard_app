@@ -1666,4 +1666,47 @@ class SPt extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Este dashboard não existe ou você não tem acesso a ele';
+
+  @override
+  String get sortBy => 'Ordenar';
+
+  @override
+  String get sortNewestFirst => 'Mais recentes primeiro';
+
+  @override
+  String get sortOldestFirst => 'Mais antigos primeiro';
+
+  @override
+  String get sortNameAsc => 'Nome A–Z';
+
+  @override
+  String get sortNameDesc => 'Nome Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrar por perfil';
+
+  @override
+  String get allProfiles => 'Todos os perfis';
+
+  @override
+  String get starred => 'Favoritos';
+
+  @override
+  String get addToStarred => 'Adicionar aos favoritos';
+
+  @override
+  String get removeFromStarred => 'Remover dos favoritos';
+
+  @override
+  String get noStarredDashboards => 'Nenhum painel favorito';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Toque na estrela de um painel para mantê-lo aqui.';
+
+  @override
+  String get fullScreen => 'Tela cheia';
+
+  @override
+  String get exitFullScreen => 'Sair da tela cheia';
 }

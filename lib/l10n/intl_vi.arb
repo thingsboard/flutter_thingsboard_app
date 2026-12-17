@@ -547,5 +547,19 @@
   "failedToObtainLoginTokenFromHost": "Không thể lấy mã đăng nhập từ {host}. Vui lòng quét mã QR mới.",
   "hostIsNotThingsBoard": "{host} không phải là máy chủ ThingsBoard",
   "qrCodeSessionIsNoLongerValid": "Phiên mã QR không còn hợp lệ. Vui lòng làm mới mã QR và quét lại.",
-  "navigateToDashboardUnavailable": "Bảng điều khiển này không tồn tại hoặc bạn không có quyền truy cập"
+  "navigateToDashboardUnavailable": "Bảng điều khiển này không tồn tại hoặc bạn không có quyền truy cập",
+  "sortBy": "Sắp xếp",
+  "sortNewestFirst": "Mới nhất trước",
+  "sortOldestFirst": "Cũ nhất trước",
+  "sortNameAsc": "Tên A–Z",
+  "sortNameDesc": "Tên Z–A",
+  "filterByProfile": "Lọc theo hồ sơ",
+  "allProfiles": "Tất cả hồ sơ",
+  "starred": "Gắn sao",
+  "addToStarred": "Gắn sao",
+  "removeFromStarred": "Bỏ gắn sao",
+  "noStarredDashboards": "Không có bảng điều khiển gắn sao",
+  "noStarredDashboardsText": "Nhấn vào ngôi sao trên bảng điều khiển để giữ nó ở đây.",
+  "fullScreen": "Toàn màn hình",
+  "exitFullScreen": "Thoát toàn màn hình"
 }

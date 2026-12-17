@@ -1655,4 +1655,47 @@ class STr extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Bu pano mevcut değil veya erişiminiz yok';
+
+  @override
+  String get sortBy => 'Sırala';
+
+  @override
+  String get sortNewestFirst => 'Önce en yeni';
+
+  @override
+  String get sortOldestFirst => 'Önce en eski';
+
+  @override
+  String get sortNameAsc => 'Ad A–Z';
+
+  @override
+  String get sortNameDesc => 'Ad Z–A';
+
+  @override
+  String get filterByProfile => 'Profile göre filtrele';
+
+  @override
+  String get allProfiles => 'Tüm profiller';
+
+  @override
+  String get starred => 'Yıldızlı';
+
+  @override
+  String get addToStarred => 'Yıldız ekle';
+
+  @override
+  String get removeFromStarred => 'Yıldızı kaldır';
+
+  @override
+  String get noStarredDashboards => 'Yıldızlı pano yok';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Bir panoyu burada tutmak için yıldızına dokunun.';
+
+  @override
+  String get fullScreen => 'Tam ekran';
+
+  @override
+  String get exitFullScreen => 'Tam ekrandan çık';
 }

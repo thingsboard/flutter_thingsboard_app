@@ -1670,4 +1670,47 @@ class SAr extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'لوحة المعلومات هذه غير موجودة أو ليس لديك صلاحية الوصول إليها';
+
+  @override
+  String get sortBy => 'ترتيب';
+
+  @override
+  String get sortNewestFirst => 'الأحدث أولاً';
+
+  @override
+  String get sortOldestFirst => 'الأقدم أولاً';
+
+  @override
+  String get sortNameAsc => 'الاسم أ–ي';
+
+  @override
+  String get sortNameDesc => 'الاسم ي–أ';
+
+  @override
+  String get filterByProfile => 'تصفية حسب الملف الشخصي';
+
+  @override
+  String get allProfiles => 'كل الملفات الشخصية';
+
+  @override
+  String get starred => 'المميزة بنجمة';
+
+  @override
+  String get addToStarred => 'إضافة إلى المميزة بنجمة';
+
+  @override
+  String get removeFromStarred => 'إزالة من المميزة بنجمة';
+
+  @override
+  String get noStarredDashboards => 'لا توجد لوحات معلومات مميزة بنجمة';
+
+  @override
+  String get noStarredDashboardsText =>
+      'اضغط على النجمة في لوحة المعلومات لإبقائها هنا.';
+
+  @override
+  String get fullScreen => 'ملء الشاشة';
+
+  @override
+  String get exitFullScreen => 'الخروج من ملء الشاشة';
 }

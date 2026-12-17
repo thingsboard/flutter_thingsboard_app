@@ -9,6 +9,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
+import 'package:thingsboard_app/core/entity/entity_list_controls.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/device/data/device_profile/device_profile_cache.dart';
@@ -85,7 +86,7 @@ class DeviceQueryController extends PageKeyController<EntityDataQuery> {
   DeviceQueryController({
     int pageSize = 20,
     String? searchText,
-    String? deviceType,
+    this.deviceType,
     bool? active,
   }) : super(
          EntityQueryApi.createDefaultDeviceQuery(
@@ -104,6 +105,9 @@ class DeviceQueryController extends PageKeyController<EntityDataQuery> {
     );
   }
 
+  /// Only devices of this type (profile name), or all when null.
+  String? deviceType;
+
   void onSearchText(String searchText) {
     value = PageKeyValue(
       value.pageKey.rebuild(
@@ -115,6 +119,29 @@ class DeviceQueryController extends PageKeyController<EntityDataQuery> {
       ),
     );
     notifyListeners();
+  }
+
+  void onSortOption(EntitySortOption sort) {
+    value = PageKeyValue(
+      value.pageKey.rebuild(
+        (b) => b.pageLink.update(
+          (pl) => pl
+            ..page = 0
+            ..sortOrder = EntityQueryApi.deviceSortOrder(sort).toBuilder(),
+        ),
+      ),
+    );
+  }
+
+  void onDeviceType(String? type) {
+    deviceType = type;
+    value = PageKeyValue(
+      value.pageKey.rebuild(
+        (b) => b
+          ..entityFilter = EntityQueryApi.deviceFilter(type)
+          ..pageLink.update((pl) => pl..page = 0),
+      ),
+    );
   }
 }
 
@@ -339,15 +366,20 @@ class _DeviceCardState extends State<DeviceCard> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        widget.device.field('type')!,
-                                        style: const TextStyle(
-                                          color: Color(0xFFAFAFAF),
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.normal,
-                                          height: 16 / 12,
+                                      Flexible(
+                                        child: Text(
+                                          widget.device.field('type')!,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: Color(0xFFAFAFAF),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.normal,
+                                            height: 16 / 12,
+                                          ),
                                         ),
                                       ),
+                                      const SizedBox(width: 8),
                                       Text(
                                         widget.device.attribute('active') ==
                                                 'true'
@@ -523,13 +555,17 @@ class _DeviceCardState extends State<DeviceCard> {
                   mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      widget.device.field('type')!,
-                      style: const TextStyle(
-                        color: Color(0xFFAFAFAF),
-                        fontSize: 12,
-                        fontWeight: FontWeight.normal,
-                        height: 16 / 12,
+                    Flexible(
+                      child: Text(
+                        widget.device.field('type')!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFFAFAFAF),
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
+                          height: 16 / 12,
+                        ),
                       ),
                     ),
                   ],

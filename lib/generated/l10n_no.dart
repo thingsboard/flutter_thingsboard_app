@@ -1653,4 +1653,47 @@ class SNo extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Dette dashbordet finnes ikke, eller du har ikke tilgang til det';
+
+  @override
+  String get sortBy => 'Sorter';
+
+  @override
+  String get sortNewestFirst => 'Nyeste først';
+
+  @override
+  String get sortOldestFirst => 'Eldste først';
+
+  @override
+  String get sortNameAsc => 'Navn A–Å';
+
+  @override
+  String get sortNameDesc => 'Navn Å–A';
+
+  @override
+  String get filterByProfile => 'Filtrer etter profil';
+
+  @override
+  String get allProfiles => 'Alle profiler';
+
+  @override
+  String get starred => 'Stjernemerket';
+
+  @override
+  String get addToStarred => 'Stjernemerk';
+
+  @override
+  String get removeFromStarred => 'Fjern stjernemerking';
+
+  @override
+  String get noStarredDashboards => 'Ingen stjernemerkede dashbord';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Trykk på stjernen på et dashbord for å beholde det her.';
+
+  @override
+  String get fullScreen => 'Fullskjerm';
+
+  @override
+  String get exitFullScreen => 'Avslutt fullskjerm';
 }

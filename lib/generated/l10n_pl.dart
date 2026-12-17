@@ -1679,4 +1679,47 @@ class SPl extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Ten pulpit nie istnieje lub nie masz do niego dostępu';
+
+  @override
+  String get sortBy => 'Sortuj';
+
+  @override
+  String get sortNewestFirst => 'Najnowsze najpierw';
+
+  @override
+  String get sortOldestFirst => 'Najstarsze najpierw';
+
+  @override
+  String get sortNameAsc => 'Nazwa A–Z';
+
+  @override
+  String get sortNameDesc => 'Nazwa Z–A';
+
+  @override
+  String get filterByProfile => 'Filtruj według profilu';
+
+  @override
+  String get allProfiles => 'Wszystkie profile';
+
+  @override
+  String get starred => 'Oznaczone gwiazdką';
+
+  @override
+  String get addToStarred => 'Oznacz gwiazdką';
+
+  @override
+  String get removeFromStarred => 'Usuń gwiazdkę';
+
+  @override
+  String get noStarredDashboards => 'Brak pulpitów oznaczonych gwiazdką';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Dotknij gwiazdki na pulpicie, aby go tu zachować.';
+
+  @override
+  String get fullScreen => 'Pełny ekran';
+
+  @override
+  String get exitFullScreen => 'Zamknij pełny ekran';
 }

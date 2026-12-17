@@ -1657,4 +1657,47 @@ class SHi extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'यह डैशबोर्ड मौजूद नहीं है या आपके पास इसका ऐक्सेस नहीं है';
+
+  @override
+  String get sortBy => 'क्रमबद्ध करें';
+
+  @override
+  String get sortNewestFirst => 'नए पहले';
+
+  @override
+  String get sortOldestFirst => 'पुराने पहले';
+
+  @override
+  String get sortNameAsc => 'नाम A–Z';
+
+  @override
+  String get sortNameDesc => 'नाम Z–A';
+
+  @override
+  String get filterByProfile => 'प्रोफ़ाइल के अनुसार फ़िल्टर करें';
+
+  @override
+  String get allProfiles => 'सभी प्रोफ़ाइल';
+
+  @override
+  String get starred => 'तारांकित';
+
+  @override
+  String get addToStarred => 'तारांकित में जोड़ें';
+
+  @override
+  String get removeFromStarred => 'तारांकित से हटाएँ';
+
+  @override
+  String get noStarredDashboards => 'कोई तारांकित डैशबोर्ड नहीं';
+
+  @override
+  String get noStarredDashboardsText =>
+      'किसी डैशबोर्ड को यहाँ रखने के लिए उसके तारे पर टैप करें।';
+
+  @override
+  String get fullScreen => 'पूर्ण स्क्रीन';
+
+  @override
+  String get exitFullScreen => 'पूर्ण स्क्रीन से बाहर निकलें';
 }

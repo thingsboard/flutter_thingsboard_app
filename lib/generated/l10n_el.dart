@@ -1676,4 +1676,47 @@ class SEl extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Αυτός ο πίνακας ελέγχου δεν υπάρχει ή δεν έχετε πρόσβαση σε αυτόν';
+
+  @override
+  String get sortBy => 'Ταξινόμηση';
+
+  @override
+  String get sortNewestFirst => 'Νεότερα πρώτα';
+
+  @override
+  String get sortOldestFirst => 'Παλαιότερα πρώτα';
+
+  @override
+  String get sortNameAsc => 'Όνομα Α–Ω';
+
+  @override
+  String get sortNameDesc => 'Όνομα Ω–Α';
+
+  @override
+  String get filterByProfile => 'Φιλτράρισμα κατά προφίλ';
+
+  @override
+  String get allProfiles => 'Όλα τα προφίλ';
+
+  @override
+  String get starred => 'Με αστέρι';
+
+  @override
+  String get addToStarred => 'Προσθήκη αστεριού';
+
+  @override
+  String get removeFromStarred => 'Αφαίρεση αστεριού';
+
+  @override
+  String get noStarredDashboards => 'Δεν υπάρχουν πίνακες ελέγχου με αστέρι';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Πατήστε το αστέρι σε έναν πίνακα ελέγχου για να τον κρατήσετε εδώ.';
+
+  @override
+  String get fullScreen => 'Πλήρης οθόνη';
+
+  @override
+  String get exitFullScreen => 'Έξοδος από πλήρη οθόνη';
 }

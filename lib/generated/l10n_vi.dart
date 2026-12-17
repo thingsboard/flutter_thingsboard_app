@@ -1650,4 +1650,47 @@ class SVi extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Bảng điều khiển này không tồn tại hoặc bạn không có quyền truy cập';
+
+  @override
+  String get sortBy => 'Sắp xếp';
+
+  @override
+  String get sortNewestFirst => 'Mới nhất trước';
+
+  @override
+  String get sortOldestFirst => 'Cũ nhất trước';
+
+  @override
+  String get sortNameAsc => 'Tên A–Z';
+
+  @override
+  String get sortNameDesc => 'Tên Z–A';
+
+  @override
+  String get filterByProfile => 'Lọc theo hồ sơ';
+
+  @override
+  String get allProfiles => 'Tất cả hồ sơ';
+
+  @override
+  String get starred => 'Gắn sao';
+
+  @override
+  String get addToStarred => 'Gắn sao';
+
+  @override
+  String get removeFromStarred => 'Bỏ gắn sao';
+
+  @override
+  String get noStarredDashboards => 'Không có bảng điều khiển gắn sao';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Nhấn vào ngôi sao trên bảng điều khiển để giữ nó ở đây.';
+
+  @override
+  String get fullScreen => 'Toàn màn hình';
+
+  @override
+  String get exitFullScreen => 'Thoát toàn màn hình';
 }

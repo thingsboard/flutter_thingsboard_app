@@ -572,5 +572,19 @@
   "backupCodesDescription": "Izdrukājiet kodus, lai tie būtu pie rokas, kad tie būs nepieciešami, lai pierakstītos savā kontā. Katru rezerves kodu var izmantot vienu reizi.",
   "backupCodesWarning": "Pēc šīs lapas aizvēršanas šos kodus vairs nevarēs parādīt. Saglabājiet tos drošā vietā, izmantojot tālāk norādītās iespējas.",
   "downloadTxt": "Lejupielādēt (txt)",
-  "navigateToDashboardUnavailable": "Šis infopanelis neeksistē vai jums nav tam piekļuves"
+  "navigateToDashboardUnavailable": "Šis infopanelis neeksistē vai jums nav tam piekļuves",
+  "sortBy": "Kārtot",
+  "sortNewestFirst": "Jaunākie vispirms",
+  "sortOldestFirst": "Vecākie vispirms",
+  "sortNameAsc": "Nosaukums A–Z",
+  "sortNameDesc": "Nosaukums Z–A",
+  "filterByProfile": "Filtrēt pēc profila",
+  "allProfiles": "Visi profili",
+  "starred": "Ar zvaigznīti",
+  "addToStarred": "Atzīmēt ar zvaigznīti",
+  "removeFromStarred": "Noņemt zvaigznīti",
+  "noStarredDashboards": "Nav informācijas paneļu ar zvaigznīti",
+  "noStarredDashboardsText": "Pieskarieties informācijas paneļa zvaigznītei, lai to paturētu šeit.",
+  "fullScreen": "Pilnekrāna režīms",
+  "exitFullScreen": "Iziet no pilnekrāna režīma"
 }

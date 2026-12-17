@@ -1666,4 +1666,47 @@ class SDe extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Dieses Dashboard existiert nicht oder Sie haben keinen Zugriff darauf';
+
+  @override
+  String get sortBy => 'Sortieren';
+
+  @override
+  String get sortNewestFirst => 'Neueste zuerst';
+
+  @override
+  String get sortOldestFirst => 'Älteste zuerst';
+
+  @override
+  String get sortNameAsc => 'Name A–Z';
+
+  @override
+  String get sortNameDesc => 'Name Z–A';
+
+  @override
+  String get filterByProfile => 'Nach Profil filtern';
+
+  @override
+  String get allProfiles => 'Alle Profile';
+
+  @override
+  String get starred => 'Mit Stern';
+
+  @override
+  String get addToStarred => 'Mit Stern markieren';
+
+  @override
+  String get removeFromStarred => 'Stern entfernen';
+
+  @override
+  String get noStarredDashboards => 'Keine Dashboards mit Stern';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Tippen Sie auf den Stern eines Dashboards, um es hier zu behalten.';
+
+  @override
+  String get fullScreen => 'Vollbild';
+
+  @override
+  String get exitFullScreen => 'Vollbild beenden';
 }

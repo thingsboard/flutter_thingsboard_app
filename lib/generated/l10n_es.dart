@@ -1669,4 +1669,47 @@ class SEs extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Este tablero no existe o no tienes acceso a él';
+
+  @override
+  String get sortBy => 'Ordenar';
+
+  @override
+  String get sortNewestFirst => 'Más recientes primero';
+
+  @override
+  String get sortOldestFirst => 'Más antiguos primero';
+
+  @override
+  String get sortNameAsc => 'Nombre A–Z';
+
+  @override
+  String get sortNameDesc => 'Nombre Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrar por perfil';
+
+  @override
+  String get allProfiles => 'Todos los perfiles';
+
+  @override
+  String get starred => 'Destacados';
+
+  @override
+  String get addToStarred => 'Añadir a destacados';
+
+  @override
+  String get removeFromStarred => 'Quitar de destacados';
+
+  @override
+  String get noStarredDashboards => 'No hay paneles destacados';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Toca la estrella de un panel para tenerlo aquí.';
+
+  @override
+  String get fullScreen => 'Pantalla completa';
+
+  @override
+  String get exitFullScreen => 'Salir de pantalla completa';
 }

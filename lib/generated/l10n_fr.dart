@@ -1667,4 +1667,47 @@ class SFr extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Ce tableau de bord n’existe pas ou vous n’y avez pas accès';
+
+  @override
+  String get sortBy => 'Trier';
+
+  @override
+  String get sortNewestFirst => 'Plus récents d\'abord';
+
+  @override
+  String get sortOldestFirst => 'Plus anciens d\'abord';
+
+  @override
+  String get sortNameAsc => 'Nom A–Z';
+
+  @override
+  String get sortNameDesc => 'Nom Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrer par profil';
+
+  @override
+  String get allProfiles => 'Tous les profils';
+
+  @override
+  String get starred => 'Favoris';
+
+  @override
+  String get addToStarred => 'Ajouter aux favoris';
+
+  @override
+  String get removeFromStarred => 'Retirer des favoris';
+
+  @override
+  String get noStarredDashboards => 'Aucun tableau de bord favori';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Touchez l\'étoile d\'un tableau de bord pour le garder ici.';
+
+  @override
+  String get fullScreen => 'Plein écran';
+
+  @override
+  String get exitFullScreen => 'Quitter le plein écran';
 }

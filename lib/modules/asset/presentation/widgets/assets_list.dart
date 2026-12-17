@@ -10,5 +10,11 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 class AssetsList extends BaseEntitiesWidget<Asset, PageLink>
     with AssetsBase, EntitiesListStateBase {
-  AssetsList(super.pageKeyController, {super.key, super.searchMode});
+  AssetsList(this.controller, {super.key, super.searchMode})
+    : super(controller);
+
+  final AssetsPageLinkController controller;
+
+  @override
+  String? get assetType => controller.assetType;
 }

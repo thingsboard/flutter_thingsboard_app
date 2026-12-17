@@ -1674,4 +1674,47 @@ class SRo extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Acest tablou de bord nu există sau nu aveți acces la el';
+
+  @override
+  String get sortBy => 'Sortează';
+
+  @override
+  String get sortNewestFirst => 'Cele mai noi întâi';
+
+  @override
+  String get sortOldestFirst => 'Cele mai vechi întâi';
+
+  @override
+  String get sortNameAsc => 'Nume A–Z';
+
+  @override
+  String get sortNameDesc => 'Nume Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrează după profil';
+
+  @override
+  String get allProfiles => 'Toate profilurile';
+
+  @override
+  String get starred => 'Cu stea';
+
+  @override
+  String get addToStarred => 'Marchează cu stea';
+
+  @override
+  String get removeFromStarred => 'Elimină steaua';
+
+  @override
+  String get noStarredDashboards => 'Niciun tablou de bord cu stea';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Atinge steaua unui tablou de bord pentru a-l păstra aici.';
+
+  @override
+  String get fullScreen => 'Ecran complet';
+
+  @override
+  String get exitFullScreen => 'Ieși din ecranul complet';
 }

@@ -1670,4 +1670,47 @@ class SCa extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Aquest tauler no existeix o no hi teniu accés';
+
+  @override
+  String get sortBy => 'Ordena';
+
+  @override
+  String get sortNewestFirst => 'Més recents primer';
+
+  @override
+  String get sortOldestFirst => 'Més antics primer';
+
+  @override
+  String get sortNameAsc => 'Nom A–Z';
+
+  @override
+  String get sortNameDesc => 'Nom Z–A';
+
+  @override
+  String get filterByProfile => 'Filtra per perfil';
+
+  @override
+  String get allProfiles => 'Tots els perfils';
+
+  @override
+  String get starred => 'Destacats';
+
+  @override
+  String get addToStarred => 'Afegeix als destacats';
+
+  @override
+  String get removeFromStarred => 'Treu dels destacats';
+
+  @override
+  String get noStarredDashboards => 'No hi ha taulers destacats';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Toca l\'estrella d\'un tauler per tenir-lo aquí.';
+
+  @override
+  String get fullScreen => 'Pantalla completa';
+
+  @override
+  String get exitFullScreen => 'Surt de la pantalla completa';
 }

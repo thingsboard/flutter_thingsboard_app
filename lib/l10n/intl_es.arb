@@ -572,5 +572,19 @@
   "backupCodesDescription": "Imprime los códigos para tenerlos a mano cuando necesites usarlos para iniciar sesión en tu cuenta. Puedes usar cada código de respaldo una sola vez.",
   "backupCodesWarning": "Una vez que salgas de esta página, estos códigos no se podrán mostrar de nuevo. Guárdalos de forma segura usando las opciones a continuación.",
   "downloadTxt": "Descargar (txt)",
-  "navigateToDashboardUnavailable": "Este tablero no existe o no tienes acceso a él"
+  "navigateToDashboardUnavailable": "Este tablero no existe o no tienes acceso a él",
+  "sortBy": "Ordenar",
+  "sortNewestFirst": "Más recientes primero",
+  "sortOldestFirst": "Más antiguos primero",
+  "sortNameAsc": "Nombre A–Z",
+  "sortNameDesc": "Nombre Z–A",
+  "filterByProfile": "Filtrar por perfil",
+  "allProfiles": "Todos los perfiles",
+  "starred": "Destacados",
+  "addToStarred": "Añadir a destacados",
+  "removeFromStarred": "Quitar de destacados",
+  "noStarredDashboards": "No hay paneles destacados",
+  "noStarredDashboardsText": "Toca la estrella de un panel para tenerlo aquí.",
+  "fullScreen": "Pantalla completa",
+  "exitFullScreen": "Salir de pantalla completa"
 }

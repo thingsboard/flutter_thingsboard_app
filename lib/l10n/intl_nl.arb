@@ -572,5 +572,19 @@
   "backupCodesDescription": "Druk de codes af zodat je ze bij de hand hebt wanneer je ze nodig hebt om in te loggen op je account. Je kunt elke back-upcode één keer gebruiken.",
   "backupCodesWarning": "Zodra je deze pagina verlaat, kunnen deze codes niet opnieuw worden weergegeven. Bewaar ze veilig met de onderstaande opties.",
   "downloadTxt": "Downloaden (txt)",
-  "navigateToDashboardUnavailable": "Dit dashboard bestaat niet of je hebt er geen toegang toe"
+  "navigateToDashboardUnavailable": "Dit dashboard bestaat niet of je hebt er geen toegang toe",
+  "sortBy": "Sorteren",
+  "sortNewestFirst": "Nieuwste eerst",
+  "sortOldestFirst": "Oudste eerst",
+  "sortNameAsc": "Naam A–Z",
+  "sortNameDesc": "Naam Z–A",
+  "filterByProfile": "Filteren op profiel",
+  "allProfiles": "Alle profielen",
+  "starred": "Met ster",
+  "addToStarred": "Ster toevoegen",
+  "removeFromStarred": "Ster verwijderen",
+  "noStarredDashboards": "Geen dashboards met ster",
+  "noStarredDashboardsText": "Tik op de ster van een dashboard om het hier te bewaren.",
+  "fullScreen": "Volledig scherm",
+  "exitFullScreen": "Volledig scherm sluiten"
 }

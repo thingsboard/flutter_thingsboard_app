@@ -572,5 +572,19 @@
   "backupCodesDescription": "Atsispausdinkite kodus, kad jie būtų po ranka, kai prireiks jais prisijungti prie savo paskyros. Kiekvieną atsarginį kodą galite naudoti vieną kartą.",
   "backupCodesWarning": "Kai išeisite iš šio puslapio, šių kodų nebebus galima parodyti dar kartą. Išsaugokite juos saugioje vietoje naudodami toliau pateiktas parinktis.",
   "downloadTxt": "Atsisiųsti (txt)",
-  "navigateToDashboardUnavailable": "Šis skydelis neegzistuoja arba neturite prie jo prieigos"
+  "navigateToDashboardUnavailable": "Šis skydelis neegzistuoja arba neturite prie jo prieigos",
+  "sortBy": "Rikiuoti",
+  "sortNewestFirst": "Naujausi pirmiau",
+  "sortOldestFirst": "Seniausi pirmiau",
+  "sortNameAsc": "Pavadinimas A–Z",
+  "sortNameDesc": "Pavadinimas Z–A",
+  "filterByProfile": "Filtruoti pagal profilį",
+  "allProfiles": "Visi profiliai",
+  "starred": "Pažymėti žvaigždute",
+  "addToStarred": "Pažymėti žvaigždute",
+  "removeFromStarred": "Pašalinti žvaigždutę",
+  "noStarredDashboards": "Nėra žvaigždute pažymėtų skydelių",
+  "noStarredDashboardsText": "Bakstelėkite skydelio žvaigždutę, kad jis būtų čia.",
+  "fullScreen": "Visas ekranas",
+  "exitFullScreen": "Išeiti iš viso ekrano"
 }

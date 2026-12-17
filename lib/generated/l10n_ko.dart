@@ -1620,4 +1620,46 @@ class SKo extends S {
 
   @override
   String get navigateToDashboardUnavailable => '이 대시보드가 존재하지 않거나 액세스할 권한이 없습니다';
+
+  @override
+  String get sortBy => '정렬';
+
+  @override
+  String get sortNewestFirst => '최신순';
+
+  @override
+  String get sortOldestFirst => '오래된순';
+
+  @override
+  String get sortNameAsc => '이름 A–Z';
+
+  @override
+  String get sortNameDesc => '이름 Z–A';
+
+  @override
+  String get filterByProfile => '프로필로 필터링';
+
+  @override
+  String get allProfiles => '모든 프로필';
+
+  @override
+  String get starred => '별표';
+
+  @override
+  String get addToStarred => '별표 추가';
+
+  @override
+  String get removeFromStarred => '별표 제거';
+
+  @override
+  String get noStarredDashboards => '별표한 대시보드가 없습니다';
+
+  @override
+  String get noStarredDashboardsText => '대시보드의 별표를 탭하면 여기에 표시됩니다.';
+
+  @override
+  String get fullScreen => '전체 화면';
+
+  @override
+  String get exitFullScreen => '전체 화면 종료';
 }

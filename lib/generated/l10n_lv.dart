@@ -1656,4 +1656,47 @@ class SLv extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Šis infopanelis neeksistē vai jums nav tam piekļuves';
+
+  @override
+  String get sortBy => 'Kārtot';
+
+  @override
+  String get sortNewestFirst => 'Jaunākie vispirms';
+
+  @override
+  String get sortOldestFirst => 'Vecākie vispirms';
+
+  @override
+  String get sortNameAsc => 'Nosaukums A–Z';
+
+  @override
+  String get sortNameDesc => 'Nosaukums Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrēt pēc profila';
+
+  @override
+  String get allProfiles => 'Visi profili';
+
+  @override
+  String get starred => 'Ar zvaigznīti';
+
+  @override
+  String get addToStarred => 'Atzīmēt ar zvaigznīti';
+
+  @override
+  String get removeFromStarred => 'Noņemt zvaigznīti';
+
+  @override
+  String get noStarredDashboards => 'Nav informācijas paneļu ar zvaigznīti';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Pieskarieties informācijas paneļa zvaigznītei, lai to paturētu šeit.';
+
+  @override
+  String get fullScreen => 'Pilnekrāna režīms';
+
+  @override
+  String get exitFullScreen => 'Iziet no pilnekrāna režīma';
 }

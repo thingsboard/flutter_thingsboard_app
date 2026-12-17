@@ -1672,4 +1672,47 @@ class SCs extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Tento dashboard neexistuje nebo k němu nemáte přístup';
+
+  @override
+  String get sortBy => 'Řadit';
+
+  @override
+  String get sortNewestFirst => 'Nejnovější první';
+
+  @override
+  String get sortOldestFirst => 'Nejstarší první';
+
+  @override
+  String get sortNameAsc => 'Název A–Z';
+
+  @override
+  String get sortNameDesc => 'Název Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrovat podle profilu';
+
+  @override
+  String get allProfiles => 'Všechny profily';
+
+  @override
+  String get starred => 'S hvězdičkou';
+
+  @override
+  String get addToStarred => 'Přidat hvězdičku';
+
+  @override
+  String get removeFromStarred => 'Odebrat hvězdičku';
+
+  @override
+  String get noStarredDashboards => 'Žádné řídicí panely s hvězdičkou';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Klepnutím na hvězdičku u řídicího panelu jej uložíte sem.';
+
+  @override
+  String get fullScreen => 'Celá obrazovka';
+
+  @override
+  String get exitFullScreen => 'Ukončit celou obrazovku';
 }

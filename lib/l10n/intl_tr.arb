@@ -572,5 +572,19 @@
   "backupCodesDescription": "Kodları yazdırın; böylece hesabınıza giriş yapmanız gerektiğinde elinizin altında olur. Her yedek kod yalnızca bir kez kullanılabilir.",
   "backupCodesWarning": "Bu sayfadan ayrıldığınızda, bu kodlar tekrar gösterilemez. Aşağıdaki seçenekleri kullanarak güvenli bir şekilde saklayın.",
   "downloadTxt": "İndir (txt)",
-  "navigateToDashboardUnavailable": "Bu pano mevcut değil veya erişiminiz yok"
+  "navigateToDashboardUnavailable": "Bu pano mevcut değil veya erişiminiz yok",
+  "sortBy": "Sırala",
+  "sortNewestFirst": "Önce en yeni",
+  "sortOldestFirst": "Önce en eski",
+  "sortNameAsc": "Ad A–Z",
+  "sortNameDesc": "Ad Z–A",
+  "filterByProfile": "Profile göre filtrele",
+  "allProfiles": "Tüm profiller",
+  "starred": "Yıldızlı",
+  "addToStarred": "Yıldız ekle",
+  "removeFromStarred": "Yıldızı kaldır",
+  "noStarredDashboards": "Yıldızlı pano yok",
+  "noStarredDashboardsText": "Bir panoyu burada tutmak için yıldızına dokunun.",
+  "fullScreen": "Tam ekran",
+  "exitFullScreen": "Tam ekrandan çık"
 }

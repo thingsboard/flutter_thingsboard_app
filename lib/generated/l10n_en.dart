@@ -1654,4 +1654,47 @@ class SEn extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'This dashboard doesn\'t exist or you don\'t have access to it';
+
+  @override
+  String get sortBy => 'Sort';
+
+  @override
+  String get sortNewestFirst => 'Newest first';
+
+  @override
+  String get sortOldestFirst => 'Oldest first';
+
+  @override
+  String get sortNameAsc => 'Name A–Z';
+
+  @override
+  String get sortNameDesc => 'Name Z–A';
+
+  @override
+  String get filterByProfile => 'Filter by profile';
+
+  @override
+  String get allProfiles => 'All profiles';
+
+  @override
+  String get starred => 'Starred';
+
+  @override
+  String get addToStarred => 'Add to starred';
+
+  @override
+  String get removeFromStarred => 'Remove from starred';
+
+  @override
+  String get noStarredDashboards => 'No starred dashboards';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Tap the star on a dashboard to keep it here.';
+
+  @override
+  String get fullScreen => 'Full screen';
+
+  @override
+  String get exitFullScreen => 'Exit full screen';
 }

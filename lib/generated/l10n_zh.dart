@@ -1595,6 +1595,48 @@ class SZh extends S {
 
   @override
   String get navigateToDashboardUnavailable => '此仪表板不存在或您没有访问权限';
+
+  @override
+  String get sortBy => '排序';
+
+  @override
+  String get sortNewestFirst => '最新优先';
+
+  @override
+  String get sortOldestFirst => '最早优先';
+
+  @override
+  String get sortNameAsc => '名称 A–Z';
+
+  @override
+  String get sortNameDesc => '名称 Z–A';
+
+  @override
+  String get filterByProfile => '按配置文件筛选';
+
+  @override
+  String get allProfiles => '所有配置文件';
+
+  @override
+  String get starred => '已加星标';
+
+  @override
+  String get addToStarred => '加星标';
+
+  @override
+  String get removeFromStarred => '取消星标';
+
+  @override
+  String get noStarredDashboards => '没有加星标的仪表板';
+
+  @override
+  String get noStarredDashboardsText => '点按仪表板上的星标即可将其保留在这里。';
+
+  @override
+  String get fullScreen => '全屏';
+
+  @override
+  String get exitFullScreen => '退出全屏';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -3198,4 +3240,46 @@ class SZhTw extends SZh {
 
   @override
   String get navigateToDashboardUnavailable => '此儀表板不存在，或您沒有存取權限';
+
+  @override
+  String get sortBy => '排序';
+
+  @override
+  String get sortNewestFirst => '最新優先';
+
+  @override
+  String get sortOldestFirst => '最舊優先';
+
+  @override
+  String get sortNameAsc => '名稱 A–Z';
+
+  @override
+  String get sortNameDesc => '名稱 Z–A';
+
+  @override
+  String get filterByProfile => '依設定檔篩選';
+
+  @override
+  String get allProfiles => '所有設定檔';
+
+  @override
+  String get starred => '已加星號';
+
+  @override
+  String get addToStarred => '加上星號';
+
+  @override
+  String get removeFromStarred => '移除星號';
+
+  @override
+  String get noStarredDashboards => '沒有加星號的儀表板';
+
+  @override
+  String get noStarredDashboardsText => '點一下儀表板上的星號即可將其保留在這裡。';
+
+  @override
+  String get fullScreen => '全螢幕';
+
+  @override
+  String get exitFullScreen => '退出全螢幕';
 }

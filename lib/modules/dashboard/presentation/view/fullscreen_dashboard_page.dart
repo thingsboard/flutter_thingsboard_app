@@ -13,8 +13,10 @@ import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/dashboard/di/dashboards_di.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/controller/dashboard_controller.dart';
+import 'package:thingsboard_app/modules/dashboard/presentation/providers/dashboard_full_screen_provider.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/view/dashboard_permission_error_view.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_back_handler.dart';
+import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_full_screen.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_widget.dart';
 import 'package:thingsboard_app/utils/services/custom_translation/i_custom_translation_service.dart';
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
@@ -51,64 +53,69 @@ class _FullscreenDashboardPageState
       return const DashboardPermissionErrorView(fullScreen: true);
     }
 
+    final fullScreen = ref.watch(dashboardFullScreenProvider);
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: ValueListenableBuilder<bool>(
-          valueListenable: showBackValue,
-          builder: (context, canGoBack, widget) {
-            return TbAppBar(
-              leading: canGoBack || context.canPop()
-                  ? IconButton(
-                      icon: const Icon(Icons.arrow_back),
-                      onPressed: _handleBack,
-                    )
-                  : null,
-              elevation: 1,
-              shadowColor: Colors.transparent,
-              title: ValueListenableBuilder<String>(
-                valueListenable: dashboardTitleValue,
-                builder: (context, title, widget) {
-                  return FittedBox(
-                    fit: BoxFit.fitWidth,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(title),
+      appBar: fullScreen
+          ? null
+          : PreferredSize(
+              preferredSize: const Size.fromHeight(kToolbarHeight),
+              child: ValueListenableBuilder<bool>(
+                valueListenable: showBackValue,
+                builder: (context, canGoBack, widget) {
+                  return TbAppBar(
+                    leading: canGoBack || context.canPop()
+                        ? IconButton(
+                            icon: const Icon(Icons.arrow_back),
+                            onPressed: _handleBack,
+                          )
+                        : null,
+                    elevation: 1,
+                    shadowColor: Colors.transparent,
+                    title: ValueListenableBuilder<String>(
+                      valueListenable: dashboardTitleValue,
+                      builder: (context, title, widget) {
+                        return FittedBox(
+                          fit: BoxFit.fitWidth,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(title),
+                        );
+                      },
+                    ),
+                    actions: [
+                      const DashboardFullScreenButton(),
+                      IconButton(
+                        icon: const Icon(Icons.settings),
+                        onPressed: () => getIt<ThingsboardAppRouter>()
+                            .navigateTo(ProfileRoutes.fullscreenProfile),
+                      ),
+                    ],
+                    canGoBack: canGoBack,
                   );
                 },
               ),
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.settings),
-                  onPressed: () => getIt<ThingsboardAppRouter>().navigateTo(
-                    ProfileRoutes.fullscreenProfile,
-                  ),
-                ),
-              ],
-              canGoBack: canGoBack,
-            );
-          },
-        ),
-      ),
+            ),
       body: DashboardBackHandler(
         onBack: _handleBack,
-        child: SafeArea(
-          child: ValueListenableBuilder<String?>(
-            valueListenable: getIt<IEndpointService>().listenEndpointChanges,
-            builder: (context, _, _) => DashboardWidget(
-              titleCallback: (title) {
-                dashboardTitleValue.value = title;
-              },
-              controllerCallback: (controller, _) {
-                _dashboardController = controller;
+        child: DashboardFullScreenArea(
+          child: SafeArea(
+            child: ValueListenableBuilder<String?>(
+              valueListenable: getIt<IEndpointService>().listenEndpointChanges,
+              builder: (context, _, _) => DashboardWidget(
+                titleCallback: (title) {
+                  dashboardTitleValue.value = title;
+                },
+                controllerCallback: (controller, _) {
+                  _dashboardController = controller;
 
-                controller.canGoBack.addListener(() {
-                  _onCanGoBack(controller.canGoBack.value);
-                });
-                controller.openDashboard(
-                  widget.fullscreenDashboardId,
-                  fullscreen: true,
-                );
-              },
+                  controller.canGoBack.addListener(() {
+                    _onCanGoBack(controller.canGoBack.value);
+                  });
+                  controller.openDashboard(
+                    widget.fullscreenDashboardId,
+                    fullscreen: true,
+                  );
+                },
+              ),
             ),
           ),
         ),
@@ -141,6 +148,10 @@ class _FullscreenDashboardPageState
   }
 
   Future<void> _handleBack() async {
+    if (ref.read(dashboardFullScreenProvider)) {
+      ref.read(dashboardFullScreenProvider.notifier).exit();
+      return;
+    }
     if (await DashboardBackHandler.tryNavigateBack(_dashboardController)) {
       return;
     }

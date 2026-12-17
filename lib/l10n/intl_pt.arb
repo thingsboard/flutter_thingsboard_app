@@ -572,5 +572,19 @@
   "backupCodesDescription": "Imprima os códigos para tê-los à mão quando precisar usá-los para entrar na sua conta. Cada código de backup pode ser usado uma única vez.",
   "backupCodesWarning": "Depois que você sair desta página, estes códigos não poderão ser exibidos novamente. Armazene-os com segurança usando as opções abaixo.",
   "downloadTxt": "Baixar (txt)",
-  "navigateToDashboardUnavailable": "Este dashboard não existe ou você não tem acesso a ele"
+  "navigateToDashboardUnavailable": "Este dashboard não existe ou você não tem acesso a ele",
+  "sortBy": "Ordenar",
+  "sortNewestFirst": "Mais recentes primeiro",
+  "sortOldestFirst": "Mais antigos primeiro",
+  "sortNameAsc": "Nome A–Z",
+  "sortNameDesc": "Nome Z–A",
+  "filterByProfile": "Filtrar por perfil",
+  "allProfiles": "Todos os perfis",
+  "starred": "Favoritos",
+  "addToStarred": "Adicionar aos favoritos",
+  "removeFromStarred": "Remover dos favoritos",
+  "noStarredDashboards": "Nenhum painel favorito",
+  "noStarredDashboardsText": "Toque na estrela de um painel para mantê-lo aqui.",
+  "fullScreen": "Tela cheia",
+  "exitFullScreen": "Sair da tela cheia"
 }

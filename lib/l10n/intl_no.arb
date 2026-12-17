@@ -572,5 +572,19 @@
   "backupCodesDescription": "Skriv ut kodene slik at du har dem tilgjengelig når du trenger dem for å logge inn på kontoen din. Du kan bruke hver reservekode én gang.",
   "backupCodesWarning": "Når du forlater denne siden, kan disse kodene ikke vises igjen. Oppbevar dem trygt ved å bruke alternativene nedenfor.",
   "downloadTxt": "Last ned (txt)",
-  "navigateToDashboardUnavailable": "Dette dashbordet finnes ikke, eller du har ikke tilgang til det"
+  "navigateToDashboardUnavailable": "Dette dashbordet finnes ikke, eller du har ikke tilgang til det",
+  "sortBy": "Sorter",
+  "sortNewestFirst": "Nyeste først",
+  "sortOldestFirst": "Eldste først",
+  "sortNameAsc": "Navn A–Å",
+  "sortNameDesc": "Navn Å–A",
+  "filterByProfile": "Filtrer etter profil",
+  "allProfiles": "Alle profiler",
+  "starred": "Stjernemerket",
+  "addToStarred": "Stjernemerk",
+  "removeFromStarred": "Fjern stjernemerking",
+  "noStarredDashboards": "Ingen stjernemerkede dashbord",
+  "noStarredDashboardsText": "Trykk på stjernen på et dashbord for å beholde det her.",
+  "fullScreen": "Fullskjerm",
+  "exitFullScreen": "Avslutt fullskjerm"
 }

@@ -1666,4 +1666,47 @@ class SKa extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'ეს სამუშაო დაფა არ არსებობს ან მასზე წვდომა არ გაქვთ';
+
+  @override
+  String get sortBy => 'დალაგება';
+
+  @override
+  String get sortNewestFirst => 'ჯერ უახლესი';
+
+  @override
+  String get sortOldestFirst => 'ჯერ უძველესი';
+
+  @override
+  String get sortNameAsc => 'სახელი A–Z';
+
+  @override
+  String get sortNameDesc => 'სახელი Z–A';
+
+  @override
+  String get filterByProfile => 'პროფილით გაფილტვრა';
+
+  @override
+  String get allProfiles => 'ყველა პროფილი';
+
+  @override
+  String get starred => 'ვარსკვლავიანი';
+
+  @override
+  String get addToStarred => 'ვარსკვლავის დამატება';
+
+  @override
+  String get removeFromStarred => 'ვარსკვლავის მოხსნა';
+
+  @override
+  String get noStarredDashboards => 'ვარსკვლავიანი დაფები არ არის';
+
+  @override
+  String get noStarredDashboardsText =>
+      'შეეხეთ დაფის ვარსკვლავს, რომ აქ შეინახოთ.';
+
+  @override
+  String get fullScreen => 'სრული ეკრანი';
+
+  @override
+  String get exitFullScreen => 'სრული ეკრანიდან გასვლა';
 }

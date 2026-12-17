@@ -1667,4 +1667,47 @@ class SLt extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Šis skydelis neegzistuoja arba neturite prie jo prieigos';
+
+  @override
+  String get sortBy => 'Rikiuoti';
+
+  @override
+  String get sortNewestFirst => 'Naujausi pirmiau';
+
+  @override
+  String get sortOldestFirst => 'Seniausi pirmiau';
+
+  @override
+  String get sortNameAsc => 'Pavadinimas A–Z';
+
+  @override
+  String get sortNameDesc => 'Pavadinimas Z–A';
+
+  @override
+  String get filterByProfile => 'Filtruoti pagal profilį';
+
+  @override
+  String get allProfiles => 'Visi profiliai';
+
+  @override
+  String get starred => 'Pažymėti žvaigždute';
+
+  @override
+  String get addToStarred => 'Pažymėti žvaigždute';
+
+  @override
+  String get removeFromStarred => 'Pašalinti žvaigždutę';
+
+  @override
+  String get noStarredDashboards => 'Nėra žvaigždute pažymėtų skydelių';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Bakstelėkite skydelio žvaigždutę, kad jis būtų čia.';
+
+  @override
+  String get fullScreen => 'Visas ekranas';
+
+  @override
+  String get exitFullScreen => 'Išeiti iš viso ekrano';
 }

@@ -572,5 +572,19 @@
   "backupCodesDescription": "Wydrukuj kody, aby mieć je pod ręką, gdy będą potrzebne do zalogowania się na konto. Każdego kodu zapasowego możesz użyć tylko raz.",
   "backupCodesWarning": "Po opuszczeniu tej strony nie będzie można ponownie wyświetlić tych kodów. Przechowuj je w bezpiecznym miejscu, korzystając z poniższych opcji.",
   "downloadTxt": "Pobierz (txt)",
-  "navigateToDashboardUnavailable": "Ten pulpit nie istnieje lub nie masz do niego dostępu"
+  "navigateToDashboardUnavailable": "Ten pulpit nie istnieje lub nie masz do niego dostępu",
+  "sortBy": "Sortuj",
+  "sortNewestFirst": "Najnowsze najpierw",
+  "sortOldestFirst": "Najstarsze najpierw",
+  "sortNameAsc": "Nazwa A–Z",
+  "sortNameDesc": "Nazwa Z–A",
+  "filterByProfile": "Filtruj według profilu",
+  "allProfiles": "Wszystkie profile",
+  "starred": "Oznaczone gwiazdką",
+  "addToStarred": "Oznacz gwiazdką",
+  "removeFromStarred": "Usuń gwiazdkę",
+  "noStarredDashboards": "Brak pulpitów oznaczonych gwiazdką",
+  "noStarredDashboardsText": "Dotknij gwiazdki na pulpicie, aby go tu zachować.",
+  "fullScreen": "Pełny ekran",
+  "exitFullScreen": "Zamknij pełny ekran"
 }

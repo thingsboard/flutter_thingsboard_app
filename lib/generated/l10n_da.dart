@@ -1654,4 +1654,47 @@ class SDa extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Dette dashboard findes ikke, eller du har ikke adgang til det';
+
+  @override
+  String get sortBy => 'Sortér';
+
+  @override
+  String get sortNewestFirst => 'Nyeste først';
+
+  @override
+  String get sortOldestFirst => 'Ældste først';
+
+  @override
+  String get sortNameAsc => 'Navn A–Å';
+
+  @override
+  String get sortNameDesc => 'Navn Å–A';
+
+  @override
+  String get filterByProfile => 'Filtrér efter profil';
+
+  @override
+  String get allProfiles => 'Alle profiler';
+
+  @override
+  String get starred => 'Stjernemarkerede';
+
+  @override
+  String get addToStarred => 'Stjernemarkér';
+
+  @override
+  String get removeFromStarred => 'Fjern stjernemarkering';
+
+  @override
+  String get noStarredDashboards => 'Ingen stjernemarkerede dashboards';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Tryk på stjernen på et dashboard for at gemme det her.';
+
+  @override
+  String get fullScreen => 'Fuld skærm';
+
+  @override
+  String get exitFullScreen => 'Afslut fuld skærm';
 }

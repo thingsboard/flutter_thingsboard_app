@@ -572,5 +572,19 @@
   "backupCodesDescription": "Udskriv koderne, så du har dem ved hånden, når du skal bruge dem til at logge ind på din konto. Du kan bruge hver backupkode én gang.",
   "backupCodesWarning": "Når du forlader denne side, kan disse koder ikke vises igen. Opbevar dem sikkert ved hjælp af mulighederne nedenfor.",
   "downloadTxt": "Download (txt)",
-  "navigateToDashboardUnavailable": "Dette dashboard findes ikke, eller du har ikke adgang til det"
+  "navigateToDashboardUnavailable": "Dette dashboard findes ikke, eller du har ikke adgang til det",
+  "sortBy": "Sortér",
+  "sortNewestFirst": "Nyeste først",
+  "sortOldestFirst": "Ældste først",
+  "sortNameAsc": "Navn A–Å",
+  "sortNameDesc": "Navn Å–A",
+  "filterByProfile": "Filtrér efter profil",
+  "allProfiles": "Alle profiler",
+  "starred": "Stjernemarkerede",
+  "addToStarred": "Stjernemarkér",
+  "removeFromStarred": "Fjern stjernemarkering",
+  "noStarredDashboards": "Ingen stjernemarkerede dashboards",
+  "noStarredDashboardsText": "Tryk på stjernen på et dashboard for at gemme det her.",
+  "fullScreen": "Fuld skærm",
+  "exitFullScreen": "Afslut fuld skærm"
 }

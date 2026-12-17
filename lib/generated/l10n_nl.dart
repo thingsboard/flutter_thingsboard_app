@@ -1659,6 +1659,49 @@ class SNl extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Dit dashboard bestaat niet of je hebt er geen toegang toe';
+
+  @override
+  String get sortBy => 'Sorteren';
+
+  @override
+  String get sortNewestFirst => 'Nieuwste eerst';
+
+  @override
+  String get sortOldestFirst => 'Oudste eerst';
+
+  @override
+  String get sortNameAsc => 'Naam A–Z';
+
+  @override
+  String get sortNameDesc => 'Naam Z–A';
+
+  @override
+  String get filterByProfile => 'Filteren op profiel';
+
+  @override
+  String get allProfiles => 'Alle profielen';
+
+  @override
+  String get starred => 'Met ster';
+
+  @override
+  String get addToStarred => 'Ster toevoegen';
+
+  @override
+  String get removeFromStarred => 'Ster verwijderen';
+
+  @override
+  String get noStarredDashboards => 'Geen dashboards met ster';
+
+  @override
+  String get noStarredDashboardsText =>
+      'Tik op de ster van een dashboard om het hier te bewaren.';
+
+  @override
+  String get fullScreen => 'Volledig scherm';
+
+  @override
+  String get exitFullScreen => 'Volledig scherm sluiten';
 }
 
 /// The translations for Dutch Flemish, as used in Belgium (`nl_BE`).
