@@ -49,16 +49,7 @@ class _DashboardsGridWidgetState extends State<DashboardsGridWidget> {
       },
       child: SafeArea(
         child: PaginationGridWidget<PageLink, DashboardInfo>(
-          heading: widget.searchMode
-              ? Text(
-                  S.of(context).searchResults,
-                  style: const TextStyle(
-                    color: Color(0xFFAFAFAF),
-                    fontSize: 16,
-                    height: 24 / 16,
-                  ),
-                )
-              : null,
+          heading: widget.searchMode ? const SearchResultsHeading() : null,
           pagingController: _repository.pagingController,
           builderDelegate: PagedChildBuilderDelegate(
             itemBuilder: (context, item, index) => EntityGridCard(

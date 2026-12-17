@@ -13,12 +13,8 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 void main() {
   group('auditLogActionTypes', () {
-    test('offers the types the web UI offers', () {
+    test('offers the types both editions accept', () {
       expect(auditLogActionTypes.first, ActionType.ADDED);
-      expect(
-        auditLogActionTypes,
-        contains(ActionType.NON_PRODUCTION_CONFIRMED),
-      );
       expect(
         auditLogActionTypes,
         isNot(
@@ -27,6 +23,7 @@ void main() {
             contains(ActionType.COMMUNITY_GRANT_OFFLINE_CHECKER_RUN),
             contains(ActionType.COMMUNITY_GRANT_REQUEST_ACCESS),
             contains(ActionType.COMMUNITY_GRANT_ENROLLMENT),
+            contains(ActionType.NON_PRODUCTION_CONFIRMED),
           ),
         ),
       );

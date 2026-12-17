@@ -41,10 +41,14 @@ class _AlarmCardState extends State<AlarmCard> {
     Future<bool> Function(BuildContext) confirm,
     Future<AlarmInfo> Function(AlarmId) change,
   ) async {
-    if (!await confirm(context) || !mounted) {
+    if (!mounted || !await confirm(context)) {
       return;
     }
-    setState(() => _updating = true);
+    // A list reload while the dialog was open may have replaced this card;
+    // the change still goes to the alarm the sheet was opened for.
+    if (mounted) {
+      setState(() => _updating = true);
+    }
     try {
       await change(id);
       getIt<ICommunicationService>().fire(const AlarmStatusUpdatedEvent());

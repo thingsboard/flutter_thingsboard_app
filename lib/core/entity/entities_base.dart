@@ -222,16 +222,25 @@ abstract class BaseEntitiesWidget<T, P> extends ConsumerStatefulWidget
   final PageKeyController<P> pageKeyController;
 
   @override
-  Widget? buildHeading(BuildContext context) => searchMode
-      ? Text(
-          S.of(context).searchResults,
-          style: const TextStyle(
-            color: Color(0xFFAFAFAF),
-            fontSize: 16,
-            height: 24 / 16,
-          ),
-        )
-      : null;
+  Widget? buildHeading(BuildContext context) =>
+      searchMode ? const SearchResultsHeading() : null;
+}
+
+/// The heading above a list's search results.
+class SearchResultsHeading extends StatelessWidget {
+  const SearchResultsHeading({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      S.of(context).searchResults,
+      style: const TextStyle(
+        color: Color(0xFFAFAFAF),
+        fontSize: 16,
+        height: 24 / 16,
+      ),
+    );
+  }
 }
 
 abstract class BaseEntitiesState<T, P>
