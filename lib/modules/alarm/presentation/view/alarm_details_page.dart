@@ -20,6 +20,7 @@ import 'package:thingsboard_app/modules/alarm/presentation/widgets/tb_error_widg
 import 'package:thingsboard_app/thingsboard_client_extensions.dart';
 import 'package:thingsboard_app/utils/services/custom_translation/i_custom_translation_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
+import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 import 'package:thingsboard_app/widgets/tb_progress_indicator.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
@@ -76,34 +77,27 @@ class _AlarmDetailsPageState extends State<AlarmDetailsPage> {
                 ),
                 body: SafeArea(
                   bottom: false,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: SingleChildScrollView(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 24,
-                              horizontal: 16,
-                            ),
-                            child: Column(
-                              children: [
-                                AlarmDetailsWidget(
-                                  alarmInfo: state.alarmInfo,
-                                  alamDashboardId:
-                                      state.alarmInfo.detailsDashboardId,
-                                ),
-                                const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 12),
-                                  child: AlarmAssigneeWidget(),
-                                ),
-                                AlarmActivityWidget(state.alarmInfo.id!),
-                              ],
-                            ),
-                          ),
+                  child: PinnedFooterScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 24,
+                      horizontal: 16,
+                    ),
+                    footer: const AlarmControlButtons(),
+                    minPinnedHeight: 480,
+                    minPinnedHeightWithKeyboard: 320,
+                    child: Column(
+                      children: [
+                        AlarmDetailsWidget(
+                          alarmInfo: state.alarmInfo,
+                          alamDashboardId: state.alarmInfo.detailsDashboardId,
                         ),
-                      ),
-                      const AlarmControlButtons(),
-                    ],
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: AlarmAssigneeWidget(),
+                        ),
+                        AlarmActivityWidget(state.alarmInfo.id!),
+                      ],
+                    ),
                   ),
                 ),
               );

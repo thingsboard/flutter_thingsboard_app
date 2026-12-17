@@ -4,6 +4,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/text_field.dart';
@@ -77,5 +78,46 @@ void main() {
     final field = tester.getRect(find.byType(TbTextField));
     final text = tester.getRect(find.byType(EditableText));
     expect(text.left - field.left, lessThan(24));
+  });
+
+  testWidgets('a long error wraps at the largest text size', (tester) async {
+    // An iPhone SE at iOS's largest accessibility text size.
+    tester.view
+      ..devicePixelRatio = 2
+      ..physicalSize = const Size(375 * 2, 667 * 2);
+    addTearDown(tester.view.reset);
+    final form = FormGroup({
+      'password': FormControl<String>(validators: [Validators.required]),
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [S.delegate],
+        home: Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(3.12)),
+            child: Scaffold(
+              body: ReactiveForm(
+                formGroup: form,
+                child: const TbTextField(
+                  formControlName: 'password',
+                  label: 'Password',
+                  obscureText: true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    form.markAllAsTouched();
+    await tester.pumpAndSettle();
+
+    final error = find.descendant(
+      of: find.text(lookupS(const Locale('en')).fieldIsRequired('Password')),
+      matching: find.byType(RichText),
+    );
+    final paragraph = tester.renderObject<RenderParagraph>(error);
+    expect(paragraph.didExceedMaxLines, isFalse);
   });
 }

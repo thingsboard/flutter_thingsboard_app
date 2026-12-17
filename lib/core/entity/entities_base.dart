@@ -19,6 +19,7 @@ import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service
 import 'package:thingsboard_app/utils/services/page_data_paging_controller.dart';
 import 'package:thingsboard_app/utils/ui/content_direction.dart';
 import 'package:thingsboard_app/utils/ui/pagination_widgets/first_page_exception_widget.dart';
+import 'package:thingsboard_app/widgets/title_date_row.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 typedef EntityTapFunction<T> = Function(T entity);
@@ -90,33 +91,28 @@ mixin ContactBasedBase<T, P> on EntitiesBase<T, P> {
               spacing: 4,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        textDirection: contentDirection(context, title),
-                        textAlign: layoutStart(context),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TbTextStyles.labelLarge.copyWith(
-                          color: Colors.black.withValues(alpha: .87),
-                        ),
+                TitleDateRow(
+                  spacing: 10,
+                  title: Text(
+                    title,
+                    textDirection: contentDirection(context, title),
+                    textAlign: layoutStart(context),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TbTextStyles.labelLarge.copyWith(
+                      color: Colors.black.withValues(alpha: .87),
+                    ),
+                  ),
+                  date: Text(
+                    entityDateFormat.format(
+                      DateTime.fromMillisecondsSinceEpoch(
+                        info?.createdTime ?? 0,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Text(
-                      entityDateFormat.format(
-                        DateTime.fromMillisecondsSinceEpoch(
-                          info?.createdTime ?? 0,
-                        ),
-                      ),
-                      style: TbTextStyles.bodyMedium.copyWith(
-                        color: Colors.black.withValues(alpha: .54),
-                      ),
+                    style: TbTextStyles.bodyMedium.copyWith(
+                      color: Colors.black.withValues(alpha: .54),
                     ),
-                  ],
+                  ),
                 ),
 
                 if (email != null)

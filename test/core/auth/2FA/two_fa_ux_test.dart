@@ -30,6 +30,7 @@ import 'package:thingsboard_app/utils/services/device_info/i_device_info_service
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/silent_request.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../helpers/connection_error.dart';
@@ -438,6 +439,98 @@ void main() {
     });
   });
 
+  group('backup codes at normal text size', () {
+    testWidgets('the codes box spans the page with two codes a row', (
+      tester,
+    ) async {
+      final codes = [for (var i = 0; i < 10; i++) 'code000$i'];
+      tester.view
+        ..devicePixelRatio = 2
+        ..physicalSize = const Size(375 * 2, 667 * 2);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(
+          _twoFaPage(
+            BackupCodeConfigureWidget(
+              config: BackupCodeTwoFaAccountConfig(
+                (b) => b..codes = SetBuilder<String>(codes),
+              ),
+              loading: ValueNotifier(false),
+              onConfigured: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final box = tester.getRect(
+        find
+            .ancestor(
+              of: find.byType(SelectableRegion),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      Rect button(String label) => tester.getRect(
+        find.ancestor(
+          of: find.text(label),
+          matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+        ),
+      );
+      expect(box.left, button(s.copy).left);
+      expect(box.right, button(s.downloadTxt).right);
+      final first = tester.getRect(find.text(codes[0]));
+      final second = tester.getRect(find.text(codes[1]));
+      expect(second.top, first.top);
+      expect(second.left - first.right, greaterThan(24));
+    });
+  });
+
+  group('backup codes at the largest text size', () {
+    testWidgets('the codes wrap and Copy and Download stack', (tester) async {
+      final codes = [for (var i = 0; i < 10; i++) 'code000$i'];
+      tester.view
+        ..devicePixelRatio = 2
+        ..physicalSize = const Size(375 * 2, 667 * 2);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(
+          MediaQuery.withClampedTextScaling(
+            minScaleFactor: 3.1,
+            maxScaleFactor: 3.1,
+            child: _twoFaPage(
+              BackupCodeConfigureWidget(
+                config: BackupCodeTwoFaAccountConfig(
+                  (b) => b..codes = SetBuilder<String>(codes),
+                ),
+                loading: ValueNotifier(false),
+                onConfigured: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      for (final code in codes) {
+        final rect = tester.getRect(find.text(code));
+        expect(rect.left, greaterThanOrEqualTo(16), reason: code);
+        expect(rect.right, lessThanOrEqualTo(375 - 16), reason: code);
+      }
+      Rect button(String label) => tester.getRect(
+        find.ancestor(
+          of: find.text(label),
+          matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+        ),
+      );
+      expect(
+        button(s.copy).bottom,
+        lessThanOrEqualTo(button(s.downloadTxt).top),
+      );
+    });
+  });
+
   group('provider list', () {
     Future<void> pumpList(WidgetTester tester, TwoFaViewType type) async {
       await tester.pumpWidget(
@@ -619,5 +712,85 @@ void main() {
         await expectClearOfInsets(tester, _button(s.addVerificationMethod));
       });
     }
+  });
+
+  group('on a wide screen the 2FA form is centred and phone-wide', () {
+    void useTablet(WidgetTester tester) {
+      // An iPad Pro 13" in landscape.
+      tester.view
+        ..devicePixelRatio = 2
+        ..physicalSize = const Size(1376 * 2, 1032 * 2);
+      addTearDown(tester.view.reset);
+    }
+
+    /// [finder] lies within a centred column at most formMaxWidth wide.
+    void expectCentredAndPhoneWide(WidgetTester tester, Finder finder) {
+      final rect = tester.getRect(finder);
+      expect(rect.left, greaterThanOrEqualTo((1376 - formMaxWidth) / 2 - 1));
+      expect(rect.right, lessThanOrEqualTo((1376 + formMaxWidth) / 2 + 1));
+    }
+
+    Finder button(String label) => find.ancestor(
+      of: find.text(label),
+      matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+    );
+
+    testWidgets('TOTP setup', (tester) async {
+      useTablet(tester);
+      await tester.pumpWidget(
+        _app(
+          overrides: [loginProvider.overrideWith(FakeLogin.new)],
+          _twoFaPage(
+            TotpConfigureWidget(
+              config: TotpTwoFaAccountConfig((b) => b..authUrl = _authUrl),
+              loading: ValueNotifier(false),
+              onConfigured: () {},
+              openUrl: (_) async => true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expectCentredAndPhoneWide(tester, button(s.openInAuthenticatorApp));
+      expectCentredAndPhoneWide(tester, find.byType(TextField).last);
+    });
+
+    testWidgets('backup codes', (tester) async {
+      useTablet(tester);
+      await tester.pumpWidget(
+        _app(
+          _twoFaPage(
+            BackupCodeConfigureWidget(
+              config: BackupCodeTwoFaAccountConfig(
+                (b) => b..codes = SetBuilder<String>(['code0001', 'code0002']),
+              ),
+              loading: ValueNotifier(false),
+              onConfigured: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expectCentredAndPhoneWide(tester, button(s.done));
+      expectCentredAndPhoneWide(tester, button(s.copy).first);
+    });
+
+    testWidgets('forced setup intro', (tester) async {
+      useTablet(tester);
+      await tester.pumpWidget(
+        _app(
+          const TwoFactorAuthForceDescription(email: 'user@example.com'),
+          overrides: [loginProvider.overrideWith(FakeLogin.new)],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expectCentredAndPhoneWide(tester, button(s.setUpAVerificationMethod));
+    });
   });
 }

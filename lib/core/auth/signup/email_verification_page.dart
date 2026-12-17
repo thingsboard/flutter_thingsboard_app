@@ -12,6 +12,7 @@ import 'package:thingsboard_app/core/auth/signup/provider/signup_provider.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 
@@ -39,6 +40,7 @@ class _EmailVerificationPageState extends ConsumerState<EmailVerificationPage> {
                 child: PinnedFooterScrollView(
                   padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
                   pinnedFooterPadding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                  maxContentWidth: formMaxWidth,
                   footer: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),

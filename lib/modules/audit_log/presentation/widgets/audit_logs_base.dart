@@ -15,6 +15,7 @@ import 'package:thingsboard_app/utils/services/new_client_page_data.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
 import 'package:thingsboard_app/utils/ui/content_direction.dart';
+import 'package:thingsboard_app/widgets/title_date_row.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 mixin AuditLogsBase on EntitiesBase<AuditLog, TimePageLink> {
@@ -110,43 +111,37 @@ class _AuditLogCardState extends State<AuditLogCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const SizedBox(height: 12),
-                            Row(
-                              spacing: 8,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    widget.auditLog.entityName ?? '',
-                                    textDirection: contentDirection(
-                                      context,
-                                      widget.auditLog.entityName ?? '',
-                                    ),
-                                    textAlign: layoutStart(context),
-                                    maxLines: 2,
-                                    // minFontSize: 8,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: Color(0xFF282828),
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                      height: 20 / 14,
-                                    ),
+                            TitleDateRow(
+                              title: Text(
+                                widget.auditLog.entityName ?? '',
+                                textDirection: contentDirection(
+                                  context,
+                                  widget.auditLog.entityName ?? '',
+                                ),
+                                textAlign: layoutStart(context),
+                                maxLines: 2,
+                                // minFontSize: 8,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Color(0xFF282828),
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14,
+                                  height: 20 / 14,
+                                ),
+                              ),
+                              date: Text(
+                                entityDateFormat.format(
+                                  DateTime.fromMillisecondsSinceEpoch(
+                                    widget.auditLog.createdTime!,
                                   ),
                                 ),
-                                Text(
-                                  entityDateFormat.format(
-                                    DateTime.fromMillisecondsSinceEpoch(
-                                      widget.auditLog.createdTime!,
-                                    ),
-                                  ),
-                                  style: const TextStyle(
-                                    color: Color(0xFFAFAFAF),
-                                    fontWeight: FontWeight.normal,
-                                    fontSize: 12,
-                                    height: 16 / 12,
-                                  ),
+                                style: const TextStyle(
+                                  color: Color(0xFFAFAFAF),
+                                  fontWeight: FontWeight.normal,
+                                  fontSize: 12,
+                                  height: 16 / 12,
                                 ),
-                              ],
+                              ),
                             ),
                             const SizedBox(height: 4),
                             Row(

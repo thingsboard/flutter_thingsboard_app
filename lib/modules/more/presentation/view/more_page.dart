@@ -18,7 +18,6 @@ import 'package:thingsboard_app/modules/main/presentation/providers/navigation_p
 import 'package:thingsboard_app/modules/more/presentation/widgets/more_menu_item_widget.dart';
 import 'package:thingsboard_app/modules/more/presentation/widgets/profile_widget.dart';
 import 'package:thingsboard_app/modules/notification/application/notification_service.dart';
-import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_app/widgets/more_page_footer.dart';
 
 class MorePage extends HookConsumerWidget {
@@ -59,37 +58,51 @@ class MorePage extends HookConsumerWidget {
       thickness: 1,
       height: 0,
     );
+    // The menu is laid out, not measured: a ListTile underestimates its
+    // intrinsic height once its title wraps at large text sizes.
     return SafeArea(
-      child: FillScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(
-              spacing: 20,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ProfileWidget(userDetails: userDetails, user: login.user),
-                if (items.isNotEmpty) ...[divider, Column(children: menuItems)],
-                divider,
-                MoreMenuItemWidget(
-                  TbMainNavigationItem(
-                    title: S.of(context).logout,
-                    icon: Icons.logout,
-                    path: '',
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                spacing: 20,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ProfileWidget(userDetails: userDetails, user: login.user),
+                  if (items.isNotEmpty) ...[
+                    divider,
+                    Column(children: menuItems),
+                  ],
+                  divider,
+                  MoreMenuItemWidget(
+                    TbMainNavigationItem(
+                      title: S.of(context).logout,
+                      icon: Icons.logout,
+                      path: '',
+                    ),
+                    showTrailing: false,
+                    color: AppColors.textError,
+                    onTap: () async {
+                      await ref.read(loginProvider.notifier).logout();
+                    },
                   ),
-                  showTrailing: false,
-                  color: AppColors.textError,
-                  onTap: () async {
-                    await ref.read(loginProvider.notifier).logout();
-                  },
-                ),
-              ],
+                ],
+              ),
             ),
-            const Spacer(),
-            const MorePageFooter(),
-          ],
-        ),
+          ),
+          const SliverFillRemaining(
+            hasScrollBody: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(16, 20, 16, 24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [MorePageFooter()],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

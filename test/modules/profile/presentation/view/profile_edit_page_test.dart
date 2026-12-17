@@ -23,6 +23,7 @@ import 'package:thingsboard_app/utils/services/loading_service/i_loading_service
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
+import '../../../../helpers/cutout_phone.dart';
 import '../../../../helpers/fake_navigation.dart';
 import '../../../../helpers/test_dependencies.dart';
 
@@ -83,10 +84,14 @@ void main() {
       );
   });
 
-  Future<S> pumpPage(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 2.625;
-    addTearDown(tester.view.reset);
+  Future<S> pumpPage(WidgetTester tester, {bool landscape = false}) async {
+    if (landscape) {
+      useCutoutPhone(tester, Orientation.landscape);
+    } else {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+    }
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -141,5 +146,41 @@ void main() {
     expect(savedPhoneNumber('not a phone'), isNull);
     expect(savedPhoneNumber(''), isNull);
     expect(savedPhoneNumber(null), isNull);
+  });
+
+  testWidgets('in landscape the focused field keeps the room the keyboard '
+      'leaves', (tester) async {
+    final s = await pumpPage(tester, landscape: true);
+    final phone = find.byWidgetPredicate(
+      (w) => w is TextField && w.decoration?.hintText == s.phone,
+    );
+
+    await openKeyboard(tester, phone);
+
+    expect(tester.takeException(), isNull);
+    expectAboveKeyboard(tester, phone);
+  });
+
+  testWidgets('in portrait the buttons stay above the open keyboard', (
+    tester,
+  ) async {
+    final s = await pumpPage(tester);
+    final phone = find.byWidgetPredicate(
+      (w) => w is TextField && w.decoration?.hintText == s.phone,
+    );
+
+    await openKeyboard(tester, phone, height: 300);
+
+    expect(tester.takeException(), isNull);
+    final apply = find.widgetWithText(ElevatedButton, s.applyChanges);
+    expect(
+      find.ancestor(of: apply, matching: find.byType(Scrollable)),
+      findsNothing,
+    );
+    expect(
+      tester.getRect(apply).bottom,
+      lessThanOrEqualTo(tester.view.physicalSize.height / 2.625 - 300),
+    );
+    expectAboveKeyboard(tester, phone);
   });
 }

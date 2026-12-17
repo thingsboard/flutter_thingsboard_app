@@ -18,6 +18,7 @@ import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/silent_request.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
@@ -52,6 +53,7 @@ class EmailConfigureWidget extends TwoFaConfigWidget<EmailTwoFaAccountConfig> {
       return ReactiveForm(
         formGroup: form,
         child: PinnedFooterScrollView(
+          maxContentWidth: formMaxWidth,
           padding: const EdgeInsets.symmetric(vertical: 8),
           footer: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

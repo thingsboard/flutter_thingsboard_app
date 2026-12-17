@@ -155,8 +155,15 @@ class TbTextField extends HookWidget {
       },
       autofocus: autoFocus,
       // Room for the error or counter line under the field when it is
-      // scrolled into view.
-      scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 56),
+      // scrolled into view. Without either line the field also fits a
+      // landscape phone with the keyboard open, where a taller area would be
+      // revealed from its bottom edge and push the label under the app bar.
+      scrollPadding: EdgeInsets.fromLTRB(
+        20,
+        20,
+        20,
+        counterMaxValue != null || isErrorState.value ? 56 : 20,
+      ),
       onSubmitted: (_) => onSubmit?.call(),
       maxLength: counterMaxValue,
       cursorHeight: TbTextStyles.bodyLarge.fontSize,
@@ -219,6 +226,7 @@ class TbTextField extends HookWidget {
         prefixIcon: prefixIcon,
         labelText: isRequired ? '$label*' : label,
         hintText: hint,
+        errorMaxLines: 4,
 
         isDense: true,
         border: const OutlineInputBorder(),

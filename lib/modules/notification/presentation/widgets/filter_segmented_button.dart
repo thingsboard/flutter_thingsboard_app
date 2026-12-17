@@ -33,28 +33,35 @@ class FilterSegmentedButton<T> extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
         color: Colors.black.withValues(alpha: 0.06),
       ),
-      height: 32,
+      constraints: const BoxConstraints(minHeight: 32),
       padding: const EdgeInsets.all(2),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: List.generate(
-          segments.length,
-          (index) => Expanded(
-            child: InkWell(
-              onTap: () => onSelectionChanged(segments[index].value as T),
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
-                  color: segments[index].value == selected
-                      ? Theme.of(context).primaryColor
-                      : null,
-                ),
-                child: Center(
-                  child: Text(
-                    segments[index].label,
-                    style: segments[index].value == selected
-                        ? selectedTextStyle
-                        : unselectedTextStyle,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: List.generate(
+            segments.length,
+            (index) => Expanded(
+              child: InkWell(
+                onTap: () => onSelectionChanged(segments[index].value as T),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    color: segments[index].value == selected
+                        ? Theme.of(context).primaryColor
+                        : null,
+                  ),
+                  child: Center(
+                    child: Text(
+                      segments[index].label,
+                      textAlign: TextAlign.center,
+                      style: segments[index].value == selected
+                          ? selectedTextStyle
+                          : unselectedTextStyle,
+                    ),
                   ),
                 ),
               ),

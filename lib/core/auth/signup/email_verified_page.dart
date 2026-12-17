@@ -150,10 +150,12 @@ class EmailVerifiedPage extends HookConsumerWidget {
                 child: isActivating.value
                     ? FillScrollView(
                         padding: const EdgeInsets.all(24),
+                        maxContentWidth: formMaxWidth,
                         child: content,
                       )
                     : PinnedFooterScrollView(
                         padding: padding,
+                        maxContentWidth: formMaxWidth,
                         pinnedFooterPadding: const EdgeInsets.fromLTRB(
                           24,
                           0,

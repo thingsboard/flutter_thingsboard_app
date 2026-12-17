@@ -14,6 +14,7 @@ import 'package:thingsboard_app/core/auth/login/provider/oauth_provider.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/full_screen_loader.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/login_widget.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/o_auth_button.dart';
+import 'package:thingsboard_app/core/auth/login/widgets/text_field.dart';
 import 'package:thingsboard_app/core/select_region/model/region.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -21,6 +22,7 @@ import 'package:thingsboard_app/utils/services/device_info/i_device_info_service
 import 'package:thingsboard_app/utils/services/endpoint/endpoint_service.dart';
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
 import 'package:thingsboard_app/utils/services/wl_provider.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 import '../../../../helpers/fake_wl.dart';
@@ -175,4 +177,73 @@ void main() {
     final screen = tester.getRect(find.byType(Scaffold));
     expect(tester.getRect(logIn).bottom, lessThanOrEqualTo(screen.bottom));
   });
+
+  // An open iPhone Duo (1314 x 924 pt): the form stays phone-wide in the
+  // middle instead of running across both halves.
+  testWidgets('on a wide screen the form is centred and phone-wide', (
+    tester,
+  ) async {
+    answers.add(Completer()..complete(loginInfo(['GitHub'])));
+    await pumpLogin(tester, screen: const Size(1314, 924) * 2.625);
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    for (final finder in [
+      find.byType(TbTextField).first,
+      find.widgetWithText(ElevatedButton, 'Log In'),
+    ]) {
+      final rect = tester.getRect(finder);
+      expect(rect.width, lessThanOrEqualTo(formMaxWidth));
+      expect((rect.center.dx - 1314 / 2).abs(), lessThan(1));
+    }
+  });
+
+  // An iPhone SE at iOS's largest accessibility text size, on a server whose
+  // only sign-in button is the QR code.
+  testWidgets('the region link and Scan QR code wrap at the largest text', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 3.12;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    answers.add(Completer()..complete(loginInfo([])));
+    await pumpLogin(tester, screen: const Size(375, 667) * 2.625);
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    final scanQr = find.byType(OAuthButton);
+    await tester.ensureVisible(scanQr);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(scanQr).right, lessThanOrEqualTo(375));
+  });
+
+  // 1.5x: the link goes to its own line without filling it; 3.12x: iOS's
+  // largest size on an iPhone SE.
+  for (final scale in [1.5, 3.12]) {
+    testWidgets('the New User link wraps, centred, at ${scale}x text', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final s = lookupS(const Locale('en'));
+      answers.add(
+        Completer()..complete(
+          loginInfo([]).rebuild(
+            (b) => b.selfRegistrationParams = SignUpSelfRegistrationParams(
+              (p) => p..title = '',
+            ).toBuilder(),
+          ),
+        ),
+      );
+      await pumpLogin(tester, screen: const Size(375, 667) * 2.625);
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final createAccount = find.text(s.createAccount);
+      await tester.ensureVisible(createAccount);
+      await tester.pumpAndSettle();
+      final rect = tester.getRect(createAccount);
+      expect(rect.right, lessThanOrEqualTo(375));
+      expect((rect.center.dx - 375 / 2).abs(), lessThan(1));
+    });
+  }
 }

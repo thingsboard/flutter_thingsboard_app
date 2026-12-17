@@ -91,8 +91,12 @@ class _SignUpAgreementPageState extends State<SignUpAgreementPage> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 36),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // One row while both buttons fit, else Accept above Cancel.
+              child: OverflowBar(
+                alignment: MainAxisAlignment.spaceBetween,
+                overflowAlignment: OverflowBarAlignment.center,
+                overflowDirection: VerticalDirection.up,
+                overflowSpacing: 4,
                 children: [
                   TextButton(
                     onPressed: () =>

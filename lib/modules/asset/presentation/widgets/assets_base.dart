@@ -13,6 +13,7 @@ import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/new_client_page_data.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/ui/content_direction.dart';
+import 'package:thingsboard_app/widgets/title_date_row.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 mixin AssetsBase on EntitiesBase<Asset, PageLink> {
@@ -82,38 +83,35 @@ mixin AssetsBase on EntitiesBase<Asset, PageLink> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Flexible(
-                            child: Text(
-                              name,
-                              textDirection: contentDirection(context, name),
-                              textAlign: layoutStart(context),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Color(0xFF282828),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                height: 20 / 14,
-                              ),
+                      TitleDateRow(
+                        spacing: 0,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        title: Text(
+                          name,
+                          textDirection: contentDirection(context, name),
+                          textAlign: layoutStart(context),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Color(0xFF282828),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            height: 20 / 14,
+                          ),
+                        ),
+                        date: Text(
+                          entityDateFormat.format(
+                            DateTime.fromMillisecondsSinceEpoch(
+                              asset.createdTime!,
                             ),
                           ),
-                          Text(
-                            entityDateFormat.format(
-                              DateTime.fromMillisecondsSinceEpoch(
-                                asset.createdTime!,
-                              ),
-                            ),
-                            style: const TextStyle(
-                              color: Color(0xFFAFAFAF),
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal,
-                              height: 16 / 12,
-                            ),
+                          style: const TextStyle(
+                            color: Color(0xFFAFAFAF),
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                            height: 16 / 12,
                           ),
-                        ],
+                        ),
                       ),
                       if (label.isNotEmpty)
                         Padding(
