@@ -3,6 +3,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -58,19 +60,7 @@ class AlarmActivityWidget extends HookConsumerWidget {
               builder: (_, state) {
                 if (state is AlarmActivityLoadedState &&
                     state.hasSomeActivity) {
-                  return Container(
-                    height: 192,
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: .03),
-                      border: Border(
-                        top: BorderSide(
-                          color: Colors.black.withValues(alpha: .12),
-                        ),
-                        bottom: BorderSide(
-                          color: Colors.black.withValues(alpha: .12),
-                        ),
-                      ),
-                    ),
+                  return AlarmActivityListBox(
                     child:
                         PaginationListWidget<
                           AlarmCommentsQuery,
@@ -141,6 +131,36 @@ class AlarmActivityWidget extends HookConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The box of the comments list: 192 high, but at most a third of the screen
+/// height.
+class AlarmActivityListBox extends StatelessWidget {
+  const AlarmActivityListBox({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    // The list scrolls inside the page; a short landscape viewport needs
+    // room outside it to scroll the page to the comment field.
+    return Container(
+      height: min(192, MediaQuery.sizeOf(context).height / 3),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: .03),
+        border: Border(
+          top: BorderSide(color: Colors.black.withValues(alpha: .12)),
+          bottom: BorderSide(color: Colors.black.withValues(alpha: .12)),
+        ),
+      ),
+      // The page keeps the bottom inset for its buttons; the list sits mid-page.
+      child: MediaQuery.removePadding(
+        context: context,
+        removeBottom: true,
+        child: child,
       ),
     );
   }

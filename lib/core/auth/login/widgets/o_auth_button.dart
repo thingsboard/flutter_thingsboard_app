@@ -39,11 +39,13 @@ class OAuthButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           logo,
-          Text(
-            title,
-            style: TbTextStyles.bodyLarge.copyWith(
-              color: Theme.of(context).textTheme.bodyLarge?.color,
-              height: 1,
+          Flexible(
+            child: Text(
+              title,
+              style: TbTextStyles.bodyLarge.copyWith(
+                color: Theme.of(context).textTheme.bodyLarge?.color,
+                height: 1,
+              ),
             ),
           ),
         ],

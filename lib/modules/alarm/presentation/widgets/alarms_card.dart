@@ -13,6 +13,7 @@ import 'package:thingsboard_app/modules/alarm/presentation/widgets/alarms_base.d
 import 'package:thingsboard_app/utils/services/custom_translation/i_custom_translation_service.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
 import 'package:thingsboard_app/utils/ui/content_direction.dart';
+import 'package:thingsboard_app/widgets/title_date_row.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 class AlarmCard extends StatefulWidget {
@@ -56,37 +57,31 @@ class _AlarmCardState extends State<AlarmCard> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Flexible(
-                                  fit: FlexFit.tight,
-                                  child: Text(
-                                    customTranslationService.translate(
-                                      widget.alarm.type,
-                                    ),
-                                    textDirection: contentDirection(
-                                      context,
-                                      widget.alarm.type,
-                                    ),
-                                    textAlign: layoutStart(context),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TbTextStyles.labelLarge,
+                            TitleDateRow(
+                              spacing: 5,
+                              title: Text(
+                                customTranslationService.translate(
+                                  widget.alarm.type,
+                                ),
+                                textDirection: contentDirection(
+                                  context,
+                                  widget.alarm.type,
+                                ),
+                                textAlign: layoutStart(context),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TbTextStyles.labelLarge,
+                              ),
+                              date: Text(
+                                entityDateFormat.format(
+                                  DateTime.fromMillisecondsSinceEpoch(
+                                    widget.alarm.createdTime!,
                                   ),
                                 ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  entityDateFormat.format(
-                                    DateTime.fromMillisecondsSinceEpoch(
-                                      widget.alarm.createdTime!,
-                                    ),
-                                  ),
-                                  style: TbTextStyles.bodyMedium.copyWith(
-                                    color: Colors.black.withValues(alpha: .54),
-                                  ),
+                                style: TbTextStyles.bodyMedium.copyWith(
+                                  color: Colors.black.withValues(alpha: .54),
                                 ),
-                              ],
+                              ),
                             ),
                             const SizedBox(height: 4),
                             Row(

@@ -14,6 +14,7 @@ import 'package:thingsboard_app/core/auth/login/provider/oauth_provider.dart';
 import 'package:thingsboard_app/core/auth/reset_password/reset_password_request_page.dart';
 import 'package:thingsboard_app/core/auth/signup/email_verification_page.dart';
 import 'package:thingsboard_app/core/auth/signup/email_verified_page.dart';
+import 'package:thingsboard_app/core/auth/signup/signup_agreement_page.dart';
 import 'package:thingsboard_app/core/auth/signup/signup_page.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -21,6 +22,7 @@ import 'package:thingsboard_app/modules/main/presentation/providers/navigation_p
 import 'package:thingsboard_app/utils/services/device_info/i_device_info_service.dart';
 import 'package:thingsboard_app/utils/services/loading_service/i_loading_service.dart';
 import 'package:thingsboard_app/utils/services/wl_provider.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_app/widgets/tb_progress_indicator.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
@@ -30,6 +32,9 @@ import '../../helpers/fake_wl.dart';
 import '../../helpers/test_dependencies.dart';
 
 class MockSignUpApi extends Mock implements SignUpControllerApi {}
+
+class MockSelfRegistrationApi extends Mock
+    implements SelfRegistrationControllerApi {}
 
 final s = lookupS(const Locale('en'));
 
@@ -105,6 +110,26 @@ void main() {
         platform: any(named: 'platform'),
       ),
     ).thenAnswer((_) async => Response(requestOptions: RequestOptions()));
+
+    final selfRegistrationApi = MockSelfRegistrationApi();
+    when(client.getSelfRegistrationControllerApi)
+        .thenReturn(selfRegistrationApi);
+    final policy = Response(
+      requestOptions: RequestOptions(),
+      data: '<p>Policy text.</p>',
+    );
+    when(
+      () => selfRegistrationApi.getPrivacyPolicy(
+        pkgName: any(named: 'pkgName'),
+        platform: any(named: 'platform'),
+      ),
+    ).thenAnswer((_) async => policy);
+    when(
+      () => selfRegistrationApi.getTermsOfUse(
+        pkgName: any(named: 'pkgName'),
+        platform: any(named: 'platform'),
+      ),
+    ).thenAnswer((_) async => policy);
   });
 
   for (final orientation in Orientation.values) {
@@ -198,5 +223,156 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expectAboveKeyboard(tester, email);
+  });
+
+  testWidgets(
+    'the focused password reset field keeps its label below the app bar on '
+    'a small landscape phone',
+    (tester) async {
+      // A 360 x 640 dp Android phone held sideways: the status bar on top,
+      // the navigation buttons on the right.
+      const padding = FakeViewPadding(top: 24 * 2, right: 48 * 2);
+      tester.view
+        ..devicePixelRatio = 2
+        ..physicalSize = const Size(640 * 2, 360 * 2)
+        ..padding = padding
+        ..viewPadding = padding;
+      addTearDown(tester.view.reset);
+      await _pump(tester, const ResetPasswordRequestPage());
+
+      await openKeyboard(tester, find.byType(EditableText), height: 200);
+
+      expect(tester.takeException(), isNull);
+      final appBar = tester.getRect(find.byType(AppBar));
+      final label = tester.getRect(find.text('${s.email}*'));
+      expect(label.top, greaterThanOrEqualTo(appBar.bottom));
+      expectAboveKeyboard(tester, find.byType(EditableText));
+    },
+  );
+
+  testWidgets(
+    'the focused password reset field keeps its text line visible when the '
+    'keyboard leaves less room than the field with its label needs',
+    (tester) async {
+      // The same phone with a full-height landscape keyboard: about 41 dp are
+      // left between the app bar and the keyboard.
+      const padding = FakeViewPadding(top: 24 * 2, right: 48 * 2);
+      tester.view
+        ..devicePixelRatio = 2
+        ..physicalSize = const Size(640 * 2, 360 * 2)
+        ..padding = padding
+        ..viewPadding = padding;
+      addTearDown(tester.view.reset);
+      await _pump(tester, const ResetPasswordRequestPage());
+
+      await openKeyboard(tester, find.byType(EditableText), height: 239);
+
+      expect(tester.takeException(), isNull);
+      expectAboveKeyboard(tester, find.byType(EditableText));
+    },
+  );
+
+  testWidgets('the reCAPTCHA link covers only its label, the rest of the row '
+      'is the checkbox', (tester) async {
+    await _pump(tester, const SignUpPage());
+    final label = find.text(s.imNotARobot);
+    await tester.ensureVisible(label);
+    await tester.pumpAndSettle();
+
+    final link = find.ancestor(of: label, matching: find.byType(InkWell)).first;
+    final row = find.ancestor(of: label, matching: find.byType(ListTile));
+    expect(tester.getSize(link).width, lessThan(tester.getSize(row).width / 2));
+  });
+
+  group('on a wide screen the form is centred and phone-wide', () {
+    void useOpenFoldable(WidgetTester tester) {
+      // An open iPhone Duo.
+      tester.view
+        ..devicePixelRatio = 3
+        ..physicalSize = const Size(1314 * 3, 924 * 3);
+      addTearDown(tester.view.reset);
+    }
+
+    void expectCentredAndPhoneWide(WidgetTester tester, Finder finder) {
+      final rect = tester.getRect(finder);
+      expect(rect.width, lessThanOrEqualTo(formMaxWidth));
+      expect((rect.center.dx - 1314 / 2).abs(), lessThan(1));
+    }
+
+    testWidgets('password reset request', (tester) async {
+      useOpenFoldable(tester);
+      await _pump(tester, const ResetPasswordRequestPage());
+
+      expect(tester.takeException(), isNull);
+      expectCentredAndPhoneWide(tester, find.byType(TextField));
+      expectCentredAndPhoneWide(tester, _button(s.requestPasswordReset));
+    });
+
+    testWidgets('sign up', (tester) async {
+      useOpenFoldable(tester);
+      await _pump(tester, const SignUpPage());
+
+      expect(tester.takeException(), isNull);
+      expectCentredAndPhoneWide(tester, find.byType(TextField).first);
+      expectCentredAndPhoneWide(tester, _button(s.signUp));
+    });
+  });
+
+  group('at the largest text size on an iPhone SE', () {
+    setUp(() {
+      final binding = TestWidgetsFlutterBinding.instance;
+      binding.platformDispatcher.textScaleFactorTestValue = 3.1;
+      binding.platformDispatcher.views.first
+        ..devicePixelRatio = 2
+        ..physicalSize = const Size(375, 667) * 2;
+    });
+    tearDown(() {
+      final binding = TestWidgetsFlutterBinding.instance;
+      binding.platformDispatcher.clearTextScaleFactorTestValue();
+      binding.platformDispatcher.views.first.reset();
+    });
+
+    void expectOnScreen(WidgetTester tester, String text) {
+      final rect = tester.getRect(find.text(text));
+      expect(rect.left, greaterThanOrEqualTo(0), reason: text);
+      expect(rect.right, lessThanOrEqualTo(375), reason: text);
+    }
+
+    testWidgets('the sign up links wrap', (tester) async {
+      await _pump(tester, const SignUpPage());
+
+      expect(tester.takeException(), isNull);
+      for (final text in [
+        s.alreadyHaveAnAccount,
+        s.signIn,
+        s.imNotARobot,
+        s.privacyPolicy,
+        s.termsOfUse,
+      ]) {
+        expectOnScreen(tester, text);
+      }
+    });
+
+    for (final (name, page) in [
+      (
+        'privacy policy',
+        const SignUpAgreementPage(agreement: SignUpAgreement.privacyPolicy),
+      ),
+      (
+        'terms of use',
+        const SignUpAgreementPage(agreement: SignUpAgreement.termsOfUse),
+      ),
+    ]) {
+      testWidgets('the $name buttons stack, Accept on top', (tester) async {
+        await _pump(tester, page);
+
+        expect(tester.takeException(), isNull);
+        final accept = tester.getRect(_button(s.accept));
+        final cancel = tester.getRect(_button(s.cancel));
+        expect(accept.right, lessThanOrEqualTo(375));
+        expect(cancel.right, lessThanOrEqualTo(375));
+        expect(accept.bottom, lessThanOrEqualTo(cancel.top));
+      });
+    }
   });
 }

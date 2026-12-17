@@ -50,9 +50,7 @@ class PaginationGridWidget<T, B> extends StatelessWidget {
                       childAspectRatio: gridChildAspectRatio ?? 156 / 150,
                       crossAxisSpacing: 16,
                       mainAxisSpacing: 16,
-                      crossAxisCount: Orientation.portrait == orientation
-                          ? (isMobile(context) ? 2 : 4)
-                          : (isMobile(context) ? 4 : 5),
+                      crossAxisCount: gridColumnCount(context, orientation),
                     ),
               ),
             ),
@@ -61,13 +59,20 @@ class PaginationGridWidget<T, B> extends StatelessWidget {
       ),
     );
   }
+}
 
-  bool isMobile(BuildContext context) {
-    // The equivalent of the "smallestWidth" qualifier on Android.
-    final shortestSide = MediaQuery.of(context).size.shortestSide;
-
-    // Determine if we should use mobile layout or not, 600 here is
-    // a common breakpoint for a typical 7-inch tablet.
-    return shortestSide < 600;
-  }
+/// Grid columns for entity cards: 2 or 4 in portrait, 4 or 5 in landscape
+/// (phone or tablet), fewer when large text needs wider cards.
+int gridColumnCount(BuildContext context, Orientation orientation) {
+  // The equivalent of the "smallestWidth" qualifier on Android; 600 is
+  // a common breakpoint for a typical 7-inch tablet.
+  final isMobile = MediaQuery.sizeOf(context).shortestSide < 600;
+  final count = Orientation.portrait == orientation
+      ? (isMobile ? 2 : 4)
+      : (isMobile ? 4 : 5);
+  // The scale is measured at body text size: Android scales large sizes much
+  // less.
+  final minCardWidth = 100 * MediaQuery.textScalerOf(context).scale(14) / 14;
+  final fit = (MediaQuery.sizeOf(context).width / minCardWidth).floor();
+  return fit.clamp(1, count);
 }

@@ -12,6 +12,8 @@ import 'package:thingsboard_app/core/entity/contact_info.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/core/entity/entities_grid.dart';
 import 'package:thingsboard_app/core/entity/entities_list.dart';
+import 'package:thingsboard_app/core/entity/entity_grid_card.dart';
+import 'package:thingsboard_app/core/entity/entity_list_card.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/customer/presentation/widgets/customers_list.dart';
@@ -191,5 +193,65 @@ void main() {
 
       expect(find.text('Thermostat'), findsOneWidget);
     });
+
+    testWidgets(
+      '${variant.$1}: in landscape the cards keep clear of the display cutout',
+      (tester) async {
+        final ratio = tester.view.devicePixelRatio;
+        tester.view.padding = FakeViewPadding(
+          left: 59 * ratio,
+          right: 59 * ratio,
+        );
+        addTearDown(tester.view.resetPadding);
+        await pump(tester, variant.$2(Server()..online = true));
+
+        final width = tester.view.physicalSize.width / ratio;
+        final cards = find.byWidgetPredicate(
+          (widget) => widget is EntityListCard || widget is EntityGridCard,
+        );
+        expect(cards, findsNWidgets(2));
+        for (final card in cards.evaluate()) {
+          final rect = tester.getRect(find.byWidget(card.widget));
+          expect(rect.left, greaterThanOrEqualTo(59 + 16));
+          expect(rect.right, lessThanOrEqualTo(width - 59 - 16));
+        }
+      },
+    );
+
+    testWidgets(
+      '${variant.$1}: the end of the list clears the home indicator',
+      (tester) async {
+        final ratio = tester.view.devicePixelRatio;
+        tester.view.padding = FakeViewPadding(bottom: 34 * ratio);
+        addTearDown(tester.view.resetPadding);
+        await pump(tester, variant.$2(Server()..online = true));
+
+        final items = tester
+            .widgetList<SliverPadding>(find.byType(SliverPadding))
+            .last;
+        expect(
+          items.padding.resolve(TextDirection.ltr).bottom,
+          greaterThanOrEqualTo(34 + 16),
+        );
+      },
+    );
   }
+
+  testWidgets('grid: at the largest text size the cards take one column', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 3.1;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    tester.view.physicalSize =
+        const Size(375, 667) * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    await pump(tester, TestGrid(Server()..online = true));
+
+    final cards = find.byWidgetPredicate((w) => w is EntityGridCard);
+    expect(cards, findsNWidgets(2));
+    expect(
+      tester.getRect(cards.at(1)).top,
+      greaterThanOrEqualTo(tester.getRect(cards.at(0)).bottom),
+    );
+  });
 }

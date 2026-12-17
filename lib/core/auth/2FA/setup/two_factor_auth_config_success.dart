@@ -46,6 +46,7 @@ class TwoFactorAuthConfigSuccess extends ConsumerWidget {
         children: [
           SafeArea(
             child: FillScrollView(
+              maxContentWidth: formMaxWidth,
               child: Column(
                 children: [
                   Expanded(

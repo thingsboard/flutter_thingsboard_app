@@ -38,10 +38,12 @@ class AlarmFilterWidget extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  filterTitle,
-                  style: TbTextStyles.labelLarge.copyWith(
-                    color: Colors.black.withValues(alpha: 0.76),
+                Flexible(
+                  child: Text(
+                    filterTitle,
+                    style: TbTextStyles.labelLarge.copyWith(
+                      color: Colors.black.withValues(alpha: 0.76),
+                    ),
                   ),
                 ),
                 Visibility(

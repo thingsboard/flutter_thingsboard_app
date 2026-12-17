@@ -10,6 +10,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/core/entity/entity_grid_card.dart';
+import 'package:thingsboard_app/utils/ui/pagination_widgets/pagination_grid_widget.dart';
 
 mixin EntitiesGridStateBase on ConsumerStatefulWidget {
   @override
@@ -23,12 +24,17 @@ class _EntitiesGridState<T, P> extends BaseEntitiesState<T, P> {
   Widget pagedViewBuilder(BuildContext context) {
     final heading = widget.buildHeading(context);
     final gridChildAspectRatio = widget.gridChildAspectRatio() ?? 156 / 150;
+    // Clear the display cutout at the sides in landscape and the home
+    // indicator or navigation bar after the last item.
+    final insets = MediaQuery.paddingOf(context).copyWith(top: 0);
 
     final slivers = <Widget>[];
     if (heading != null) {
       slivers.add(
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          padding:
+              const EdgeInsets.fromLTRB(16, 16, 16, 0) +
+              insets.copyWith(bottom: 0),
           sliver: SliverToBoxAdapter(child: heading),
         ),
       );
@@ -38,7 +44,7 @@ class _EntitiesGridState<T, P> extends BaseEntitiesState<T, P> {
       slivers: [
         ...slivers,
         SliverPadding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16) + insets,
           sliver: PagingListener(
             controller: pagingController,
             builder: (context, state, fetchNextPage) => PagedSliverGrid(
@@ -51,10 +57,10 @@ class _EntitiesGridState<T, P> extends BaseEntitiesState<T, P> {
                 childAspectRatio: gridChildAspectRatio,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
-                crossAxisCount:
-                    Orientation.portrait == MediaQuery.of(context).orientation
-                    ? (isMobile(context) ? 2 : 4)
-                    : (isMobile(context) ? 4 : 5),
+                crossAxisCount: gridColumnCount(
+                  context,
+                  MediaQuery.orientationOf(context),
+                ),
               ),
               builderDelegate: PagedChildBuilderDelegate<T>(
                 itemBuilder: (context, item, index) => EntityGridCard<T>(
@@ -77,14 +83,5 @@ class _EntitiesGridState<T, P> extends BaseEntitiesState<T, P> {
         ),
       ],
     );
-  }
-
-  bool isMobile(BuildContext context) {
-    // The equivalent of the "smallestWidth" qualifier on Android.
-    final shortestSide = MediaQuery.of(context).size.shortestSide;
-
-    // Determine if we should use mobile layout or not, 600 here is
-    // a common breakpoint for a typical 7-inch tablet.
-    return shortestSide < 600;
   }
 }

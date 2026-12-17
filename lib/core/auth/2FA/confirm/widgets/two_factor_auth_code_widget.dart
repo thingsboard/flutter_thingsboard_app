@@ -17,6 +17,7 @@ import 'package:thingsboard_app/core/auth/2FA/confirm/providers/2fa_confirm_prov
 import 'package:thingsboard_app/core/auth/2FA/two_fa_providers_helper.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/text_field.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
@@ -87,6 +88,7 @@ class EnterACodeWidget extends HookConsumerWidget {
     return ReactiveForm(
       formGroup: form,
       child: PinnedFooterScrollView(
+        maxContentWidth: formMaxWidth,
         footer: SizedBox(
           width: double.infinity,
           child: OutlinedButton(

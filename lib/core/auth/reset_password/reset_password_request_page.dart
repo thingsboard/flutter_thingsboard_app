@@ -42,6 +42,7 @@ class ResetPasswordRequestPage extends HookConsumerWidget {
           SafeArea(
             child: FillScrollView(
               padding: const EdgeInsets.all(24),
+              maxContentWidth: formMaxWidth,
               child: ReactiveForm(
                 formGroup: form,
                 child: Column(
