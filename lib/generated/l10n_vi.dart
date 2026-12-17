@@ -1680,22 +1680,6 @@ class SVi extends S {
   String get auditLogTypes => 'Các loại nhật ký kiểm tra';
 
   @override
-  String get starred => 'Gắn sao';
-
-  @override
-  String get addToStarred => 'Gắn sao';
-
-  @override
-  String get removeFromStarred => 'Bỏ gắn sao';
-
-  @override
-  String get noStarredDashboards => 'Không có bảng điều khiển gắn sao';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Nhấn vào ngôi sao trên bảng điều khiển để giữ nó ở đây.';
-
-  @override
   String get fullScreen => 'Toàn màn hình';
 
   @override

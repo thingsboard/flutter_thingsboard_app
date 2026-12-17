@@ -582,11 +582,6 @@
   "filterByProfile": "按配置文件筛选",
   "allProfiles": "所有配置文件",
   "auditLogTypes": "审计日志类型",
-  "starred": "已加星标",
-  "addToStarred": "加星标",
-  "removeFromStarred": "取消星标",
-  "noStarredDashboards": "没有加星标的仪表板",
-  "noStarredDashboardsText": "点按仪表板上的星标即可将其保留在这里。",
   "fullScreen": "全屏",
   "exitFullScreen": "退出全屏"
 }

@@ -1696,22 +1696,6 @@ class SDe extends S {
   String get auditLogTypes => 'Audit-Protokoll-Typen';
 
   @override
-  String get starred => 'Mit Stern';
-
-  @override
-  String get addToStarred => 'Mit Stern markieren';
-
-  @override
-  String get removeFromStarred => 'Stern entfernen';
-
-  @override
-  String get noStarredDashboards => 'Keine Dashboards mit Stern';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Tippen Sie auf den Stern eines Dashboards, um es hier zu behalten.';
-
-  @override
   String get fullScreen => 'Vollbild';
 
   @override

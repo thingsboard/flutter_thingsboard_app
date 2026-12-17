@@ -593,11 +593,6 @@
   "filterByProfile": "Filter by profile",
   "allProfiles": "All profiles",
   "auditLogTypes": "Audit log types",
-  "starred": "Starred",
-  "addToStarred": "Add to starred",
-  "removeFromStarred": "Remove from starred",
-  "noStarredDashboards": "No starred dashboards",
-  "noStarredDashboardsText": "Tap the star on a dashboard to keep it here.",
   "fullScreen": "Full screen",
   "exitFullScreen": "Exit full screen"
 }

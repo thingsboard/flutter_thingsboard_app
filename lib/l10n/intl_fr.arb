@@ -582,11 +582,6 @@
   "filterByProfile": "Filtrer par profil",
   "allProfiles": "Tous les profils",
   "auditLogTypes": "Types de journal d’audit",
-  "starred": "Favoris",
-  "addToStarred": "Ajouter aux favoris",
-  "removeFromStarred": "Retirer des favoris",
-  "noStarredDashboards": "Aucun tableau de bord favori",
-  "noStarredDashboardsText": "Touchez l'étoile d'un tableau de bord pour le garder ici.",
   "fullScreen": "Plein écran",
   "exitFullScreen": "Quitter le plein écran"
 }

@@ -582,11 +582,6 @@
   "filterByProfile": "Filtra per perfil",
   "allProfiles": "Tots els perfils",
   "auditLogTypes": "Tipus de registre d'auditoria",
-  "starred": "Destacats",
-  "addToStarred": "Afegeix als destacats",
-  "removeFromStarred": "Treu dels destacats",
-  "noStarredDashboards": "No hi ha taulers destacats",
-  "noStarredDashboardsText": "Toca l'estrella d'un tauler per tenir-lo aquí.",
   "fullScreen": "Pantalla completa",
   "exitFullScreen": "Surt de la pantalla completa"
 }

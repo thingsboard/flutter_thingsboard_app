@@ -582,11 +582,6 @@
   "filterByProfile": "Filtra per profilo",
   "allProfiles": "Tutti i profili",
   "auditLogTypes": "Tipi di log di audit",
-  "starred": "Preferiti",
-  "addToStarred": "Aggiungi ai preferiti",
-  "removeFromStarred": "Rimuovi dai preferiti",
-  "noStarredDashboards": "Nessuna dashboard preferita",
-  "noStarredDashboardsText": "Tocca la stella di una dashboard per tenerla qui.",
   "fullScreen": "Schermo intero",
   "exitFullScreen": "Esci da schermo intero"
 }

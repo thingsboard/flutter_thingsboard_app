@@ -1699,22 +1699,6 @@ class SEs extends S {
   String get auditLogTypes => 'Tipos de registro de auditoría';
 
   @override
-  String get starred => 'Destacados';
-
-  @override
-  String get addToStarred => 'Añadir a destacados';
-
-  @override
-  String get removeFromStarred => 'Quitar de destacados';
-
-  @override
-  String get noStarredDashboards => 'No hay paneles destacados';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Toca la estrella de un panel para tenerlo aquí.';
-
-  @override
   String get fullScreen => 'Pantalla completa';
 
   @override

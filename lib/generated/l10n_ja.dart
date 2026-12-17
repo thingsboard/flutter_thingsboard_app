@@ -1645,21 +1645,6 @@ class SJa extends S {
   String get auditLogTypes => '監査ログタイプ';
 
   @override
-  String get starred => 'スター付き';
-
-  @override
-  String get addToStarred => 'スターを付ける';
-
-  @override
-  String get removeFromStarred => 'スターを外す';
-
-  @override
-  String get noStarredDashboards => 'スター付きのダッシュボードはありません';
-
-  @override
-  String get noStarredDashboardsText => 'ダッシュボードのスターをタップすると、ここに表示されます。';
-
-  @override
   String get fullScreen => '全画面表示';
 
   @override

@@ -1702,22 +1702,6 @@ class SCs extends S {
   String get auditLogTypes => 'Typy auditních záznamů';
 
   @override
-  String get starred => 'S hvězdičkou';
-
-  @override
-  String get addToStarred => 'Přidat hvězdičku';
-
-  @override
-  String get removeFromStarred => 'Odebrat hvězdičku';
-
-  @override
-  String get noStarredDashboards => 'Žádné řídicí panely s hvězdičkou';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Klepnutím na hvězdičku u řídicího panelu jej uložíte sem.';
-
-  @override
   String get fullScreen => 'Celá obrazovka';
 
   @override

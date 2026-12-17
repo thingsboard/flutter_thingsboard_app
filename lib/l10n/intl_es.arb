@@ -582,11 +582,6 @@
   "filterByProfile": "Filtrar por perfil",
   "allProfiles": "Todos los perfiles",
   "auditLogTypes": "Tipos de registro de auditoría",
-  "starred": "Destacados",
-  "addToStarred": "Añadir a destacados",
-  "removeFromStarred": "Quitar de destacados",
-  "noStarredDashboards": "No hay paneles destacados",
-  "noStarredDashboardsText": "Toca la estrella de un panel para tenerlo aquí.",
   "fullScreen": "Pantalla completa",
   "exitFullScreen": "Salir de pantalla completa"
 }

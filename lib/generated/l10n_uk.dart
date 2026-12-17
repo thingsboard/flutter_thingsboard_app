@@ -1703,22 +1703,6 @@ class SUk extends S {
   String get auditLogTypes => 'Типи журналу аудиту';
 
   @override
-  String get starred => 'З зірочкою';
-
-  @override
-  String get addToStarred => 'Позначити зірочкою';
-
-  @override
-  String get removeFromStarred => 'Зняти зірочку';
-
-  @override
-  String get noStarredDashboards => 'Немає дашбордів із зірочкою';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Торкніться зірочки на дашборді, щоб він був тут.';
-
-  @override
   String get fullScreen => 'На весь екран';
 
   @override

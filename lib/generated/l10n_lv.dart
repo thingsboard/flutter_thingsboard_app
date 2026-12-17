@@ -1686,22 +1686,6 @@ class SLv extends S {
   String get auditLogTypes => 'Audita žurnāla veidi';
 
   @override
-  String get starred => 'Ar zvaigznīti';
-
-  @override
-  String get addToStarred => 'Atzīmēt ar zvaigznīti';
-
-  @override
-  String get removeFromStarred => 'Noņemt zvaigznīti';
-
-  @override
-  String get noStarredDashboards => 'Nav informācijas paneļu ar zvaigznīti';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Pieskarieties informācijas paneļa zvaigznītei, lai to paturētu šeit.';
-
-  @override
   String get fullScreen => 'Pilnekrāna režīms';
 
   @override

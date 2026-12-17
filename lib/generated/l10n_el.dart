@@ -1706,22 +1706,6 @@ class SEl extends S {
   String get auditLogTypes => 'Τύποι καταγραφής ελέγχου';
 
   @override
-  String get starred => 'Με αστέρι';
-
-  @override
-  String get addToStarred => 'Προσθήκη αστεριού';
-
-  @override
-  String get removeFromStarred => 'Αφαίρεση αστεριού';
-
-  @override
-  String get noStarredDashboards => 'Δεν υπάρχουν πίνακες ελέγχου με αστέρι';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Πατήστε το αστέρι σε έναν πίνακα ελέγχου για να τον κρατήσετε εδώ.';
-
-  @override
   String get fullScreen => 'Πλήρης οθόνη';
 
   @override

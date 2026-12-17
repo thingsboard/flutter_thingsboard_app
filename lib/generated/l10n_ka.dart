@@ -1696,22 +1696,6 @@ class SKa extends S {
   String get auditLogTypes => 'აუდიტის ჟურნალის ტიპები';
 
   @override
-  String get starred => 'ვარსკვლავიანი';
-
-  @override
-  String get addToStarred => 'ვარსკვლავის დამატება';
-
-  @override
-  String get removeFromStarred => 'ვარსკვლავის მოხსნა';
-
-  @override
-  String get noStarredDashboards => 'ვარსკვლავიანი დაფები არ არის';
-
-  @override
-  String get noStarredDashboardsText =>
-      'შეეხეთ დაფის ვარსკვლავს, რომ აქ შეინახოთ.';
-
-  @override
   String get fullScreen => 'სრული ეკრანი';
 
   @override

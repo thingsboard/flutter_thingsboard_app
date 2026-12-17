@@ -1699,22 +1699,6 @@ class SCa extends S {
   String get auditLogTypes => 'Tipus de registre d\'auditoria';
 
   @override
-  String get starred => 'Destacats';
-
-  @override
-  String get addToStarred => 'Afegeix als destacats';
-
-  @override
-  String get removeFromStarred => 'Treu dels destacats';
-
-  @override
-  String get noStarredDashboards => 'No hi ha taulers destacats';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Toca l\'estrella d\'un tauler per tenir-lo aquí.';
-
-  @override
   String get fullScreen => 'Pantalla completa';
 
   @override

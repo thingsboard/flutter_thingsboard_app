@@ -582,11 +582,6 @@
   "filterByProfile": "Фільтр за профілем",
   "allProfiles": "Усі профілі",
   "auditLogTypes": "Типи журналу аудиту",
-  "starred": "З зірочкою",
-  "addToStarred": "Позначити зірочкою",
-  "removeFromStarred": "Зняти зірочку",
-  "noStarredDashboards": "Немає дашбордів із зірочкою",
-  "noStarredDashboardsText": "Торкніться зірочки на дашборді, щоб він був тут.",
   "fullScreen": "На весь екран",
   "exitFullScreen": "Вийти з повноекранного режиму"
 }

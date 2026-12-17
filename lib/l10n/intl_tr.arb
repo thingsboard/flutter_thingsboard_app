@@ -582,11 +582,6 @@
   "filterByProfile": "Profile göre filtrele",
   "allProfiles": "Tüm profiller",
   "auditLogTypes": "Denetim günlüğü türleri",
-  "starred": "Yıldızlı",
-  "addToStarred": "Yıldız ekle",
-  "removeFromStarred": "Yıldızı kaldır",
-  "noStarredDashboards": "Yıldızlı pano yok",
-  "noStarredDashboardsText": "Bir panoyu burada tutmak için yıldızına dokunun.",
   "fullScreen": "Tam ekran",
   "exitFullScreen": "Tam ekrandan çık"
 }

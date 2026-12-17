@@ -582,11 +582,6 @@
   "filterByProfile": "プロファイルで絞り込む",
   "allProfiles": "すべてのプロファイル",
   "auditLogTypes": "監査ログタイプ",
-  "starred": "スター付き",
-  "addToStarred": "スターを付ける",
-  "removeFromStarred": "スターを外す",
-  "noStarredDashboards": "スター付きのダッシュボードはありません",
-  "noStarredDashboardsText": "ダッシュボードのスターをタップすると、ここに表示されます。",
   "fullScreen": "全画面表示",
   "exitFullScreen": "全画面表示を終了"
 }

@@ -582,11 +582,6 @@
   "filterByProfile": "პროფილით გაფილტვრა",
   "allProfiles": "ყველა პროფილი",
   "auditLogTypes": "აუდიტის ჟურნალის ტიპები",
-  "starred": "ვარსკვლავიანი",
-  "addToStarred": "ვარსკვლავის დამატება",
-  "removeFromStarred": "ვარსკვლავის მოხსნა",
-  "noStarredDashboards": "ვარსკვლავიანი დაფები არ არის",
-  "noStarredDashboardsText": "შეეხეთ დაფის ვარსკვლავს, რომ აქ შეინახოთ.",
   "fullScreen": "სრული ეკრანი",
   "exitFullScreen": "სრული ეკრანიდან გასვლა"
 }

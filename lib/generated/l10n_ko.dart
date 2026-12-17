@@ -1649,21 +1649,6 @@ class SKo extends S {
   String get auditLogTypes => '감사 로그 유형';
 
   @override
-  String get starred => '별표';
-
-  @override
-  String get addToStarred => '별표 추가';
-
-  @override
-  String get removeFromStarred => '별표 제거';
-
-  @override
-  String get noStarredDashboards => '별표한 대시보드가 없습니다';
-
-  @override
-  String get noStarredDashboardsText => '대시보드의 별표를 탭하면 여기에 표시됩니다.';
-
-  @override
   String get fullScreen => '전체 화면';
 
   @override

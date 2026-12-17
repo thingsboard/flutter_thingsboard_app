@@ -1687,22 +1687,6 @@ class SHi extends S {
   String get auditLogTypes => 'ऑडिट लॉग प्रकार';
 
   @override
-  String get starred => 'तारांकित';
-
-  @override
-  String get addToStarred => 'तारांकित में जोड़ें';
-
-  @override
-  String get removeFromStarred => 'तारांकित से हटाएँ';
-
-  @override
-  String get noStarredDashboards => 'कोई तारांकित डैशबोर्ड नहीं';
-
-  @override
-  String get noStarredDashboardsText =>
-      'किसी डैशबोर्ड को यहाँ रखने के लिए उसके तारे पर टैप करें।';
-
-  @override
   String get fullScreen => 'पूर्ण स्क्रीन';
 
   @override

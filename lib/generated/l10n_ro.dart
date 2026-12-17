@@ -1704,22 +1704,6 @@ class SRo extends S {
   String get auditLogTypes => 'Tipuri de jurnal de audit';
 
   @override
-  String get starred => 'Cu stea';
-
-  @override
-  String get addToStarred => 'Marchează cu stea';
-
-  @override
-  String get removeFromStarred => 'Elimină steaua';
-
-  @override
-  String get noStarredDashboards => 'Niciun tablou de bord cu stea';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Atinge steaua unui tablou de bord pentru a-l păstra aici.';
-
-  @override
   String get fullScreen => 'Ecran complet';
 
   @override

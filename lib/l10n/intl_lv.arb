@@ -582,11 +582,6 @@
   "filterByProfile": "Filtrēt pēc profila",
   "allProfiles": "Visi profili",
   "auditLogTypes": "Audita žurnāla veidi",
-  "starred": "Ar zvaigznīti",
-  "addToStarred": "Atzīmēt ar zvaigznīti",
-  "removeFromStarred": "Noņemt zvaigznīti",
-  "noStarredDashboards": "Nav informācijas paneļu ar zvaigznīti",
-  "noStarredDashboardsText": "Pieskarieties informācijas paneļa zvaigznītei, lai to paturētu šeit.",
   "fullScreen": "Pilnekrāna režīms",
   "exitFullScreen": "Iziet no pilnekrāna režīma"
 }

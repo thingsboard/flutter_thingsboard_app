@@ -1624,21 +1624,6 @@ class SZh extends S {
   String get auditLogTypes => '审计日志类型';
 
   @override
-  String get starred => '已加星标';
-
-  @override
-  String get addToStarred => '加星标';
-
-  @override
-  String get removeFromStarred => '取消星标';
-
-  @override
-  String get noStarredDashboards => '没有加星标的仪表板';
-
-  @override
-  String get noStarredDashboardsText => '点按仪表板上的星标即可将其保留在这里。';
-
-  @override
   String get fullScreen => '全屏';
 
   @override
@@ -3273,21 +3258,6 @@ class SZhTw extends SZh {
 
   @override
   String get auditLogTypes => '稽核記錄類型';
-
-  @override
-  String get starred => '已加星號';
-
-  @override
-  String get addToStarred => '加上星號';
-
-  @override
-  String get removeFromStarred => '移除星號';
-
-  @override
-  String get noStarredDashboards => '沒有加星號的儀表板';
-
-  @override
-  String get noStarredDashboardsText => '點一下儀表板上的星號即可將其保留在這裡。';
 
   @override
   String get fullScreen => '全螢幕';

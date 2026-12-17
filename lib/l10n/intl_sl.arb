@@ -582,11 +582,6 @@
   "filterByProfile": "Filtriraj po profilu",
   "allProfiles": "Vsi profili",
   "auditLogTypes": "Vrste revizijskega dnevnika",
-  "starred": "Z zvezdico",
-  "addToStarred": "Označi z zvezdico",
-  "removeFromStarred": "Odstrani zvezdico",
-  "noStarredDashboards": "Ni nadzornih plošč z zvezdico",
-  "noStarredDashboardsText": "Tapnite zvezdico na nadzorni plošči, da jo obdržite tukaj.",
   "fullScreen": "Celozaslonski način",
   "exitFullScreen": "Zapri celozaslonski način"
 }

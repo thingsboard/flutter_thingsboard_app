@@ -582,11 +582,6 @@
   "filterByProfile": "Filtrovat podle profilu",
   "allProfiles": "Všechny profily",
   "auditLogTypes": "Typy auditních záznamů",
-  "starred": "S hvězdičkou",
-  "addToStarred": "Přidat hvězdičku",
-  "removeFromStarred": "Odebrat hvězdičku",
-  "noStarredDashboards": "Žádné řídicí panely s hvězdičkou",
-  "noStarredDashboardsText": "Klepnutím na hvězdičku u řídicího panelu jej uložíte sem.",
   "fullScreen": "Celá obrazovka",
   "exitFullScreen": "Ukončit celou obrazovku"
 }

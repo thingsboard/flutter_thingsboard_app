@@ -1685,22 +1685,6 @@ class STr extends S {
   String get auditLogTypes => 'Denetim günlüğü türleri';
 
   @override
-  String get starred => 'Yıldızlı';
-
-  @override
-  String get addToStarred => 'Yıldız ekle';
-
-  @override
-  String get removeFromStarred => 'Yıldızı kaldır';
-
-  @override
-  String get noStarredDashboards => 'Yıldızlı pano yok';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Bir panoyu burada tutmak için yıldızına dokunun.';
-
-  @override
   String get fullScreen => 'Tam ekran';
 
   @override

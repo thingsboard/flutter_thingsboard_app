@@ -1689,22 +1689,6 @@ class SNl extends S {
   String get auditLogTypes => 'Auditlogtypen';
 
   @override
-  String get starred => 'Met ster';
-
-  @override
-  String get addToStarred => 'Ster toevoegen';
-
-  @override
-  String get removeFromStarred => 'Ster verwijderen';
-
-  @override
-  String get noStarredDashboards => 'Geen dashboards met ster';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Tik op de ster van een dashboard om het hier te bewaren.';
-
-  @override
   String get fullScreen => 'Volledig scherm';
 
   @override

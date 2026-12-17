@@ -1695,22 +1695,6 @@ class SIt extends S {
   String get auditLogTypes => 'Tipi di log di audit';
 
   @override
-  String get starred => 'Preferiti';
-
-  @override
-  String get addToStarred => 'Aggiungi ai preferiti';
-
-  @override
-  String get removeFromStarred => 'Rimuovi dai preferiti';
-
-  @override
-  String get noStarredDashboards => 'Nessuna dashboard preferita';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Tocca la stella di una dashboard per tenerla qui.';
-
-  @override
   String get fullScreen => 'Schermo intero';
 
   @override

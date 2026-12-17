@@ -1683,22 +1683,6 @@ class SEn extends S {
   String get auditLogTypes => 'Audit log types';
 
   @override
-  String get starred => 'Starred';
-
-  @override
-  String get addToStarred => 'Add to starred';
-
-  @override
-  String get removeFromStarred => 'Remove from starred';
-
-  @override
-  String get noStarredDashboards => 'No starred dashboards';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Tap the star on a dashboard to keep it here.';
-
-  @override
   String get fullScreen => 'Full screen';
 
   @override

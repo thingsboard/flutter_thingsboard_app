@@ -9,15 +9,9 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 class DashboardsQueryCtrl extends SearchablePageKeyController<PageLink> {
   DashboardsQueryCtrl() : super(PageLink(20));
 
-  /// The starred dashboards instead of all of them.
-  bool starredOnly = false;
-
-  void onStarredOnly(bool value) {
-    if (value == starredOnly) {
-      return;
-    }
-    starredOnly = value;
-    this.value.pageKey.page = 0;
+  void onSortOrder(SortOrder sortOrder) {
+    value.pageKey.page = 0;
+    value.pageKey.sortOrder = sortOrder;
     notifyListeners();
   }
 

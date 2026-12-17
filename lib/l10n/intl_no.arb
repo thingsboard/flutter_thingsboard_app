@@ -582,11 +582,6 @@
   "filterByProfile": "Filtrer etter profil",
   "allProfiles": "Alle profiler",
   "auditLogTypes": "Revisjonsloggtyper",
-  "starred": "Stjernemerket",
-  "addToStarred": "Stjernemerk",
-  "removeFromStarred": "Fjern stjernemerking",
-  "noStarredDashboards": "Ingen stjernemerkede dashbord",
-  "noStarredDashboardsText": "Trykk på stjernen på et dashbord for å beholde det her.",
   "fullScreen": "Fullskjerm",
   "exitFullScreen": "Avslutt fullskjerm"
 }

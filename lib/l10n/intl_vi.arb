@@ -557,11 +557,6 @@
   "filterByProfile": "Lọc theo hồ sơ",
   "allProfiles": "Tất cả hồ sơ",
   "auditLogTypes": "Các loại nhật ký kiểm tra",
-  "starred": "Gắn sao",
-  "addToStarred": "Gắn sao",
-  "removeFromStarred": "Bỏ gắn sao",
-  "noStarredDashboards": "Không có bảng điều khiển gắn sao",
-  "noStarredDashboardsText": "Nhấn vào ngôi sao trên bảng điều khiển để giữ nó ở đây.",
   "fullScreen": "Toàn màn hình",
   "exitFullScreen": "Thoát toàn màn hình"
 }

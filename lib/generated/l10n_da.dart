@@ -1684,22 +1684,6 @@ class SDa extends S {
   String get auditLogTypes => 'Revisionslogtyper';
 
   @override
-  String get starred => 'Stjernemarkerede';
-
-  @override
-  String get addToStarred => 'Stjernemarkér';
-
-  @override
-  String get removeFromStarred => 'Fjern stjernemarkering';
-
-  @override
-  String get noStarredDashboards => 'Ingen stjernemarkerede dashboards';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Tryk på stjernen på et dashboard for at gemme det her.';
-
-  @override
   String get fullScreen => 'Fuld skærm';
 
   @override

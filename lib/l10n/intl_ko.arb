@@ -582,11 +582,6 @@
   "filterByProfile": "프로필로 필터링",
   "allProfiles": "모든 프로필",
   "auditLogTypes": "감사 로그 유형",
-  "starred": "별표",
-  "addToStarred": "별표 추가",
-  "removeFromStarred": "별표 제거",
-  "noStarredDashboards": "별표한 대시보드가 없습니다",
-  "noStarredDashboardsText": "대시보드의 별표를 탭하면 여기에 표시됩니다.",
   "fullScreen": "전체 화면",
   "exitFullScreen": "전체 화면 종료"
 }

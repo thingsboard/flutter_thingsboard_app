@@ -582,11 +582,6 @@
   "filterByProfile": "Filteren op profiel",
   "allProfiles": "Alle profielen",
   "auditLogTypes": "Auditlogtypen",
-  "starred": "Met ster",
-  "addToStarred": "Ster toevoegen",
-  "removeFromStarred": "Ster verwijderen",
-  "noStarredDashboards": "Geen dashboards met ster",
-  "noStarredDashboardsText": "Tik op de ster van een dashboard om het hier te bewaren.",
   "fullScreen": "Volledig scherm",
   "exitFullScreen": "Volledig scherm sluiten"
 }

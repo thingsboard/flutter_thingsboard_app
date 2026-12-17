@@ -1709,22 +1709,6 @@ class SPl extends S {
   String get auditLogTypes => 'Typy dziennika audytu';
 
   @override
-  String get starred => 'Oznaczone gwiazdką';
-
-  @override
-  String get addToStarred => 'Oznacz gwiazdką';
-
-  @override
-  String get removeFromStarred => 'Usuń gwiazdkę';
-
-  @override
-  String get noStarredDashboards => 'Brak pulpitów oznaczonych gwiazdką';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Dotknij gwiazdki na pulpicie, aby go tu zachować.';
-
-  @override
   String get fullScreen => 'Pełny ekran';
 
   @override

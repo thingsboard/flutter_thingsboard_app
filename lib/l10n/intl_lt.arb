@@ -582,11 +582,6 @@
   "filterByProfile": "Filtruoti pagal profilį",
   "allProfiles": "Visi profiliai",
   "auditLogTypes": "Audito žurnalo tipai",
-  "starred": "Pažymėti žvaigždute",
-  "addToStarred": "Pažymėti žvaigždute",
-  "removeFromStarred": "Pašalinti žvaigždutę",
-  "noStarredDashboards": "Nėra žvaigždute pažymėtų skydelių",
-  "noStarredDashboardsText": "Bakstelėkite skydelio žvaigždutę, kad jis būtų čia.",
   "fullScreen": "Visas ekranas",
   "exitFullScreen": "Išeiti iš viso ekrano"
 }

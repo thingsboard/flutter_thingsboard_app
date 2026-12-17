@@ -1683,22 +1683,6 @@ class SNo extends S {
   String get auditLogTypes => 'Revisjonsloggtyper';
 
   @override
-  String get starred => 'Stjernemerket';
-
-  @override
-  String get addToStarred => 'Stjernemerk';
-
-  @override
-  String get removeFromStarred => 'Fjern stjernemerking';
-
-  @override
-  String get noStarredDashboards => 'Ingen stjernemerkede dashbord';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Trykk på stjernen på et dashbord for å beholde det her.';
-
-  @override
   String get fullScreen => 'Fullskjerm';
 
   @override

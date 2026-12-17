@@ -582,11 +582,6 @@
   "filterByProfile": "Filtruj według profilu",
   "allProfiles": "Wszystkie profile",
   "auditLogTypes": "Typy dziennika audytu",
-  "starred": "Oznaczone gwiazdką",
-  "addToStarred": "Oznacz gwiazdką",
-  "removeFromStarred": "Usuń gwiazdkę",
-  "noStarredDashboards": "Brak pulpitów oznaczonych gwiazdką",
-  "noStarredDashboardsText": "Dotknij gwiazdki na pulpicie, aby go tu zachować.",
   "fullScreen": "Pełny ekran",
   "exitFullScreen": "Zamknij pełny ekran"
 }

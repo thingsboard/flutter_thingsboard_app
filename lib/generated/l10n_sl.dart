@@ -1702,22 +1702,6 @@ class SSl extends S {
   String get auditLogTypes => 'Vrste revizijskega dnevnika';
 
   @override
-  String get starred => 'Z zvezdico';
-
-  @override
-  String get addToStarred => 'Označi z zvezdico';
-
-  @override
-  String get removeFromStarred => 'Odstrani zvezdico';
-
-  @override
-  String get noStarredDashboards => 'Ni nadzornih plošč z zvezdico';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Tapnite zvezdico na nadzorni plošči, da jo obdržite tukaj.';
-
-  @override
   String get fullScreen => 'Celozaslonski način';
 
   @override

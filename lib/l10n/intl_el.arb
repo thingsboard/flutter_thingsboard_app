@@ -582,11 +582,6 @@
   "filterByProfile": "Φιλτράρισμα κατά προφίλ",
   "allProfiles": "Όλα τα προφίλ",
   "auditLogTypes": "Τύποι καταγραφής ελέγχου",
-  "starred": "Με αστέρι",
-  "addToStarred": "Προσθήκη αστεριού",
-  "removeFromStarred": "Αφαίρεση αστεριού",
-  "noStarredDashboards": "Δεν υπάρχουν πίνακες ελέγχου με αστέρι",
-  "noStarredDashboardsText": "Πατήστε το αστέρι σε έναν πίνακα ελέγχου για να τον κρατήσετε εδώ.",
   "fullScreen": "Πλήρης οθόνη",
   "exitFullScreen": "Έξοδος από πλήρη οθόνη"
 }

@@ -1697,22 +1697,6 @@ class SFr extends S {
   String get auditLogTypes => 'Types de journal d’audit';
 
   @override
-  String get starred => 'Favoris';
-
-  @override
-  String get addToStarred => 'Ajouter aux favoris';
-
-  @override
-  String get removeFromStarred => 'Retirer des favoris';
-
-  @override
-  String get noStarredDashboards => 'Aucun tableau de bord favori';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Touchez l\'étoile d\'un tableau de bord pour le garder ici.';
-
-  @override
   String get fullScreen => 'Plein écran';
 
   @override

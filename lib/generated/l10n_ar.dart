@@ -1700,22 +1700,6 @@ class SAr extends S {
   String get auditLogTypes => 'أنواع سجل التدقيق';
 
   @override
-  String get starred => 'المميزة بنجمة';
-
-  @override
-  String get addToStarred => 'إضافة إلى المميزة بنجمة';
-
-  @override
-  String get removeFromStarred => 'إزالة من المميزة بنجمة';
-
-  @override
-  String get noStarredDashboards => 'لا توجد لوحات معلومات مميزة بنجمة';
-
-  @override
-  String get noStarredDashboardsText =>
-      'اضغط على النجمة في لوحة المعلومات لإبقائها هنا.';
-
-  @override
   String get fullScreen => 'ملء الشاشة';
 
   @override

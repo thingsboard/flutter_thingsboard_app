@@ -582,11 +582,6 @@
   "filterByProfile": "Nach Profil filtern",
   "allProfiles": "Alle Profile",
   "auditLogTypes": "Audit-Protokoll-Typen",
-  "starred": "Mit Stern",
-  "addToStarred": "Mit Stern markieren",
-  "removeFromStarred": "Stern entfernen",
-  "noStarredDashboards": "Keine Dashboards mit Stern",
-  "noStarredDashboardsText": "Tippen Sie auf den Stern eines Dashboards, um es hier zu behalten.",
   "fullScreen": "Vollbild",
   "exitFullScreen": "Vollbild beenden"
 }

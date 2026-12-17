@@ -1697,22 +1697,6 @@ class SLt extends S {
   String get auditLogTypes => 'Audito žurnalo tipai';
 
   @override
-  String get starred => 'Pažymėti žvaigždute';
-
-  @override
-  String get addToStarred => 'Pažymėti žvaigždute';
-
-  @override
-  String get removeFromStarred => 'Pašalinti žvaigždutę';
-
-  @override
-  String get noStarredDashboards => 'Nėra žvaigždute pažymėtų skydelių';
-
-  @override
-  String get noStarredDashboardsText =>
-      'Bakstelėkite skydelio žvaigždutę, kad jis būtų čia.';
-
-  @override
   String get fullScreen => 'Visas ekranas';
 
   @override

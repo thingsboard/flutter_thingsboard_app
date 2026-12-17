@@ -582,11 +582,6 @@
   "filterByProfile": "تصفية حسب الملف الشخصي",
   "allProfiles": "كل الملفات الشخصية",
   "auditLogTypes": "أنواع سجل التدقيق",
-  "starred": "المميزة بنجمة",
-  "addToStarred": "إضافة إلى المميزة بنجمة",
-  "removeFromStarred": "إزالة من المميزة بنجمة",
-  "noStarredDashboards": "لا توجد لوحات معلومات مميزة بنجمة",
-  "noStarredDashboardsText": "اضغط على النجمة في لوحة المعلومات لإبقائها هنا.",
   "fullScreen": "ملء الشاشة",
   "exitFullScreen": "الخروج من ملء الشاشة"
 }

@@ -582,11 +582,6 @@
   "filterByProfile": "Filtrează după profil",
   "allProfiles": "Toate profilurile",
   "auditLogTypes": "Tipuri de jurnal de audit",
-  "starred": "Cu stea",
-  "addToStarred": "Marchează cu stea",
-  "removeFromStarred": "Elimină steaua",
-  "noStarredDashboards": "Niciun tablou de bord cu stea",
-  "noStarredDashboardsText": "Atinge steaua unui tablou de bord pentru a-l păstra aici.",
   "fullScreen": "Ecran complet",
   "exitFullScreen": "Ieși din ecranul complet"
 }

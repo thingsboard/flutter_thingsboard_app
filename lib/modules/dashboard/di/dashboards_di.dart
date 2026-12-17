@@ -7,7 +7,6 @@ import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/dashboard/application/mobile_actions/widget_action_handler.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/pagination/dashboards_pagination_repository.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/pagination/dashboards_query_ctrl.dart';
-import 'package:thingsboard_app/modules/dashboard/domain/starred_dashboards.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/usecases/fetch_dashboards_usecase.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
@@ -20,20 +19,11 @@ abstract class DashboardsDi {
         locator.registerFactory(() => WidgetActionHandler());
         locator.registerFactory(() => FetchDashboardsUseCase(tbClient));
         locator.registerLazySingleton(
-          () => StarredDashboards(tbClient),
-          dispose: (starred) => starred.dispose(),
+          () => DashboardsPaginationRepository(
+            queryController: locator<DashboardsQueryCtrl>(),
+            onFetchData: locator<FetchDashboardsUseCase>(),
+          ),
         );
-        locator.registerLazySingleton(() {
-          final queryCtrl = locator<DashboardsQueryCtrl>();
-          final starred = locator<StarredDashboards>();
-          final fetchDashboards = locator<FetchDashboardsUseCase>();
-          return DashboardsPaginationRepository(
-            queryController: queryCtrl,
-            onFetchData: (pageLink) => queryCtrl.starredOnly
-                ? starred.page()
-                : fetchDashboards(pageLink),
-          );
-        });
       },
     );
   }

@@ -3030,36 +3030,6 @@ abstract class S {
   /// **'Audit log types'**
   String get auditLogTypes;
 
-  /// No description provided for @starred.
-  ///
-  /// In en, this message translates to:
-  /// **'Starred'**
-  String get starred;
-
-  /// No description provided for @addToStarred.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to starred'**
-  String get addToStarred;
-
-  /// No description provided for @removeFromStarred.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from starred'**
-  String get removeFromStarred;
-
-  /// No description provided for @noStarredDashboards.
-  ///
-  /// In en, this message translates to:
-  /// **'No starred dashboards'**
-  String get noStarredDashboards;
-
-  /// No description provided for @noStarredDashboardsText.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the star on a dashboard to keep it here.'**
-  String get noStarredDashboardsText;
-
   /// No description provided for @fullScreen.
   ///
   /// In en, this message translates to:
