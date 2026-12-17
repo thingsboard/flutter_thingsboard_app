@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "공개로 설정됨",
   "actionTypeMadePrivate": "비공개로 설정됨",
   "actionTypeChangeOwner": "소유자 변경됨",
+  "actionTypeNonProductionConfirmed": "비프로덕션 사용 확인됨",
   "youDontHavePermissionsToPerformThisOperation": "이 작업을 수행할 권한이 없습니다!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "이 작업을 완료하기에 권한이 부족한 것 같습니다",
   "fieldIsRequired": "{field} 필드는 필수 항목입니다.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "계정에 로그인할 때 바로 사용할 수 있도록 코드를 인쇄해 두세요. 각 백업 코드는 한 번만 사용할 수 있습니다.",
   "backupCodesWarning": "이 페이지를 떠나면 이 코드를 다시 볼 수 없습니다. 아래 옵션을 사용하여 안전하게 보관하세요.",
   "downloadTxt": "다운로드 (txt)",
-  "navigateToDashboardUnavailable": "이 대시보드가 존재하지 않거나 액세스할 권한이 없습니다"
+  "navigateToDashboardUnavailable": "이 대시보드가 존재하지 않거나 액세스할 권한이 없습니다",
+  "sortBy": "정렬",
+  "sortNewestFirst": "최신순",
+  "sortOldestFirst": "오래된순",
+  "sortNameAsc": "이름 A–Z",
+  "sortNameDesc": "이름 Z–A",
+  "filterByProfile": "프로필로 필터링",
+  "allProfiles": "모든 프로필",
+  "auditLogTypes": "감사 로그 유형",
+  "fullScreen": "전체 화면",
+  "exitFullScreen": "전체 화면 종료"
 }

@@ -16,8 +16,11 @@ import 'package:thingsboard_app/modules/dashboard/presentation/view/single_dashb
 final dashboardRoutes = [
   GoRoute(
     path: DashboardRoutes.dashboards,
-    builder: (context, state) =>
-        DashboardsPage(title: S.of(context).dashboards(2)),
+    builder: (context, state) => DashboardsPage(
+      title: S.of(context).dashboards(2),
+      searchButton: true,
+      searchMode: state.uri.queryParameters['search'] == 'true',
+    ),
   ),
 
   GoRoute(

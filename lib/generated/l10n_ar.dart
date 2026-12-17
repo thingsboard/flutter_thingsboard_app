@@ -1125,6 +1125,10 @@ class SAr extends S {
   String get actionTypeChangeOwner => 'تم تغيير المالك';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'تم تأكيد الاستخدام لغير أغراض الإنتاج';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'ليس لديك الأذونات لتنفيذ هذه العملية!';
 
@@ -1670,4 +1674,34 @@ class SAr extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'لوحة المعلومات هذه غير موجودة أو ليس لديك صلاحية الوصول إليها';
+
+  @override
+  String get sortBy => 'ترتيب';
+
+  @override
+  String get sortNewestFirst => 'الأحدث أولاً';
+
+  @override
+  String get sortOldestFirst => 'الأقدم أولاً';
+
+  @override
+  String get sortNameAsc => 'الاسم أ–ي';
+
+  @override
+  String get sortNameDesc => 'الاسم ي–أ';
+
+  @override
+  String get filterByProfile => 'تصفية حسب الملف الشخصي';
+
+  @override
+  String get allProfiles => 'كل الملفات الشخصية';
+
+  @override
+  String get auditLogTypes => 'أنواع سجل التدقيق';
+
+  @override
+  String get fullScreen => 'ملء الشاشة';
+
+  @override
+  String get exitFullScreen => 'الخروج من ملء الشاشة';
 }

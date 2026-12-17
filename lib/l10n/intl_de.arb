@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Öffentlich gemacht",
   "actionTypeMadePrivate": "Privat gemacht",
   "actionTypeChangeOwner": "Besitzer geändert",
+  "actionTypeNonProductionConfirmed": "Nicht-Produktivnutzung bestätigt",
   "youDontHavePermissionsToPerformThisOperation": "Sie haben keine Berechtigung, diese Aktion auszuführen!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Ihre Berechtigungen reichen offenbar nicht aus, um diese Aktion abzuschließen",
   "fieldIsRequired": "{field} ist erforderlich.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Drucken Sie die Codes aus, um sie griffbereit zu haben, wenn Sie sich bei Ihrem Konto anmelden. Jeder Backup-Code kann einmal verwendet werden.",
   "backupCodesWarning": "Sobald Sie diese Seite verlassen, können diese Codes nicht erneut angezeigt werden. Bewahren Sie sie sicher auf, indem Sie die folgenden Optionen verwenden.",
   "downloadTxt": "Herunterladen (txt)",
-  "navigateToDashboardUnavailable": "Dieses Dashboard existiert nicht oder Sie haben keinen Zugriff darauf"
+  "navigateToDashboardUnavailable": "Dieses Dashboard existiert nicht oder Sie haben keinen Zugriff darauf",
+  "sortBy": "Sortieren",
+  "sortNewestFirst": "Neueste zuerst",
+  "sortOldestFirst": "Älteste zuerst",
+  "sortNameAsc": "Name A–Z",
+  "sortNameDesc": "Name Z–A",
+  "filterByProfile": "Nach Profil filtern",
+  "allProfiles": "Alle Profile",
+  "auditLogTypes": "Audit-Protokoll-Typen",
+  "fullScreen": "Vollbild",
+  "exitFullScreen": "Vollbild beenden"
 }

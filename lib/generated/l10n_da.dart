@@ -1115,6 +1115,10 @@ class SDa extends S {
   String get actionTypeChangeOwner => 'Ejer ændret';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Ikke-produktionsbrug bekræftet';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Du har ikke tilladelse til at udføre denne handling!';
 
@@ -1654,4 +1658,34 @@ class SDa extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Dette dashboard findes ikke, eller du har ikke adgang til det';
+
+  @override
+  String get sortBy => 'Sortér';
+
+  @override
+  String get sortNewestFirst => 'Nyeste først';
+
+  @override
+  String get sortOldestFirst => 'Ældste først';
+
+  @override
+  String get sortNameAsc => 'Navn A–Å';
+
+  @override
+  String get sortNameDesc => 'Navn Å–A';
+
+  @override
+  String get filterByProfile => 'Filtrér efter profil';
+
+  @override
+  String get allProfiles => 'Alle profiler';
+
+  @override
+  String get auditLogTypes => 'Revisionslogtyper';
+
+  @override
+  String get fullScreen => 'Fuld skærm';
+
+  @override
+  String get exitFullScreen => 'Afslut fuld skærm';
 }

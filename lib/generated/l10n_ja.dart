@@ -1097,6 +1097,9 @@ class SJa extends S {
   String get actionTypeChangeOwner => '所有者を変更';
 
   @override
+  String get actionTypeNonProductionConfirmed => '非本番環境での使用を確認';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'この操作を実行する権限がありません！';
 
@@ -1616,4 +1619,34 @@ class SJa extends S {
 
   @override
   String get navigateToDashboardUnavailable => 'このダッシュボードは存在しないか、アクセス権がありません';
+
+  @override
+  String get sortBy => '並べ替え';
+
+  @override
+  String get sortNewestFirst => '新しい順';
+
+  @override
+  String get sortOldestFirst => '古い順';
+
+  @override
+  String get sortNameAsc => '名前 A–Z';
+
+  @override
+  String get sortNameDesc => '名前 Z–A';
+
+  @override
+  String get filterByProfile => 'プロファイルで絞り込む';
+
+  @override
+  String get allProfiles => 'すべてのプロファイル';
+
+  @override
+  String get auditLogTypes => '監査ログタイプ';
+
+  @override
+  String get fullScreen => '全画面表示';
+
+  @override
+  String get exitFullScreen => '全画面表示を終了';
 }

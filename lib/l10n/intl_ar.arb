@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "أصبح عامًا",
   "actionTypeMadePrivate": "أصبح خاصًا",
   "actionTypeChangeOwner": "تم تغيير المالك",
+  "actionTypeNonProductionConfirmed": "تم تأكيد الاستخدام لغير أغراض الإنتاج",
   "youDontHavePermissionsToPerformThisOperation": "ليس لديك الأذونات لتنفيذ هذه العملية!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "يبدو أن أذوناتك غير كافية لإكمال هذه العملية",
   "fieldIsRequired": "{field} حقل مطلوب.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "اطبع الرموز لتكون في متناول يدك عندما تحتاج إلى استخدامها لتسجيل الدخول إلى حسابك. يمكنك استخدام كل رمز احتياطي مرة واحدة.",
   "backupCodesWarning": "بمجرد مغادرة هذه الصفحة، لن يمكن عرض هذه الرموز مرة أخرى. احفظها بأمان باستخدام الخيارات أدناه.",
   "downloadTxt": "تنزيل (txt)",
-  "navigateToDashboardUnavailable": "لوحة المعلومات هذه غير موجودة أو ليس لديك صلاحية الوصول إليها"
+  "navigateToDashboardUnavailable": "لوحة المعلومات هذه غير موجودة أو ليس لديك صلاحية الوصول إليها",
+  "sortBy": "ترتيب",
+  "sortNewestFirst": "الأحدث أولاً",
+  "sortOldestFirst": "الأقدم أولاً",
+  "sortNameAsc": "الاسم أ–ي",
+  "sortNameDesc": "الاسم ي–أ",
+  "filterByProfile": "تصفية حسب الملف الشخصي",
+  "allProfiles": "كل الملفات الشخصية",
+  "auditLogTypes": "أنواع سجل التدقيق",
+  "fullScreen": "ملء الشاشة",
+  "exitFullScreen": "الخروج من ملء الشاشة"
 }

@@ -4,6 +4,7 @@
 // found in the LICENSE file.
 
 import 'package:built_collection/built_collection.dart';
+import 'package:thingsboard_app/core/entity/entity_list_controls.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 abstract class EntityQueryApi {
@@ -75,14 +76,6 @@ abstract class EntityQueryApi {
     String? deviceType,
     bool? active,
   }) async {
-    final EntityFilter deviceFilter = deviceType != null
-        ? DeviceTypeFilter(
-            (b) => b
-              ..deviceTypes = ListBuilder<String>([deviceType])
-              ..deviceNameFilter = '',
-          )
-        : EntityTypeFilter((b) => b..entityType = EntityType.DEVICE);
-
     BuiltList<KeyFilter>? keyFilters;
     if (active != null) {
       keyFilters = BuiltList<KeyFilter>([
@@ -92,7 +85,7 @@ abstract class EntityQueryApi {
 
     final deviceCountQuery = EntityCountQuery(
       (b) => b
-        ..entityFilter = deviceFilter
+        ..entityFilter = deviceFilter(deviceType)
         ..keyFilters = keyFilters?.toBuilder(),
     );
 
@@ -124,20 +117,57 @@ abstract class EntityQueryApi {
     );
   }
 
+  static EntityFilter deviceFilter(String? deviceType) => deviceType != null
+      ? DeviceTypeFilter(
+          (b) => b
+            ..deviceTypes = ListBuilder<String>([deviceType])
+            ..deviceNameFilter = '',
+        )
+      : EntityTypeFilter((b) => b..entityType = EntityType.DEVICE);
+
+  /// Entity data sort order for [sort]: every option sorts by an entity
+  /// field (`createdTime` or `name`).
+  static EntityDataSortOrder deviceSortOrder(EntitySortOption sort) {
+    EntityDataSortOrder order(EntityKeyType type, String key, Direction d) =>
+        EntityDataSortOrder(
+          (b) => b
+            ..key = EntityKey(
+              (b) => b
+                ..type = type
+                ..key = key,
+            ).toBuilder()
+            ..direction = d,
+        );
+    return switch (sort) {
+      EntitySortOption.newestFirst => order(
+        EntityKeyType.ENTITY_FIELD,
+        'createdTime',
+        Direction.DESC,
+      ),
+      EntitySortOption.oldestFirst => order(
+        EntityKeyType.ENTITY_FIELD,
+        'createdTime',
+        Direction.ASC,
+      ),
+      EntitySortOption.nameAsc => order(
+        EntityKeyType.ENTITY_FIELD,
+        'name',
+        Direction.ASC,
+      ),
+      EntitySortOption.nameDesc => order(
+        EntityKeyType.ENTITY_FIELD,
+        'name',
+        Direction.DESC,
+      ),
+    };
+  }
+
   static EntityDataQuery createDefaultDeviceQuery({
     int pageSize = 20,
     String? searchText,
     String? deviceType,
     bool? active,
   }) {
-    final EntityFilter deviceFilter = deviceType != null
-        ? DeviceTypeFilter(
-            (b) => b
-              ..deviceTypes = ListBuilder<String>([deviceType])
-              ..deviceNameFilter = '',
-          )
-        : EntityTypeFilter((b) => b..entityType = EntityType.DEVICE);
-
     BuiltList<KeyFilter>? keyFilters;
     if (active != null) {
       keyFilters = BuiltList<KeyFilter>([
@@ -147,7 +177,7 @@ abstract class EntityQueryApi {
 
     return EntityDataQuery(
       (b) => b
-        ..entityFilter = deviceFilter
+        ..entityFilter = deviceFilter(deviceType)
         ..keyFilters = keyFilters?.toBuilder()
         ..entityFields = defaultDeviceFields.toBuilder()
         ..latestValues = defaultDeviceAttributes.toBuilder()
@@ -155,15 +185,8 @@ abstract class EntityQueryApi {
           (b) => b
             ..pageSize = pageSize
             ..textSearch = searchText
-            ..sortOrder = EntityDataSortOrder(
-              (b) => b
-                ..key = EntityKey(
-                  (b) => b
-                    ..type = EntityKeyType.ENTITY_FIELD
-                    ..key = 'createdTime',
-                ).toBuilder()
-                ..direction = Direction.DESC,
-            ).toBuilder(),
+            ..sortOrder = deviceSortOrder(EntitySortOption.newestFirst)
+                .toBuilder(),
         ).toBuilder(),
     );
   }

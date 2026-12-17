@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "已設為公開",
   "actionTypeMadePrivate": "已設為私有",
   "actionTypeChangeOwner": "所有者已變更",
+  "actionTypeNonProductionConfirmed": "已確認用於非正式環境",
   "youDontHavePermissionsToPerformThisOperation": "您沒有執行此操作的權限！",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "您的權限似乎不足以完成此操作。",
   "fieldIsRequired": "{field}為必填項。",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "請列印這些驗證碼，以便在需要登入帳戶時使用。每個備用驗證碼只能使用一次。",
   "backupCodesWarning": "離開此頁面後，這些驗證碼將無法再次顯示。請使用以下選項安全儲存。",
   "downloadTxt": "下載（txt）",
-  "navigateToDashboardUnavailable": "此儀表板不存在，或您沒有存取權限"
+  "navigateToDashboardUnavailable": "此儀表板不存在，或您沒有存取權限",
+  "sortBy": "排序",
+  "sortNewestFirst": "最新優先",
+  "sortOldestFirst": "最舊優先",
+  "sortNameAsc": "名稱 A–Z",
+  "sortNameDesc": "名稱 Z–A",
+  "filterByProfile": "依設定檔篩選",
+  "allProfiles": "所有設定檔",
+  "auditLogTypes": "稽核記錄類型",
+  "fullScreen": "全螢幕",
+  "exitFullScreen": "退出全螢幕"
 }

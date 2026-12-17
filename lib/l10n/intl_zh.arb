@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "已设为公开",
   "actionTypeMadePrivate": "已设为私有",
   "actionTypeChangeOwner": "所有者已变更",
+  "actionTypeNonProductionConfirmed": "已确认非生产用途",
   "youDontHavePermissionsToPerformThisOperation": "您没有权限执行此操作！",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "您的权限似乎不足以完成此操作。",
   "fieldIsRequired": "{field}为必填项。",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "打印这些验证码，以便在需要登录账户时随时使用。每个备用验证码只能使用一次。",
   "backupCodesWarning": "离开此页面后，这些验证码将无法再次显示。请使用以下选项安全保存。",
   "downloadTxt": "下载（txt）",
-  "navigateToDashboardUnavailable": "此仪表板不存在或您没有访问权限"
+  "navigateToDashboardUnavailable": "此仪表板不存在或您没有访问权限",
+  "sortBy": "排序",
+  "sortNewestFirst": "最新优先",
+  "sortOldestFirst": "最早优先",
+  "sortNameAsc": "名称 A–Z",
+  "sortNameDesc": "名称 Z–A",
+  "filterByProfile": "按配置文件筛选",
+  "allProfiles": "所有配置文件",
+  "auditLogTypes": "审计日志类型",
+  "fullScreen": "全屏",
+  "exitFullScreen": "退出全屏"
 }

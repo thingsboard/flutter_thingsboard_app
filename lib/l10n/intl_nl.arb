@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Openbaar gemaakt",
   "actionTypeMadePrivate": "Privé gemaakt",
   "actionTypeChangeOwner": "Eigenaar gewijzigd",
+  "actionTypeNonProductionConfirmed": "Niet-productiegebruik bevestigd",
   "youDontHavePermissionsToPerformThisOperation": "Je hebt geen rechten om deze bewerking uit te voeren!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Je rechten lijken niet toereikend om deze bewerking te voltooien",
   "fieldIsRequired": "{field} is verplicht.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Druk de codes af zodat je ze bij de hand hebt wanneer je ze nodig hebt om in te loggen op je account. Je kunt elke back-upcode één keer gebruiken.",
   "backupCodesWarning": "Zodra je deze pagina verlaat, kunnen deze codes niet opnieuw worden weergegeven. Bewaar ze veilig met de onderstaande opties.",
   "downloadTxt": "Downloaden (txt)",
-  "navigateToDashboardUnavailable": "Dit dashboard bestaat niet of je hebt er geen toegang toe"
+  "navigateToDashboardUnavailable": "Dit dashboard bestaat niet of je hebt er geen toegang toe",
+  "sortBy": "Sorteren",
+  "sortNewestFirst": "Nieuwste eerst",
+  "sortOldestFirst": "Oudste eerst",
+  "sortNameAsc": "Naam A–Z",
+  "sortNameDesc": "Naam Z–A",
+  "filterByProfile": "Filteren op profiel",
+  "allProfiles": "Alle profielen",
+  "auditLogTypes": "Auditlogtypen",
+  "fullScreen": "Volledig scherm",
+  "exitFullScreen": "Volledig scherm sluiten"
 }

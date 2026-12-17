@@ -423,6 +423,7 @@
   "addVerificationMethod": "Thêm phương thức xác minh",
   "actionTypeAddedToEntityGroup": "Đã thêm vào nhóm thực thể",
   "actionTypeChangeOwner": "Đã thay đổi chủ sở hữu",
+  "actionTypeNonProductionConfirmed": "Đã xác nhận sử dụng ngoài môi trường sản xuất",
   "actionTypeMadePrivate": "Đã chuyển sang riêng tư",
   "actionTypeMadePublic": "Đã chuyển sang công khai",
   "actionTypeRemovedFromEntityGroup": "Đã xóa khỏi nhóm thực thể",
@@ -547,5 +548,15 @@
   "failedToObtainLoginTokenFromHost": "Không thể lấy mã đăng nhập từ {host}. Vui lòng quét mã QR mới.",
   "hostIsNotThingsBoard": "{host} không phải là máy chủ ThingsBoard",
   "qrCodeSessionIsNoLongerValid": "Phiên mã QR không còn hợp lệ. Vui lòng làm mới mã QR và quét lại.",
-  "navigateToDashboardUnavailable": "Bảng điều khiển này không tồn tại hoặc bạn không có quyền truy cập"
+  "navigateToDashboardUnavailable": "Bảng điều khiển này không tồn tại hoặc bạn không có quyền truy cập",
+  "sortBy": "Sắp xếp",
+  "sortNewestFirst": "Mới nhất trước",
+  "sortOldestFirst": "Cũ nhất trước",
+  "sortNameAsc": "Tên A–Z",
+  "sortNameDesc": "Tên Z–A",
+  "filterByProfile": "Lọc theo hồ sơ",
+  "allProfiles": "Tất cả hồ sơ",
+  "auditLogTypes": "Các loại nhật ký kiểm tra",
+  "fullScreen": "Toàn màn hình",
+  "exitFullScreen": "Thoát toàn màn hình"
 }

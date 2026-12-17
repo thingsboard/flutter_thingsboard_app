@@ -1133,6 +1133,10 @@ class SPl extends S {
   String get actionTypeChangeOwner => 'Zmieniono właściciela';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Potwierdzono użycie nieprodukcyjne';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Nie masz uprawnień do wykonania tej operacji!';
 
@@ -1679,4 +1683,34 @@ class SPl extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Ten pulpit nie istnieje lub nie masz do niego dostępu';
+
+  @override
+  String get sortBy => 'Sortuj';
+
+  @override
+  String get sortNewestFirst => 'Najnowsze najpierw';
+
+  @override
+  String get sortOldestFirst => 'Najstarsze najpierw';
+
+  @override
+  String get sortNameAsc => 'Nazwa A–Z';
+
+  @override
+  String get sortNameDesc => 'Nazwa Z–A';
+
+  @override
+  String get filterByProfile => 'Filtruj według profilu';
+
+  @override
+  String get allProfiles => 'Wszystkie profile';
+
+  @override
+  String get auditLogTypes => 'Typy dziennika audytu';
+
+  @override
+  String get fullScreen => 'Pełny ekran';
+
+  @override
+  String get exitFullScreen => 'Zamknij pełny ekran';
 }

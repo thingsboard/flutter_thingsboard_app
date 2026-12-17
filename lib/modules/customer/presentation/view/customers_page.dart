@@ -8,21 +8,33 @@ import 'package:thingsboard_app/config/routes/router.dart';
 
 import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
+import 'package:thingsboard_app/core/entity/entity_list_controls.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/customer/presentation/widgets/customers_list.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 import 'package:thingsboard_app/widgets/tb_app_search_bar.dart';
+import 'package:thingsboard_client/thingsboard_client.dart';
 
 class CustomersPage extends StatefulWidget {
-  const CustomersPage({this.searchMode = false, super.key});
+  const CustomersPage({
+    this.searchMode = false,
+    this.sort = EntitySortOption.newestFirst,
+    super.key,
+  });
   final bool searchMode;
+  final EntitySortOption sort;
 
   @override
   State<StatefulWidget> createState() => _CustomersPageState();
 }
 
 class _CustomersPageState extends State<CustomersPage> {
-  final PageLinkController _pageLinkController = PageLinkController();
+  late final _pageLinkController = PageLinkController()
+    ..onSortOrder(_sortOrder(widget.sort));
+  late EntitySortOption _sort = widget.sort;
+
+  static SortOrder _sortOrder(EntitySortOption sort) =>
+      sort.toSortOrder(nameProperty: 'title');
 
   @override
   Widget build(BuildContext context) {
@@ -39,12 +51,21 @@ class _CustomersPageState extends State<CustomersPage> {
       appBar = TbAppBar(
         title: Text(customersList.title(context)),
         actions: [
+          EntitySortButton(
+            selected: _sort,
+            onSelected: (sort) {
+              setState(() => _sort = sort);
+              _pageLinkController.onSortOrder(_sortOrder(sort));
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.search),
             onPressed: () {
               // translate-me-ignore-next-line
               getIt<ThingsboardAppRouter>().navigateTo(
-                '${CustomerRoutes.customers}?search=true',
+                '${CustomerRoutes.customers}?search=true'
+                // translate-me-ignore-next-line
+                '${_sort != EntitySortOption.newestFirst ? '&sort=${_sort.name}' : ''}',
               );
             },
           ),

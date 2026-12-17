@@ -1114,6 +1114,10 @@ class SLv extends S {
   String get actionTypeChangeOwner => 'Īpašnieks mainīts';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Neražošanas lietojums apstiprināts';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Jums nav atļauju veikt šo darbību!';
 
@@ -1656,4 +1660,34 @@ class SLv extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Šis infopanelis neeksistē vai jums nav tam piekļuves';
+
+  @override
+  String get sortBy => 'Kārtot';
+
+  @override
+  String get sortNewestFirst => 'Jaunākie vispirms';
+
+  @override
+  String get sortOldestFirst => 'Vecākie vispirms';
+
+  @override
+  String get sortNameAsc => 'Nosaukums A–Z';
+
+  @override
+  String get sortNameDesc => 'Nosaukums Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrēt pēc profila';
+
+  @override
+  String get allProfiles => 'Visi profili';
+
+  @override
+  String get auditLogTypes => 'Audita žurnāla veidi';
+
+  @override
+  String get fullScreen => 'Pilnekrāna režīms';
+
+  @override
+  String get exitFullScreen => 'Iziet no pilnekrāna režīma';
 }

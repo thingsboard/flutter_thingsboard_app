@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "सार्वजनिक बनाया गया",
   "actionTypeMadePrivate": "निजी बनाया गया",
   "actionTypeChangeOwner": "ओनर बदला गया",
+  "actionTypeNonProductionConfirmed": "गैर-प्रोडक्शन उपयोग की पुष्टि की गई",
   "youDontHavePermissionsToPerformThisOperation": "यह ऑपरेशन करने के लिए आपके पास अनुमतियाँ नहीं हैं!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "ऐसा लगता है कि यह ऑपरेशन पूरा करने के लिए आपकी अनुमतियाँ पर्याप्त नहीं हैं",
   "fieldIsRequired": "{field} आवश्यक है।",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "कोड प्रिंट कर लें, ताकि अपने खाते में लॉगिन करते समय ज़रूरत पड़ने पर वे आपके पास हों। आप प्रत्येक बैकअप कोड का केवल एक बार उपयोग कर सकते हैं।",
   "backupCodesWarning": "इस पेज को छोड़ने के बाद ये कोड फिर से नहीं दिखाए जाएँगे। इन्हें नीचे दिए गए विकल्पों का उपयोग करके सुरक्षित रूप से स्टोर करें।",
   "downloadTxt": "डाउनलोड (txt)",
-  "navigateToDashboardUnavailable": "यह डैशबोर्ड मौजूद नहीं है या आपके पास इसका ऐक्सेस नहीं है"
+  "navigateToDashboardUnavailable": "यह डैशबोर्ड मौजूद नहीं है या आपके पास इसका ऐक्सेस नहीं है",
+  "sortBy": "क्रमबद्ध करें",
+  "sortNewestFirst": "नए पहले",
+  "sortOldestFirst": "पुराने पहले",
+  "sortNameAsc": "नाम A–Z",
+  "sortNameDesc": "नाम Z–A",
+  "filterByProfile": "प्रोफ़ाइल के अनुसार फ़िल्टर करें",
+  "allProfiles": "सभी प्रोफ़ाइल",
+  "auditLogTypes": "ऑडिट लॉग प्रकार",
+  "fullScreen": "पूर्ण स्क्रीन",
+  "exitFullScreen": "पूर्ण स्क्रीन से बाहर निकलें"
 }

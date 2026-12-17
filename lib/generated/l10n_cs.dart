@@ -1124,6 +1124,10 @@ class SCs extends S {
   String get actionTypeChangeOwner => 'Vlastník změněn';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Neprodukční použití potvrzeno';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Nemáte oprávnění k provedení této operace!';
 
@@ -1672,4 +1676,34 @@ class SCs extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Tento dashboard neexistuje nebo k němu nemáte přístup';
+
+  @override
+  String get sortBy => 'Řadit';
+
+  @override
+  String get sortNewestFirst => 'Nejnovější první';
+
+  @override
+  String get sortOldestFirst => 'Nejstarší první';
+
+  @override
+  String get sortNameAsc => 'Název A–Z';
+
+  @override
+  String get sortNameDesc => 'Název Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrovat podle profilu';
+
+  @override
+  String get allProfiles => 'Všechny profily';
+
+  @override
+  String get auditLogTypes => 'Typy auditních záznamů';
+
+  @override
+  String get fullScreen => 'Celá obrazovka';
+
+  @override
+  String get exitFullScreen => 'Ukončit celou obrazovku';
 }

@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Зроблено публічним",
   "actionTypeMadePrivate": "Зроблено приватним",
   "actionTypeChangeOwner": "Власника змінено",
+  "actionTypeNonProductionConfirmed": "Невиробниче використання підтверджено",
   "youDontHavePermissionsToPerformThisOperation": "У вас немає дозволів для виконання цієї операції!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Схоже, ваших дозволів недостатньо для виконання цієї операції",
   "fieldIsRequired": "{field} — обов’язкове поле.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Роздрукуйте коди, щоб вони були під рукою, коли вам потрібно буде використати їх для входу у ваш обліковий запис. Ви можете використати кожен резервний код один раз.",
   "backupCodesWarning": "Щойно ви покинете цю сторінку, ці коди не можна буде показати знову. Зберігайте їх безпечно, використовуючи варіанти нижче.",
   "downloadTxt": "Завантажити (txt)",
-  "navigateToDashboardUnavailable": "Цей дашборд не існує або у вас немає доступу до нього"
+  "navigateToDashboardUnavailable": "Цей дашборд не існує або у вас немає доступу до нього",
+  "sortBy": "Сортування",
+  "sortNewestFirst": "Спочатку нові",
+  "sortOldestFirst": "Спочатку старі",
+  "sortNameAsc": "Назва А–Я",
+  "sortNameDesc": "Назва Я–А",
+  "filterByProfile": "Фільтр за профілем",
+  "allProfiles": "Усі профілі",
+  "auditLogTypes": "Типи журналу аудиту",
+  "fullScreen": "На весь екран",
+  "exitFullScreen": "Вийти з повноекранного режиму"
 }

@@ -1114,6 +1114,9 @@ class SEn extends S {
   String get actionTypeChangeOwner => 'Owner Changed';
 
   @override
+  String get actionTypeNonProductionConfirmed => 'Non-Production Use Confirmed';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'You don\'t have permissions to perform this operation!';
 
@@ -1654,4 +1657,34 @@ class SEn extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'This dashboard doesn\'t exist or you don\'t have access to it';
+
+  @override
+  String get sortBy => 'Sort';
+
+  @override
+  String get sortNewestFirst => 'Newest first';
+
+  @override
+  String get sortOldestFirst => 'Oldest first';
+
+  @override
+  String get sortNameAsc => 'Name A–Z';
+
+  @override
+  String get sortNameDesc => 'Name Z–A';
+
+  @override
+  String get filterByProfile => 'Filter by profile';
+
+  @override
+  String get allProfiles => 'All profiles';
+
+  @override
+  String get auditLogTypes => 'Audit log types';
+
+  @override
+  String get fullScreen => 'Full screen';
+
+  @override
+  String get exitFullScreen => 'Exit full screen';
 }

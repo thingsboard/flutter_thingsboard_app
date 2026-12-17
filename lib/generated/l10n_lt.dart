@@ -1122,6 +1122,10 @@ class SLt extends S {
   String get actionTypeChangeOwner => 'Savininkas pakeistas';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Patvirtintas naudojimas ne gamybos tikslais';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Neturite leidimų atlikti šio veiksmo!';
 
@@ -1667,4 +1671,34 @@ class SLt extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Šis skydelis neegzistuoja arba neturite prie jo prieigos';
+
+  @override
+  String get sortBy => 'Rikiuoti';
+
+  @override
+  String get sortNewestFirst => 'Naujausi pirmiau';
+
+  @override
+  String get sortOldestFirst => 'Seniausi pirmiau';
+
+  @override
+  String get sortNameAsc => 'Pavadinimas A–Z';
+
+  @override
+  String get sortNameDesc => 'Pavadinimas Z–A';
+
+  @override
+  String get filterByProfile => 'Filtruoti pagal profilį';
+
+  @override
+  String get allProfiles => 'Visi profiliai';
+
+  @override
+  String get auditLogTypes => 'Audito žurnalo tipai';
+
+  @override
+  String get fullScreen => 'Visas ekranas';
+
+  @override
+  String get exitFullScreen => 'Išeiti iš viso ekrano';
 }

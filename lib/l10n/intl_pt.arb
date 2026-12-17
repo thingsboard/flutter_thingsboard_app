@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Tornado público",
   "actionTypeMadePrivate": "Tornado privado",
   "actionTypeChangeOwner": "Proprietário alterado",
+  "actionTypeNonProductionConfirmed": "Uso fora de produção confirmado",
   "youDontHavePermissionsToPerformThisOperation": "Você não tem permissões para executar esta operação!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Parece que suas permissões não são suficientes para concluir esta operação",
   "fieldIsRequired": "{field} é um campo obrigatório.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Imprima os códigos para tê-los à mão quando precisar usá-los para entrar na sua conta. Cada código de backup pode ser usado uma única vez.",
   "backupCodesWarning": "Depois que você sair desta página, estes códigos não poderão ser exibidos novamente. Armazene-os com segurança usando as opções abaixo.",
   "downloadTxt": "Baixar (txt)",
-  "navigateToDashboardUnavailable": "Este dashboard não existe ou você não tem acesso a ele"
+  "navigateToDashboardUnavailable": "Este dashboard não existe ou você não tem acesso a ele",
+  "sortBy": "Ordenar",
+  "sortNewestFirst": "Mais recentes primeiro",
+  "sortOldestFirst": "Mais antigos primeiro",
+  "sortNameAsc": "Nome A–Z",
+  "sortNameDesc": "Nome Z–A",
+  "filterByProfile": "Filtrar por perfil",
+  "allProfiles": "Todos os perfis",
+  "auditLogTypes": "Tipos de log de auditoria",
+  "fullScreen": "Tela cheia",
+  "exitFullScreen": "Sair da tela cheia"
 }

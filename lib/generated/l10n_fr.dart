@@ -1121,6 +1121,10 @@ class SFr extends S {
   String get actionTypeChangeOwner => 'Propriétaire changé';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Usage hors production confirmé';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Vous n’avez pas les autorisations pour effectuer cette opération !';
 
@@ -1667,4 +1671,34 @@ class SFr extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Ce tableau de bord n’existe pas ou vous n’y avez pas accès';
+
+  @override
+  String get sortBy => 'Trier';
+
+  @override
+  String get sortNewestFirst => 'Plus récents d\'abord';
+
+  @override
+  String get sortOldestFirst => 'Plus anciens d\'abord';
+
+  @override
+  String get sortNameAsc => 'Nom A–Z';
+
+  @override
+  String get sortNameDesc => 'Nom Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrer par profil';
+
+  @override
+  String get allProfiles => 'Tous les profils';
+
+  @override
+  String get auditLogTypes => 'Types de journal d’audit';
+
+  @override
+  String get fullScreen => 'Plein écran';
+
+  @override
+  String get exitFullScreen => 'Quitter le plein écran';
 }

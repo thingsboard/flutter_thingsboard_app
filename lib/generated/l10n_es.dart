@@ -1123,6 +1123,10 @@ class SEs extends S {
   String get actionTypeChangeOwner => 'Propietario cambiado';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Uso fuera de producción confirmado';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       '¡No tienes permisos para realizar esta operación!';
 
@@ -1669,4 +1673,34 @@ class SEs extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Este tablero no existe o no tienes acceso a él';
+
+  @override
+  String get sortBy => 'Ordenar';
+
+  @override
+  String get sortNewestFirst => 'Más recientes primero';
+
+  @override
+  String get sortOldestFirst => 'Más antiguos primero';
+
+  @override
+  String get sortNameAsc => 'Nombre A–Z';
+
+  @override
+  String get sortNameDesc => 'Nombre Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrar por perfil';
+
+  @override
+  String get allProfiles => 'Todos los perfiles';
+
+  @override
+  String get auditLogTypes => 'Tipos de registro de auditoría';
+
+  @override
+  String get fullScreen => 'Pantalla completa';
+
+  @override
+  String get exitFullScreen => 'Salir de pantalla completa';
 }

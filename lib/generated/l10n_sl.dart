@@ -1124,6 +1124,10 @@ class SSl extends S {
   String get actionTypeChangeOwner => 'Lastnik spremenjen';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Potrjena neprodukcijska uporaba';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Nimate dovoljenj za izvedbo te operacije!';
 
@@ -1672,4 +1676,34 @@ class SSl extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Ta nadzorna plošča ne obstaja ali do nje nimate dostopa';
+
+  @override
+  String get sortBy => 'Razvrsti';
+
+  @override
+  String get sortNewestFirst => 'Najnovejše najprej';
+
+  @override
+  String get sortOldestFirst => 'Najstarejše najprej';
+
+  @override
+  String get sortNameAsc => 'Ime A–Ž';
+
+  @override
+  String get sortNameDesc => 'Ime Ž–A';
+
+  @override
+  String get filterByProfile => 'Filtriraj po profilu';
+
+  @override
+  String get allProfiles => 'Vsi profili';
+
+  @override
+  String get auditLogTypes => 'Vrste revizijskega dnevnika';
+
+  @override
+  String get fullScreen => 'Celozaslonski način';
+
+  @override
+  String get exitFullScreen => 'Zapri celozaslonski način';
 }

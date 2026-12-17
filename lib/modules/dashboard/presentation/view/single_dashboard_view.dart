@@ -10,8 +10,10 @@ import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/dashboard/di/dashboards_di.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/controller/dashboard_controller.dart';
+import 'package:thingsboard_app/modules/dashboard/presentation/providers/dashboard_full_screen_provider.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/view/dashboard_permission_error_view.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_back_handler.dart';
+import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_full_screen.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_widget.dart';
 import 'package:thingsboard_app/utils/services/custom_translation/i_custom_translation_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
@@ -57,81 +59,88 @@ class _SingleDashboardViewState extends ConsumerState<SingleDashboardView>
       return const DashboardPermissionErrorView();
     }
 
+    final fullScreen = ref.watch(dashboardFullScreenProvider);
     return Scaffold(
-      appBar: TbAppBar(
-        leading: context.canPop()
-            ? IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: _handleBack,
-              )
-            : null,
-        elevation: 1,
-        shadowColor: Colors.transparent,
-        title: ValueListenableBuilder<String>(
-          valueListenable: dashboardTitleValue,
-          builder: (context, title, widget) {
-            return Text(
-              title,
-              textDirection: contentDirection(context, title),
-              textAlign: layoutStart(context),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            );
-          },
-        ),
-        actions: [
-          ValueListenableBuilder<bool>(
-            valueListenable: hasRightLayout,
-            builder: (context, hasRightLayout, widget) {
-              if (hasRightLayout) {
-                return IconButton(
-                  onPressed: () => _dashboardController?.toggleRightLayout(),
-                  icon: AnimatedIcon(
-                    progress: rightLayoutMenuAnimation,
-                    icon: AnimatedIcons.menu_close,
-                  ),
-                );
-              } else {
-                return const SizedBox.shrink();
-              }
-            },
-          ),
-        ],
-        canGoBack: canGoBack,
-      ),
+      appBar: fullScreen
+          ? null
+          : TbAppBar(
+              leading: context.canPop()
+                  ? IconButton(
+                      icon: const Icon(Icons.arrow_back),
+                      onPressed: _handleBack,
+                    )
+                  : null,
+              elevation: 1,
+              shadowColor: Colors.transparent,
+              title: ValueListenableBuilder<String>(
+                valueListenable: dashboardTitleValue,
+                builder: (context, title, widget) {
+                  return Text(
+                    title,
+                    textDirection: contentDirection(context, title),
+                    textAlign: layoutStart(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  );
+                },
+              ),
+              actions: [
+                const DashboardFullScreenButton(),
+                ValueListenableBuilder<bool>(
+                  valueListenable: hasRightLayout,
+                  builder: (context, hasRightLayout, widget) {
+                    if (hasRightLayout) {
+                      return IconButton(
+                        onPressed: () =>
+                            _dashboardController?.toggleRightLayout(),
+                        icon: AnimatedIcon(
+                          progress: rightLayoutMenuAnimation,
+                          icon: AnimatedIcons.menu_close,
+                        ),
+                      );
+                    } else {
+                      return const SizedBox.shrink();
+                    }
+                  },
+                ),
+              ],
+              canGoBack: canGoBack,
+            ),
       body: DashboardBackHandler(
         onBack: _handleBack,
-        child: SafeArea(
-          child: DashboardWidget(
-            titleCallback: (title) {
-              dashboardTitleValue.value = getIt<ICustomTranslationService>()
-                  .translate(widget.title ?? title);
-            },
-            controllerCallback: (controller, _) {
-              _dashboardController = controller;
-              controller.hasRightLayout.addListener(() {
-                hasRightLayout.value = controller.hasRightLayout.value;
-              });
-              controller.rightLayoutOpened.addListener(() {
-                if (controller.rightLayoutOpened.value) {
-                  rightLayoutMenuController.forward();
-                } else {
-                  rightLayoutMenuController.reverse();
-                }
-              });
-
-              controller.canGoBack.addListener(() {
-                setState(() {
-                  canGoBack = controller.canGoBack.value;
+        child: DashboardFullScreenArea(
+          child: SafeArea(
+            child: DashboardWidget(
+              titleCallback: (title) {
+                dashboardTitleValue.value = getIt<ICustomTranslationService>()
+                    .translate(widget.title ?? title);
+              },
+              controllerCallback: (controller, _) {
+                _dashboardController = controller;
+                controller.hasRightLayout.addListener(() {
+                  hasRightLayout.value = controller.hasRightLayout.value;
                 });
-              });
+                controller.rightLayoutOpened.addListener(() {
+                  if (controller.rightLayoutOpened.value) {
+                    rightLayoutMenuController.forward();
+                  } else {
+                    rightLayoutMenuController.reverse();
+                  }
+                });
 
-              controller.openDashboard(
-                widget.id,
-                state: widget.state,
-                hideToolbar: widget.hideToolbar,
-              );
-            },
+                controller.canGoBack.addListener(() {
+                  setState(() {
+                    canGoBack = controller.canGoBack.value;
+                  });
+                });
+
+                controller.openDashboard(
+                  widget.id,
+                  state: widget.state,
+                  hideToolbar: widget.hideToolbar,
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -139,6 +148,10 @@ class _SingleDashboardViewState extends ConsumerState<SingleDashboardView>
   }
 
   Future<void> _handleBack() async {
+    if (ref.read(dashboardFullScreenProvider)) {
+      ref.read(dashboardFullScreenProvider.notifier).exit();
+      return;
+    }
     if (await DashboardBackHandler.tryNavigateBack(_dashboardController)) {
       return;
     }

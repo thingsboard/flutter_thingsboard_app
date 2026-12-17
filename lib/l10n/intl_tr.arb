@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Herkese açık yapıldı",
   "actionTypeMadePrivate": "Özel yapıldı",
   "actionTypeChangeOwner": "Sahip değiştirildi",
+  "actionTypeNonProductionConfirmed": "Üretim dışı kullanım onaylandı",
   "youDontHavePermissionsToPerformThisOperation": "Bu işlemi gerçekleştirmek için izniniz yok!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Bu işlemi tamamlamak için izinleriniz yeterli görünmüyor",
   "fieldIsRequired": "{field} gereklidir.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Kodları yazdırın; böylece hesabınıza giriş yapmanız gerektiğinde elinizin altında olur. Her yedek kod yalnızca bir kez kullanılabilir.",
   "backupCodesWarning": "Bu sayfadan ayrıldığınızda, bu kodlar tekrar gösterilemez. Aşağıdaki seçenekleri kullanarak güvenli bir şekilde saklayın.",
   "downloadTxt": "İndir (txt)",
-  "navigateToDashboardUnavailable": "Bu pano mevcut değil veya erişiminiz yok"
+  "navigateToDashboardUnavailable": "Bu pano mevcut değil veya erişiminiz yok",
+  "sortBy": "Sırala",
+  "sortNewestFirst": "Önce en yeni",
+  "sortOldestFirst": "Önce en eski",
+  "sortNameAsc": "Ad A–Z",
+  "sortNameDesc": "Ad Z–A",
+  "filterByProfile": "Profile göre filtrele",
+  "allProfiles": "Tüm profiller",
+  "auditLogTypes": "Denetim günlüğü türleri",
+  "fullScreen": "Tam ekran",
+  "exitFullScreen": "Tam ekrandan çık"
 }

@@ -6,6 +6,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
+import 'package:thingsboard_app/core/entity/entity_list_controls.dart';
 import 'package:thingsboard_app/modules/device/presentation/view/device_details_page.dart';
 import 'package:thingsboard_app/modules/device/presentation/view/devices_list_page.dart';
 import 'package:thingsboard_app/modules/device/presentation/view/devices_main_page.dart';
@@ -32,6 +33,7 @@ final deviceRoutes = [
             searchMode: searchMode,
             deviceType: deviceType,
             active: active,
+            sort: EntitySortOption.fromName(state.uri.queryParameters['sort']),
           );
         },
       ),
@@ -50,6 +52,7 @@ final deviceRoutes = [
         searchMode: searchMode,
         deviceType: deviceType,
         active: active,
+        sort: EntitySortOption.fromName(state.uri.queryParameters['sort']),
       );
     },
   ),

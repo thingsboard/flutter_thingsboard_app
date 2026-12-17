@@ -1115,6 +1115,10 @@ class SNl extends S {
   String get actionTypeChangeOwner => 'Eigenaar gewijzigd';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Niet-productiegebruik bevestigd';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Je hebt geen rechten om deze bewerking uit te voeren!';
 
@@ -1659,6 +1663,36 @@ class SNl extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Dit dashboard bestaat niet of je hebt er geen toegang toe';
+
+  @override
+  String get sortBy => 'Sorteren';
+
+  @override
+  String get sortNewestFirst => 'Nieuwste eerst';
+
+  @override
+  String get sortOldestFirst => 'Oudste eerst';
+
+  @override
+  String get sortNameAsc => 'Naam A–Z';
+
+  @override
+  String get sortNameDesc => 'Naam Z–A';
+
+  @override
+  String get filterByProfile => 'Filteren op profiel';
+
+  @override
+  String get allProfiles => 'Alle profielen';
+
+  @override
+  String get auditLogTypes => 'Auditlogtypen';
+
+  @override
+  String get fullScreen => 'Volledig scherm';
+
+  @override
+  String get exitFullScreen => 'Volledig scherm sluiten';
 }
 
 /// The translations for Dutch Flemish, as used in Belgium (`nl_BE`).

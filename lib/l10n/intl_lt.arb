@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Padaryta viešu",
   "actionTypeMadePrivate": "Padaryta privačiu",
   "actionTypeChangeOwner": "Savininkas pakeistas",
+  "actionTypeNonProductionConfirmed": "Patvirtintas naudojimas ne gamybos tikslais",
   "youDontHavePermissionsToPerformThisOperation": "Neturite leidimų atlikti šio veiksmo!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Panašu, kad jūsų leidimų nepakanka šiam veiksmui atlikti",
   "fieldIsRequired": "{field} yra privalomas laukas.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Atsispausdinkite kodus, kad jie būtų po ranka, kai prireiks jais prisijungti prie savo paskyros. Kiekvieną atsarginį kodą galite naudoti vieną kartą.",
   "backupCodesWarning": "Kai išeisite iš šio puslapio, šių kodų nebebus galima parodyti dar kartą. Išsaugokite juos saugioje vietoje naudodami toliau pateiktas parinktis.",
   "downloadTxt": "Atsisiųsti (txt)",
-  "navigateToDashboardUnavailable": "Šis skydelis neegzistuoja arba neturite prie jo prieigos"
+  "navigateToDashboardUnavailable": "Šis skydelis neegzistuoja arba neturite prie jo prieigos",
+  "sortBy": "Rikiuoti",
+  "sortNewestFirst": "Naujausi pirmiau",
+  "sortOldestFirst": "Seniausi pirmiau",
+  "sortNameAsc": "Pavadinimas A–Z",
+  "sortNameDesc": "Pavadinimas Z–A",
+  "filterByProfile": "Filtruoti pagal profilį",
+  "allProfiles": "Visi profiliai",
+  "auditLogTypes": "Audito žurnalo tipai",
+  "fullScreen": "Visas ekranas",
+  "exitFullScreen": "Išeiti iš viso ekrano"
 }

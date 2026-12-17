@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Nastavljeno kot javno",
   "actionTypeMadePrivate": "Nastavljeno kot zasebno",
   "actionTypeChangeOwner": "Lastnik spremenjen",
+  "actionTypeNonProductionConfirmed": "Potrjena neprodukcijska uporaba",
   "youDontHavePermissionsToPerformThisOperation": "Nimate dovoljenj za izvedbo te operacije!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Videti je, da vaša dovoljenja ne zadostujejo za izvedbo te operacije",
   "fieldIsRequired": "{field} je obvezno polje.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Natisnite kode, da jih boste imeli pri roki, ko jih boste potrebovali za prijavo v račun. Vsako rezervno kodo lahko uporabite samo enkrat.",
   "backupCodesWarning": "Ko zapustite to stran, teh kod ne bo več mogoče prikazati. Varno jih shranite s spodnjimi možnostmi.",
   "downloadTxt": "Prenesi (txt)",
-  "navigateToDashboardUnavailable": "Ta nadzorna plošča ne obstaja ali do nje nimate dostopa"
+  "navigateToDashboardUnavailable": "Ta nadzorna plošča ne obstaja ali do nje nimate dostopa",
+  "sortBy": "Razvrsti",
+  "sortNewestFirst": "Najnovejše najprej",
+  "sortOldestFirst": "Najstarejše najprej",
+  "sortNameAsc": "Ime A–Ž",
+  "sortNameDesc": "Ime Ž–A",
+  "filterByProfile": "Filtriraj po profilu",
+  "allProfiles": "Vsi profili",
+  "auditLogTypes": "Vrste revizijskega dnevnika",
+  "fullScreen": "Celozaslonski način",
+  "exitFullScreen": "Zapri celozaslonski način"
 }

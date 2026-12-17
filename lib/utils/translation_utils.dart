@@ -180,6 +180,8 @@ extension ActionTypeTranslationUtils on ActionType {
       ActionType.MADE_PUBLIC => S.of(context).actionTypeMadePublic,
       ActionType.MADE_PRIVATE => S.of(context).actionTypeMadePrivate,
       ActionType.CHANGE_OWNER => S.of(context).actionTypeChangeOwner,
+      ActionType.NON_PRODUCTION_CONFIRMED =>
+        S.of(context).actionTypeNonProductionConfirmed,
       _ => '',
     };
   }

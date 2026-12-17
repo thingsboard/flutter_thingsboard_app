@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Made Public",
   "actionTypeMadePrivate": "Made Private",
   "actionTypeChangeOwner": "Owner Changed",
+  "actionTypeNonProductionConfirmed": "Non-Production Use Confirmed",
   "youDontHavePermissionsToPerformThisOperation": "You don't have permissions to perform this operation!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "It looks like your permissions aren't sufficient to complete this operation",
   "fieldIsRequired": "{field} is required.",
@@ -583,5 +584,15 @@
   "backupCodesDescription": "Print out the codes so you have them handy when you need to use them to log in to your account. You can use each backup code once.",
   "backupCodesWarning": "Once you leave this page, these codes cannot be shown again. Store them safely using the options below.",
   "downloadTxt": "Download (txt)",
-  "navigateToDashboardUnavailable": "This dashboard doesn't exist or you don't have access to it"
+  "navigateToDashboardUnavailable": "This dashboard doesn't exist or you don't have access to it",
+  "sortBy": "Sort",
+  "sortNewestFirst": "Newest first",
+  "sortOldestFirst": "Oldest first",
+  "sortNameAsc": "Name A–Z",
+  "sortNameDesc": "Name Z–A",
+  "filterByProfile": "Filter by profile",
+  "allProfiles": "All profiles",
+  "auditLogTypes": "Audit log types",
+  "fullScreen": "Full screen",
+  "exitFullScreen": "Exit full screen"
 }

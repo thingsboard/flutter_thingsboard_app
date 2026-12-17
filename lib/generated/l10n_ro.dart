@@ -1127,6 +1127,10 @@ class SRo extends S {
   String get actionTypeChangeOwner => 'Proprietar schimbat';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Utilizare în afara producției confirmată';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Nu aveți permisiunea de a efectua această operațiune!';
 
@@ -1674,4 +1678,34 @@ class SRo extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Acest tablou de bord nu există sau nu aveți acces la el';
+
+  @override
+  String get sortBy => 'Sortează';
+
+  @override
+  String get sortNewestFirst => 'Cele mai noi întâi';
+
+  @override
+  String get sortOldestFirst => 'Cele mai vechi întâi';
+
+  @override
+  String get sortNameAsc => 'Nume A–Z';
+
+  @override
+  String get sortNameDesc => 'Nume Z–A';
+
+  @override
+  String get filterByProfile => 'Filtrează după profil';
+
+  @override
+  String get allProfiles => 'Toate profilurile';
+
+  @override
+  String get auditLogTypes => 'Tipuri de jurnal de audit';
+
+  @override
+  String get fullScreen => 'Ecran complet';
+
+  @override
+  String get exitFullScreen => 'Ieși din ecranul complet';
 }

@@ -56,40 +56,44 @@ class _AlarmsPageState extends State<AlarmsPage>
                     style: TbTextStyles.titleXs,
                   ),
                   actions: [
-                    Stack(
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.filter_list),
-                          onPressed: () {
-                            _preloadPageCtrl.animateToPage(
-                              1,
-                              duration: const Duration(milliseconds: 400),
-                              curve: Curves.easeInOut,
-                            );
-                          },
-                        ),
-                        BlocBuilder<AlarmBloc, AlarmsState>(
-                          builder: (context, state) {
-                            if (state is AlarmsFilterActivatedState) {
-                              return PositionedDirectional(
-                                end: 13,
-                                top: 13,
-                                child: Container(
-                                  height: 8,
-                                  width: 8,
-                                  decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.white),
-                                    borderRadius: BorderRadius.circular(16),
-                                    color: Theme.of(context).primaryColor,
-                                  ),
-                                ),
+                    // AppBar stretches its actions to the toolbar height, and
+                    // a Stack would keep the button at the top.
+                    Center(
+                      child: Stack(
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.filter_list),
+                            onPressed: () {
+                              _preloadPageCtrl.animateToPage(
+                                1,
+                                duration: const Duration(milliseconds: 400),
+                                curve: Curves.easeInOut,
                               );
-                            }
+                            },
+                          ),
+                          BlocBuilder<AlarmBloc, AlarmsState>(
+                            builder: (context, state) {
+                              if (state is AlarmsFilterActivatedState) {
+                                return PositionedDirectional(
+                                  end: 13,
+                                  top: 13,
+                                  child: Container(
+                                    height: 8,
+                                    width: 8,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: Colors.white),
+                                      borderRadius: BorderRadius.circular(16),
+                                      color: Theme.of(context).primaryColor,
+                                    ),
+                                  ),
+                                );
+                              }
 
-                            return const SizedBox.shrink();
-                          },
-                        ),
-                      ],
+                              return const SizedBox.shrink();
+                            },
+                          ),
+                        ],
+                      ),
                     ),
                     IconButton(
                       icon: const Icon(Icons.search),

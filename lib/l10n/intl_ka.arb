@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "საჯაროდ გადაქცეულია",
   "actionTypeMadePrivate": "პრივატულად გადაქცეულია",
   "actionTypeChangeOwner": "მფლობელი შეცვლილია",
+  "actionTypeNonProductionConfirmed": "არასაწარმოო გამოყენება დადასტურებულია",
   "youDontHavePermissionsToPerformThisOperation": "თქვენ არ გაქვთ ამ ოპერაციის შესრულების უფლება!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "როგორც ჩანს, თქვენი უფლებები საკმარისი არ არის ამ ოპერაციის დასასრულებლად",
   "fieldIsRequired": "{field} სავალდებულოა.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "ამობეჭდეთ კოდები, რომ ხელთ გქონდეთ, როცა ანგარიშში შესასვლელად დაგჭირდებათ. თითოეული სარეზერვო კოდის გამოყენება მხოლოდ ერთხელ შეგიძლიათ.",
   "backupCodesWarning": "ამ გვერდის დატოვების შემდეგ ეს კოდები ხელახლა ვეღარ გამოჩნდება. შეინახეთ ისინი უსაფრთხოდ ქვემოთ მოცემული ვარიანტებით.",
   "downloadTxt": "ჩამოტვირთვა (txt)",
-  "navigateToDashboardUnavailable": "ეს სამუშაო დაფა არ არსებობს ან მასზე წვდომა არ გაქვთ"
+  "navigateToDashboardUnavailable": "ეს სამუშაო დაფა არ არსებობს ან მასზე წვდომა არ გაქვთ",
+  "sortBy": "დალაგება",
+  "sortNewestFirst": "ჯერ უახლესი",
+  "sortOldestFirst": "ჯერ უძველესი",
+  "sortNameAsc": "სახელი A–Z",
+  "sortNameDesc": "სახელი Z–A",
+  "filterByProfile": "პროფილით გაფილტვრა",
+  "allProfiles": "ყველა პროფილი",
+  "auditLogTypes": "აუდიტის ჟურნალის ტიპები",
+  "fullScreen": "სრული ეკრანი",
+  "exitFullScreen": "სრული ეკრანიდან გასვლა"
 }

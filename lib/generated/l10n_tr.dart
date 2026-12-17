@@ -1114,6 +1114,10 @@ class STr extends S {
   String get actionTypeChangeOwner => 'Sahip değiştirildi';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Üretim dışı kullanım onaylandı';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Bu işlemi gerçekleştirmek için izniniz yok!';
 
@@ -1655,4 +1659,34 @@ class STr extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Bu pano mevcut değil veya erişiminiz yok';
+
+  @override
+  String get sortBy => 'Sırala';
+
+  @override
+  String get sortNewestFirst => 'Önce en yeni';
+
+  @override
+  String get sortOldestFirst => 'Önce en eski';
+
+  @override
+  String get sortNameAsc => 'Ad A–Z';
+
+  @override
+  String get sortNameDesc => 'Ad Z–A';
+
+  @override
+  String get filterByProfile => 'Profile göre filtrele';
+
+  @override
+  String get allProfiles => 'Tüm profiller';
+
+  @override
+  String get auditLogTypes => 'Denetim günlüğü türleri';
+
+  @override
+  String get fullScreen => 'Tam ekran';
+
+  @override
+  String get exitFullScreen => 'Tam ekrandan çık';
 }

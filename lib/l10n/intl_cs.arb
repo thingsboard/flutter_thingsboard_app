@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Zveřejněno",
   "actionTypeMadePrivate": "Nastaveno jako soukromé",
   "actionTypeChangeOwner": "Vlastník změněn",
+  "actionTypeNonProductionConfirmed": "Neprodukční použití potvrzeno",
   "youDontHavePermissionsToPerformThisOperation": "Nemáte oprávnění k provedení této operace!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Zdá se, že vaše oprávnění nejsou dostatečná k provedení této operace",
   "fieldIsRequired": "{field} je povinný údaj.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Vytiskněte si kódy, abyste je měli po ruce, až je budete potřebovat k přihlášení ke svému účtu. Každý záložní kód lze použít pouze jednou.",
   "backupCodesWarning": "Jakmile tuto stránku opustíte, tyto kódy již nebude možné znovu zobrazit. Bezpečně si je uložte pomocí níže uvedených možností.",
   "downloadTxt": "Stáhnout (txt)",
-  "navigateToDashboardUnavailable": "Tento dashboard neexistuje nebo k němu nemáte přístup"
+  "navigateToDashboardUnavailable": "Tento dashboard neexistuje nebo k němu nemáte přístup",
+  "sortBy": "Řadit",
+  "sortNewestFirst": "Nejnovější první",
+  "sortOldestFirst": "Nejstarší první",
+  "sortNameAsc": "Název A–Z",
+  "sortNameDesc": "Název Z–A",
+  "filterByProfile": "Filtrovat podle profilu",
+  "allProfiles": "Všechny profily",
+  "auditLogTypes": "Typy auditních záznamů",
+  "fullScreen": "Celá obrazovka",
+  "exitFullScreen": "Ukončit celou obrazovku"
 }

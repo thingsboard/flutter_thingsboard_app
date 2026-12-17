@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Ορίστηκε ως δημόσιο",
   "actionTypeMadePrivate": "Ορίστηκε ως ιδιωτικό",
   "actionTypeChangeOwner": "Ο ιδιοκτήτης άλλαξε",
+  "actionTypeNonProductionConfirmed": "Επιβεβαιώθηκε χρήση εκτός παραγωγής",
   "youDontHavePermissionsToPerformThisOperation": "Δεν έχετε δικαιώματα για την εκτέλεση αυτής της λειτουργίας!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Φαίνεται ότι τα δικαιώματά σας δεν επαρκούν για την ολοκλήρωση αυτής της λειτουργίας",
   "fieldIsRequired": "{field} απαιτείται.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Εκτυπώστε τους κωδικούς ώστε να τους έχετε διαθέσιμους όταν χρειαστεί να τους χρησιμοποιήσετε για σύνδεση στον λογαριασμό σας. Μπορείτε να χρησιμοποιήσετε κάθε εφεδρικό κωδικό μία φορά.",
   "backupCodesWarning": "Μόλις φύγετε από αυτή τη σελίδα, αυτοί οι κωδικοί δεν μπορούν να εμφανιστούν ξανά. Αποθηκεύστε τους με ασφάλεια χρησιμοποιώντας τις παρακάτω επιλογές.",
   "downloadTxt": "Λήψη (txt)",
-  "navigateToDashboardUnavailable": "Αυτός ο πίνακας ελέγχου δεν υπάρχει ή δεν έχετε πρόσβαση σε αυτόν"
+  "navigateToDashboardUnavailable": "Αυτός ο πίνακας ελέγχου δεν υπάρχει ή δεν έχετε πρόσβαση σε αυτόν",
+  "sortBy": "Ταξινόμηση",
+  "sortNewestFirst": "Νεότερα πρώτα",
+  "sortOldestFirst": "Παλαιότερα πρώτα",
+  "sortNameAsc": "Όνομα Α–Ω",
+  "sortNameDesc": "Όνομα Ω–Α",
+  "filterByProfile": "Φιλτράρισμα κατά προφίλ",
+  "allProfiles": "Όλα τα προφίλ",
+  "auditLogTypes": "Τύποι καταγραφής ελέγχου",
+  "fullScreen": "Πλήρης οθόνη",
+  "exitFullScreen": "Έξοδος από πλήρη οθόνη"
 }

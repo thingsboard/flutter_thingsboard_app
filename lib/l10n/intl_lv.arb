@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Padarīts publisks",
   "actionTypeMadePrivate": "Padarīts privāts",
   "actionTypeChangeOwner": "Īpašnieks mainīts",
+  "actionTypeNonProductionConfirmed": "Neražošanas lietojums apstiprināts",
   "youDontHavePermissionsToPerformThisOperation": "Jums nav atļauju veikt šo darbību!",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Šķiet, ka jūsu atļaujas nav pietiekamas šīs darbības veikšanai",
   "fieldIsRequired": "{field} ir obligāts lauks.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Izdrukājiet kodus, lai tie būtu pie rokas, kad tie būs nepieciešami, lai pierakstītos savā kontā. Katru rezerves kodu var izmantot vienu reizi.",
   "backupCodesWarning": "Pēc šīs lapas aizvēršanas šos kodus vairs nevarēs parādīt. Saglabājiet tos drošā vietā, izmantojot tālāk norādītās iespējas.",
   "downloadTxt": "Lejupielādēt (txt)",
-  "navigateToDashboardUnavailable": "Šis infopanelis neeksistē vai jums nav tam piekļuves"
+  "navigateToDashboardUnavailable": "Šis infopanelis neeksistē vai jums nav tam piekļuves",
+  "sortBy": "Kārtot",
+  "sortNewestFirst": "Jaunākie vispirms",
+  "sortOldestFirst": "Vecākie vispirms",
+  "sortNameAsc": "Nosaukums A–Z",
+  "sortNameDesc": "Nosaukums Z–A",
+  "filterByProfile": "Filtrēt pēc profila",
+  "allProfiles": "Visi profili",
+  "auditLogTypes": "Audita žurnāla veidi",
+  "fullScreen": "Pilnekrāna režīms",
+  "exitFullScreen": "Iziet no pilnekrāna režīma"
 }

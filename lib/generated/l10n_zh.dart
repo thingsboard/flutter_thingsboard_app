@@ -1092,6 +1092,9 @@ class SZh extends S {
   String get actionTypeChangeOwner => '所有者已变更';
 
   @override
+  String get actionTypeNonProductionConfirmed => '已确认非生产用途';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation => '您没有权限执行此操作！';
 
   @override
@@ -1595,6 +1598,36 @@ class SZh extends S {
 
   @override
   String get navigateToDashboardUnavailable => '此仪表板不存在或您没有访问权限';
+
+  @override
+  String get sortBy => '排序';
+
+  @override
+  String get sortNewestFirst => '最新优先';
+
+  @override
+  String get sortOldestFirst => '最早优先';
+
+  @override
+  String get sortNameAsc => '名称 A–Z';
+
+  @override
+  String get sortNameDesc => '名称 Z–A';
+
+  @override
+  String get filterByProfile => '按配置文件筛选';
+
+  @override
+  String get allProfiles => '所有配置文件';
+
+  @override
+  String get auditLogTypes => '审计日志类型';
+
+  @override
+  String get fullScreen => '全屏';
+
+  @override
+  String get exitFullScreen => '退出全屏';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -2691,6 +2724,9 @@ class SZhTw extends SZh {
   String get actionTypeChangeOwner => '所有者已變更';
 
   @override
+  String get actionTypeNonProductionConfirmed => '已確認用於非正式環境';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation => '您沒有執行此操作的權限！';
 
   @override
@@ -3198,4 +3234,34 @@ class SZhTw extends SZh {
 
   @override
   String get navigateToDashboardUnavailable => '此儀表板不存在，或您沒有存取權限';
+
+  @override
+  String get sortBy => '排序';
+
+  @override
+  String get sortNewestFirst => '最新優先';
+
+  @override
+  String get sortOldestFirst => '最舊優先';
+
+  @override
+  String get sortNameAsc => '名稱 A–Z';
+
+  @override
+  String get sortNameDesc => '名稱 Z–A';
+
+  @override
+  String get filterByProfile => '依設定檔篩選';
+
+  @override
+  String get allProfiles => '所有設定檔';
+
+  @override
+  String get auditLogTypes => '稽核記錄類型';
+
+  @override
+  String get fullScreen => '全螢幕';
+
+  @override
+  String get exitFullScreen => '退出全螢幕';
 }

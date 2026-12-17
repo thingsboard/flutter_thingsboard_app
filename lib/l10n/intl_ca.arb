@@ -369,6 +369,7 @@
   "actionTypeMadePublic": "Fet públic",
   "actionTypeMadePrivate": "Fet privat",
   "actionTypeChangeOwner": "Propietari canviat",
+  "actionTypeNonProductionConfirmed": "Ús no productiu confirmat",
   "youDontHavePermissionsToPerformThisOperation": "No teniu permisos per realitzar aquesta operació.",
   "itLooksLikeYourPermissionsArentSufficientToCompleteThis": "Sembla que els vostres permisos no són suficients per completar aquesta operació",
   "fieldIsRequired": "{field} és un camp obligatori.",
@@ -572,5 +573,15 @@
   "backupCodesDescription": "Imprimiu els codis per tenir-los a mà quan els necessiteu per iniciar la sessió al vostre compte. Podeu utilitzar cada codi de reserva una sola vegada.",
   "backupCodesWarning": "Un cop sortiu d'aquesta pàgina, aquests codis no es podran tornar a mostrar. Deseu-los de manera segura amb les opcions següents.",
   "downloadTxt": "Baixa (txt)",
-  "navigateToDashboardUnavailable": "Aquest tauler no existeix o no hi teniu accés"
+  "navigateToDashboardUnavailable": "Aquest tauler no existeix o no hi teniu accés",
+  "sortBy": "Ordena",
+  "sortNewestFirst": "Més recents primer",
+  "sortOldestFirst": "Més antics primer",
+  "sortNameAsc": "Nom A–Z",
+  "sortNameDesc": "Nom Z–A",
+  "filterByProfile": "Filtra per perfil",
+  "allProfiles": "Tots els perfils",
+  "auditLogTypes": "Tipus de registre d'auditoria",
+  "fullScreen": "Pantalla completa",
+  "exitFullScreen": "Surt de la pantalla completa"
 }
