@@ -9,12 +9,6 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 class DashboardsQueryCtrl extends SearchablePageKeyController<PageLink> {
   DashboardsQueryCtrl() : super(PageLink(20));
 
-  void onSortOrder(SortOrder sortOrder) {
-    value.pageKey.page = 0;
-    value.pageKey.sortOrder = sortOrder;
-    notifyListeners();
-  }
-
   @override
   PageLink nextPageKey(PageLink pageKey) {
     return pageKey.nextPageLink();

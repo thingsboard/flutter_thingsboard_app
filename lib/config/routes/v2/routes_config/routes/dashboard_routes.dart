@@ -6,7 +6,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/home_routes.dart';
-import 'package:thingsboard_app/core/entity/entity_list_controls.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/entites/dashboard_arguments.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/view/dashboards_page.dart';
@@ -19,9 +18,8 @@ final dashboardRoutes = [
     path: DashboardRoutes.dashboards,
     builder: (context, state) => DashboardsPage(
       title: S.of(context).dashboards(2),
-      listControls: true,
+      searchButton: true,
       searchMode: state.uri.queryParameters['search'] == 'true',
-      sort: EntitySortOption.fromName(state.uri.queryParameters['sort']),
     ),
   ),
 

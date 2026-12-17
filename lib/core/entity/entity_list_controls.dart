@@ -25,8 +25,7 @@ enum EntitySortOption {
     nameDesc => S.of(context).sortNameDesc,
   };
 
-  /// The page link sort order; [nameProperty] is `title` for customers and
-  /// dashboards.
+  /// The page link sort order; [nameProperty] is `title` for customers.
   SortOrder toSortOrder({String nameProperty = 'name'}) => switch (this) {
     oldestFirst => SortOrder('createdTime', Direction.ASC),
     nameAsc => SortOrder(nameProperty, Direction.ASC),
