@@ -13,8 +13,12 @@ import 'l10n_de.dart';
 import 'l10n_el.dart';
 import 'l10n_en.dart';
 import 'l10n_es.dart';
+import 'l10n_fi.dart';
 import 'l10n_fr.dart';
+import 'l10n_he.dart';
 import 'l10n_hi.dart';
+import 'l10n_hu.dart';
+import 'l10n_id.dart';
 import 'l10n_it.dart';
 import 'l10n_ja.dart';
 import 'l10n_ka.dart';
@@ -26,7 +30,10 @@ import 'l10n_no.dart';
 import 'l10n_pl.dart';
 import 'l10n_pt.dart';
 import 'l10n_ro.dart';
+import 'l10n_sk.dart';
 import 'l10n_sl.dart';
+import 'l10n_sv.dart';
+import 'l10n_th.dart';
 import 'l10n_tr.dart';
 import 'l10n_uk.dart';
 import 'l10n_vi.dart';
@@ -125,8 +132,12 @@ abstract class S {
     Locale('de'),
     Locale('el'),
     Locale('es'),
+    Locale('fi'),
     Locale('fr'),
+    Locale('he'),
     Locale('hi'),
+    Locale('hu'),
+    Locale('id'),
     Locale('it'),
     Locale('ja'),
     Locale('ka'),
@@ -138,8 +149,12 @@ abstract class S {
     Locale('no'),
     Locale('pl'),
     Locale('pt'),
+    Locale('pt', 'PT'),
     Locale('ro'),
+    Locale('sk'),
     Locale('sl'),
+    Locale('sv'),
+    Locale('th'),
     Locale('tr'),
     Locale('uk'),
     Locale('vi'),
@@ -2995,8 +3010,12 @@ class _SDelegate extends LocalizationsDelegate<S> {
     'el',
     'en',
     'es',
+    'fi',
     'fr',
+    'he',
     'hi',
+    'hu',
+    'id',
     'it',
     'ja',
     'ka',
@@ -3008,7 +3027,10 @@ class _SDelegate extends LocalizationsDelegate<S> {
     'pl',
     'pt',
     'ro',
+    'sk',
     'sl',
+    'sv',
+    'th',
     'tr',
     'uk',
     'vi',
@@ -3027,6 +3049,14 @@ S lookupS(Locale locale) {
         switch (locale.countryCode) {
           case 'BE':
             return SNlBe();
+        }
+        break;
+      }
+    case 'pt':
+      {
+        switch (locale.countryCode) {
+          case 'PT':
+            return SPtPt();
         }
         break;
       }
@@ -3060,10 +3090,18 @@ S lookupS(Locale locale) {
       return SEn();
     case 'es':
       return SEs();
+    case 'fi':
+      return SFi();
     case 'fr':
       return SFr();
+    case 'he':
+      return SHe();
     case 'hi':
       return SHi();
+    case 'hu':
+      return SHu();
+    case 'id':
+      return SId();
     case 'it':
       return SIt();
     case 'ja':
@@ -3086,8 +3124,14 @@ S lookupS(Locale locale) {
       return SPt();
     case 'ro':
       return SRo();
+    case 'sk':
+      return SSk();
     case 'sl':
       return SSl();
+    case 'sv':
+      return SSv();
+    case 'th':
+      return STh();
     case 'tr':
       return STr();
     case 'uk':
