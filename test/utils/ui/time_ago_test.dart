@@ -52,7 +52,7 @@ void main() {
 
   testWidgets('every app language but the ones timeago lacks', (tester) async {
     final english = await format(tester, const Locale('en'));
-    const withoutMessages = {'en', 'ka', 'lt', 'sl'};
+    const withoutMessages = {'en', 'ka', 'lt', 'sk', 'sl'};
     for (final locale in S.supportedLocales) {
       final text = await format(tester, locale);
       if (withoutMessages.contains(locale.languageCode)) {
@@ -67,5 +67,7 @@ void main() {
     expect(await format(tester, const Locale('uk')), '5 хвилин тому');
     expect(await format(tester, const Locale('pt')), 'há 5 minutos');
     expect(await format(tester, const Locale('zh')), '5 分 前');
+    expect(await format(tester, const Locale('sv')), 'för 5 minuter sedan');
+    expect(await format(tester, const Locale('pt', 'PT')), 'há 5 minutos');
   });
 }

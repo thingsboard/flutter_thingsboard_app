@@ -20,8 +20,8 @@ class AppLocale extends _$AppLocale {
 }
 
 /// ThingsBoard stores the user language as `ll_CC` (`de_DE`), one region per
-/// language; the app translations are per language, apart from Chinese and
-/// Belgian Dutch (`nl_BE`).
+/// language; the app translations are per language, apart from Chinese,
+/// Belgian Dutch (`nl_BE`) and European Portuguese (`pt_PT`).
 const _tbLocaleCodes = {
   'ar': 'ar_AE',
   'ca': 'ca_ES',
@@ -31,8 +31,12 @@ const _tbLocaleCodes = {
   'el': 'el_GR',
   'en': 'en_US',
   'es': 'es_ES',
+  'fi': 'fi_FI',
   'fr': 'fr_FR',
+  'he': 'he_IL',
   'hi': 'hi_IN',
+  'hu': 'hu_HU',
+  'id': 'id_ID',
   'it': 'it_IT',
   'ja': 'ja_JP',
   'ka': 'ka_GE',
@@ -44,7 +48,10 @@ const _tbLocaleCodes = {
   'pl': 'pl_PL',
   'pt': 'pt_BR',
   'ro': 'ro_RO',
+  'sk': 'sk_SK',
   'sl': 'sl_SI',
+  'sv': 'sv_SE',
+  'th': 'th_TH',
   'tr': 'tr_TR',
   'uk': 'uk_UA',
   'vi': 'vi_VN',
@@ -60,8 +67,12 @@ const _nativeLanguageNames = {
   'el': 'Ελληνικά',
   'en': 'English',
   'es': 'español',
+  'fi': 'suomi',
   'fr': 'français',
+  'he': 'עברית',
   'hi': 'हिन्दी',
+  'hu': 'magyar',
+  'id': 'Indonesia',
   'it': 'italiano',
   'ja': '日本語',
   'ka': 'ქართული',
@@ -73,8 +84,12 @@ const _nativeLanguageNames = {
   'no': 'norsk',
   'pl': 'polski',
   'pt': 'português (Brasil)',
+  'pt_PT': 'português (Portugal)',
   'ro': 'română',
+  'sk': 'slovenčina',
   'sl': 'slovenščina',
+  'sv': 'svenska',
+  'th': 'ไทย',
   'tr': 'Türkçe',
   'uk': 'українська',
   'vi': 'Tiếng Việt',
@@ -129,7 +144,7 @@ bool _isTraditionalChinese(Locale l) =>
 /// with the language aliases applied and Traditional Chinese sent to `zh_TW`.
 ///
 /// A language the app does not translate loses its region and script first:
-/// otherwise Flutter matches the region alone, and `sv_BE` would get Belgian
+/// otherwise Flutter matches the region alone, and `et_BE` would get Belgian
 /// Dutch instead of the English fallback.
 Locale resolveAppLocale(
   List<Locale>? locales,

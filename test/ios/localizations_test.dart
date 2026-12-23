@@ -27,6 +27,7 @@ void main() {
   const iosNames = {
     'no': 'nb',
     'pt': 'pt-BR',
+    'pt_PT': 'pt-PT',
     'nl_BE': 'nl-BE',
     'zh_CN': 'zh-Hans',
     'zh_TW': 'zh-Hant',
