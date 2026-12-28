@@ -70,4 +70,9 @@ void main() {
     expect(await format(tester, const Locale('sv')), 'för 5 minuter sedan');
     expect(await format(tester, const Locale('pt', 'PT')), 'há 5 minutos');
   });
+
+  testWidgets('Hungarian uses the ago forms', (tester) async {
+    expect(await format(tester, const Locale('hu')), '5 perce');
+    expect(await format(tester, const Locale('hu'), short: true), '5 perce');
+  });
 }

@@ -35,7 +35,8 @@ timeago.LookupMessages? _messages(Locale locale, bool short) =>
       'fr' => short ? timeago.FrShortMessages() : timeago.FrMessages(),
       'he' => short ? timeago.HeShortMessages() : timeago.HeMessages(),
       'hi' => short ? timeago.HiShortMessages() : timeago.HiMessages(),
-      'hu' => short ? timeago.HuShortMessages() : timeago.HuMessages(),
+      // timeago's Hungarian reads «ezelőtt 5 napok e»; ours says «5 napja».
+      'hu' => _HuMessages(short: short),
       'id' => short ? timeago.IdShortMessages() : timeago.IdMessages(),
       'it' => short ? timeago.ItShortMessages() : timeago.ItMessages(),
       // Japanese, Korean and Polish have no short form.
@@ -61,3 +62,46 @@ timeago.LookupMessages? _messages(Locale locale, bool short) =>
       },
       _ => null,
     };
+
+/// Hungarian relative time: the "-ja/-je" ago forms («5 perce», «2 órája»),
+/// which need no prefix or suffix.
+class _HuMessages implements timeago.LookupMessages {
+  const _HuMessages({required this.short});
+
+  final bool short;
+
+  @override
+  String prefixAgo() => '';
+  @override
+  String prefixFromNow() => '';
+  @override
+  String suffixAgo() => '';
+  @override
+  String suffixFromNow() => '';
+  @override
+  String lessThanOneMinute(int seconds) => short ? 'most' : 'néhány másodperce';
+  @override
+  String aboutAMinute(int minutes) => short ? '1 perce' : 'egy perce';
+  @override
+  String minutes(int minutes) => '$minutes perce';
+  @override
+  String aboutAnHour(int minutes) =>
+      short ? '~1 órája' : 'körülbelül egy órája';
+  @override
+  String hours(int hours) => '$hours órája';
+  @override
+  String aDay(int hours) => short ? '1 napja' : 'egy napja';
+  @override
+  String days(int days) => '$days napja';
+  @override
+  String aboutAMonth(int days) =>
+      short ? '~1 hónapja' : 'körülbelül egy hónapja';
+  @override
+  String months(int months) => '$months hónapja';
+  @override
+  String aboutAYear(int year) => short ? '~1 éve' : 'körülbelül egy éve';
+  @override
+  String years(int years) => '$years éve';
+  @override
+  String wordSeparator() => ' ';
+}
