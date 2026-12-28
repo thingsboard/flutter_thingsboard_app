@@ -244,7 +244,7 @@
   "connectionError": "Errore di connessione",
   "failedToConnectToServer": "Connessione al server non riuscita",
   "retry": "Riprova",
-  "mobileDashboardShouldBeConfiguredInDeviceProfile": "La dashboard mobile deve essere configurata nel profilo del dispositivo!",
+  "mobileDashboardShouldBeConfiguredInDeviceProfile": "La dashboard mobile deve essere configurata nel profilo dispositivo!",
   "openWifiSettings": "Apri impostazioni Wi-Fi",
   "connectToTheWifiYouUsuallyUse": "Connettiti al Wi-Fi che usi di solito",
   "returnToTheAppAndTapReadyButton": "Torna all'app e tocca il pulsante Pronto",

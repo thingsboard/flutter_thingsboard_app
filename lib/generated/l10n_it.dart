@@ -773,7 +773,7 @@ class SIt extends S {
 
   @override
   String get mobileDashboardShouldBeConfiguredInDeviceProfile =>
-      'La dashboard mobile deve essere configurata nel profilo del dispositivo!';
+      'La dashboard mobile deve essere configurata nel profilo dispositivo!';
 
   @override
   String get openWifiSettings => 'Apri impostazioni Wi-Fi';
