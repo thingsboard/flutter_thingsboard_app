@@ -36,7 +36,7 @@ class SVi extends S {
   String get assets => 'Tài sản';
 
   @override
-  String get tenants => 'Người thuê';
+  String get tenants => 'Đối tượng thuê';
 
   @override
   String get auditLogs => 'Nhật ký kiểm toán';
@@ -48,7 +48,7 @@ class SVi extends S {
   String get noAssetsFound => 'Không tìm thấy tài sản nào';
 
   @override
-  String get noTenantsFound => 'Không tìm thấy người thuê nào';
+  String get noTenantsFound => 'Không tìm thấy đối tượng thuê nào';
 
   @override
   String get noDevicesFound => 'Không tìm thấy thiết bị nào';
@@ -113,7 +113,7 @@ class SVi extends S {
   String get city => 'Thành phố';
 
   @override
-  String get stateOrProvince => 'Tiểu bang / Tỉnh';
+  String get stateOrProvince => 'Tỉnh/Bang';
 
   @override
   String get postalCode => 'Mã Zip / Mã bưu điện';
@@ -128,17 +128,18 @@ class SVi extends S {
   String get phone => 'Điện thoại';
 
   @override
-  String get alarmClearTitle => 'Xóa cảnh báo';
+  String get alarmClearTitle => 'Giải quyết cảnh báo';
 
   @override
-  String get alarmClearText => 'Bạn có chắc chắn muốn xóa Cảnh báo này không?';
+  String get alarmClearText =>
+      'Bạn có chắc chắn muốn giải quyết cảnh báo này không?';
 
   @override
-  String get alarmAcknowledgeTitle => 'Xác nhận cảnh báo';
+  String get alarmAcknowledgeTitle => 'Ghi nhận cảnh báo';
 
   @override
   String get alarmAcknowledgeText =>
-      'Bạn có chắc chắn muốn xác nhận Cảnh báo này không?';
+      'Bạn có chắc chắn muốn ghi nhận cảnh báo này không?';
 
   @override
   String get assetName => 'Tên tài sản';
@@ -159,7 +160,7 @@ class SVi extends S {
   String get assetDetails => 'Chi tiết tài sản';
 
   @override
-  String get tenantDetails => 'Chi tiết người thuê';
+  String get tenantDetails => 'Chi tiết đối tượng thuê';
 
   @override
   String get entityType => 'Loại thực thể';
@@ -192,16 +193,16 @@ class SVi extends S {
   String get inactiveDevices => 'Không hoạt động';
 
   @override
-  String get alarmStatusActiveAcknowledged => 'Hoạt động Đã xác nhận';
+  String get alarmStatusActiveAcknowledged => 'Hoạt động, đã ghi nhận';
 
   @override
-  String get alarmStatusActiveUnacknowledged => 'Hoạt động Chưa xác nhận';
+  String get alarmStatusActiveUnacknowledged => 'Hoạt động, chưa ghi nhận';
 
   @override
-  String get alarmStatusClearedAcknowledged => 'Đã xóa Đã xác nhận';
+  String get alarmStatusClearedAcknowledged => 'Đã giải quyết, đã ghi nhận';
 
   @override
-  String get alarmStatusClearedUnacknowledged => 'Đã xóa Chưa xác nhận';
+  String get alarmStatusClearedUnacknowledged => 'Đã giải quyết, chưa ghi nhận';
 
   @override
   String get alarmStatusFilterActive => 'Hoạt động';
@@ -210,7 +211,7 @@ class SVi extends S {
   String get systemAdministrator => 'Quản trị viên hệ thống';
 
   @override
-  String get tenantAdministrator => 'Quản trị viên thuê bao';
+  String get tenantAdministrator => 'Quản trị viên đối tượng thuê';
 
   @override
   String get customer => 'Khách hàng';
@@ -478,10 +479,10 @@ class SVi extends S {
   String get addCommentMessage => 'Thêm bình luận...';
 
   @override
-  String get clear => 'Xóa';
+  String get clear => 'Giải quyết';
 
   @override
-  String get acknowledge => 'Xác nhận';
+  String get acknowledge => 'Ghi nhận';
 
   @override
   String get edit => 'Chỉnh sửa';
@@ -680,25 +681,25 @@ class SVi extends S {
   String get alarmSeverityList => 'Danh sách mức độ nghiêm trọng của cảnh báo';
 
   @override
-  String get cleared => 'Đã xóa';
+  String get cleared => 'Đã giải quyết';
 
   @override
-  String get acknowledged => 'Đã xác nhận';
+  String get acknowledged => 'Đã ghi nhận';
 
   @override
-  String get unacknowledged => 'Chưa xác nhận';
+  String get unacknowledged => 'Chưa ghi nhận';
 
   @override
   String get critical => 'Nghiêm trọng';
 
   @override
-  String get major => 'Chính';
+  String get major => 'Cao';
 
   @override
-  String get minor => 'Thứ yếu';
+  String get minor => 'Thấp';
 
   @override
-  String get warning => 'Cảnh báo';
+  String get warning => 'Lưu ý';
 
   @override
   String get indeterminate => 'Không xác định';
@@ -872,10 +873,10 @@ class SVi extends S {
   String get search => 'Tìm kiếm';
 
   @override
-  String get tenant => 'Người thuê';
+  String get tenant => 'Đối tượng thuê';
 
   @override
-  String get tenantProfile => 'Hồ sơ người thuê';
+  String get tenantProfile => 'Hồ sơ đối tượng thuê';
 
   @override
   String get user => 'Người dùng';
@@ -913,10 +914,10 @@ class SVi extends S {
   String get entityView => 'Chế độ xem thực thể';
 
   @override
-  String get widgetsBundle => 'Gói widget';
+  String get widgetsBundle => 'Gói tiện ích';
 
   @override
-  String get widgetType => 'Loại widget';
+  String get widgetType => 'Loại tiện ích';
 
   @override
   String get apiUsageState => 'Trạng thái sử dụng API';
@@ -1006,10 +1007,10 @@ class SVi extends S {
       'Thông tin đăng nhập đã được cập nhật';
 
   @override
-  String get actionTypeAssignedToCustomer => 'Đã gán cho Khách hàng';
+  String get actionTypeAssignedToCustomer => 'Đã gán cho khách hàng';
 
   @override
-  String get actionTypeUnassignedFromCustomer => 'Đã hủy gán khỏi Khách hàng';
+  String get actionTypeUnassignedFromCustomer => 'Đã hủy gán khỏi khách hàng';
 
   @override
   String get actionTypeActivated => 'Đã kích hoạt';
@@ -1033,10 +1034,10 @@ class SVi extends S {
   String get actionTypeRelationsDeleted => 'Tất cả mối quan hệ đã bị xóa';
 
   @override
-  String get actionTypeAlarmAck => 'Đã xác nhận';
+  String get actionTypeAlarmAck => 'Cảnh báo đã được ghi nhận';
 
   @override
-  String get actionTypeAlarmClear => 'Đã xóa';
+  String get actionTypeAlarmClear => 'Cảnh báo đã được giải quyết';
 
   @override
   String get actionTypeAlarmDelete => 'Cảnh báo đã bị xóa';
@@ -1057,10 +1058,10 @@ class SVi extends S {
   String get actionTypeLockout => 'Khóa';
 
   @override
-  String get actionTypeAssignedFromTenant => 'Được gán từ Người thuê';
+  String get actionTypeAssignedFromTenant => 'Đã gán từ đối tượng thuê';
 
   @override
-  String get actionTypeAssignedToTenant => 'Được gán cho Người thuê';
+  String get actionTypeAssignedToTenant => 'Đã gán cho đối tượng thuê';
 
   @override
   String get actionTypeProvisionSuccess => 'Thiết bị đã được cung cấp';
@@ -1081,7 +1082,7 @@ class SVi extends S {
   String get actionTypeUnassignedFromEdge => 'Đã hủy gán khỏi Edge';
 
   @override
-  String get actionTypeAddedComment => 'Đã thêm Bình luận';
+  String get actionTypeAddedComment => 'Bình luận đã được thêm';
 
   @override
   String get actionTypeUpdatedComment => 'Bình luận đã được cập nhật';
