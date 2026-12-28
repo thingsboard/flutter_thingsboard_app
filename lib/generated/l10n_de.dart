@@ -1103,10 +1103,10 @@ class SDe extends S {
   String get actionTypeSmsSent => 'SMS gesendet';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Zur Entitätsgruppe hinzugefügt';
+  String get actionTypeAddedToEntityGroup => 'Zur Gruppe hinzugefügt';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Aus Entitätsgruppe entfernt';
+  String get actionTypeRemovedFromEntityGroup => 'Aus Gruppe entfernt';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
