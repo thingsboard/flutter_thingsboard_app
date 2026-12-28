@@ -1103,15 +1103,14 @@ class SEs extends S {
   String get actionTypeSmsSent => 'SMS enviado';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Agregado al grupo de entidades';
+  String get actionTypeAddedToEntityGroup => 'Agregado al grupo';
 
   @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'Quitado del grupo de entidades';
+  String get actionTypeRemovedFromEntityGroup => 'Quitado del grupo';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
-      'Llamada REST API al motor de reglas';
+      'Llamada a API REST del motor de reglas';
 
   @override
   String get actionTypeMadePublic => 'Hecho público';
@@ -1240,7 +1239,7 @@ class SEs extends S {
   String get goBack => 'Volver';
 
   @override
-  String get done => 'Listo';
+  String get done => 'Hecho';
 
   @override
   String get thisWillMakeYourAccountLessSecure =>
