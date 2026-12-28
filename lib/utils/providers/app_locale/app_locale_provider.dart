@@ -140,8 +140,25 @@ bool _isTraditionalChinese(Locale l) =>
         (l.scriptCode == null &&
             (l.countryCode == 'HK' || l.countryCode == 'MO')));
 
+/// Portuguese regions that write the European norm: CLDR gives them `pt_PT`
+/// as the parent locale. Flutter alone would send them to the Brazilian `pt`.
+const _europeanPortugueseRegions = {
+  'AO',
+  'CH',
+  'CV',
+  'FR',
+  'GQ',
+  'GW',
+  'LU',
+  'MO',
+  'MZ',
+  'ST',
+  'TL',
+};
+
 /// MaterialApp.localeListResolutionCallback: Flutter's default resolution
-/// with the language aliases applied and Traditional Chinese sent to `zh_TW`.
+/// with the language aliases applied, Traditional Chinese sent to `zh_TW` and
+/// the European-norm Portuguese regions sent to `pt_PT`.
 ///
 /// A language the app does not translate loses its region and script first:
 /// otherwise Flutter matches the region alone, and `et_BE` would get Belgian
@@ -161,6 +178,10 @@ Locale resolveAppLocale(
         return const Locale('zh');
       }
       if (_isTraditionalChinese(l)) return const Locale('zh', 'TW');
+      if (l.languageCode == 'pt' &&
+          _europeanPortugueseRegions.contains(l.countryCode)) {
+        return const Locale('pt', 'PT');
+      }
       final language = _languageAlias(l.languageCode);
       if (!languages.contains(language)) return Locale(language);
       return Locale.fromSubtags(

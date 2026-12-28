@@ -117,6 +117,20 @@ void main() {
       resolveAppLocale(const [Locale('pt', 'BR')], S.supportedLocales),
       const Locale('pt'),
     );
+    expect(
+      resolveAppLocale(const [Locale('pt')], S.supportedLocales),
+      const Locale('pt'),
+    );
+  });
+
+  test('African and Asian Portuguese write the European norm', () {
+    for (final region in ['AO', 'MZ', 'CV', 'GW', 'ST', 'TL', 'MO']) {
+      expect(
+        resolveAppLocale([Locale('pt', region)], S.supportedLocales),
+        const Locale('pt', 'PT'),
+        reason: 'pt_$region',
+      );
+    }
   });
 
   test('an untranslated language falls back to English, not by region', () {
