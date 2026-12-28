@@ -1087,7 +1087,7 @@ class SAr extends S {
   String get actionTypeTimeseriesDeleted => 'تم حذف بيانات القياس عن بُعد';
 
   @override
-  String get actionTypeAssignedToEdge => 'تم التعيين إلى مثيل Edge';
+  String get actionTypeAssignedToEdge => 'تم التعيين لمثيل Edge';
 
   @override
   String get actionTypeUnassignedFromEdge => 'تم إلغاء التعيين من مثيل Edge';
@@ -1113,7 +1113,7 @@ class SAr extends S {
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
-      'استدعاء محرك القواعد عبر REST API';
+      'استدعاء REST API لمحرك القواعد';
 
   @override
   String get actionTypeMadePublic => 'أصبح عامًا';
