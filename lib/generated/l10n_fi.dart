@@ -209,7 +209,7 @@ class SFi extends S {
   String get systemAdministrator => 'Järjestelmänvalvoja';
 
   @override
-  String get tenantAdministrator => 'Vuokraajan järjestelmänvalvoja';
+  String get tenantAdministrator => 'Vuokraajan ylläpitäjä';
 
   @override
   String get customer => 'Asiakas';

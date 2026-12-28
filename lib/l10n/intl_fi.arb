@@ -69,7 +69,7 @@
   "alarmStatusClearedUnacknowledged": "Nollattu, kuittaamaton",
   "alarmStatusFilterActive": "Aktiivinen",
   "systemAdministrator": "Järjestelmänvalvoja",
-  "tenantAdministrator": "Vuokraajan järjestelmänvalvoja",
+  "tenantAdministrator": "Vuokraajan ylläpitäjä",
   "customer": "Asiakas",
   "changePassword": "Vaihda salasana",
   "currentPasswordRequireText": "Nykyinen salasana vaaditaan.",
