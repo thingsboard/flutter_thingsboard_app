@@ -1079,13 +1079,13 @@ class SJa extends S {
   String get actionTypeSmsSent => 'SMSを送信';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'エンティティグループに追加';
+  String get actionTypeAddedToEntityGroup => 'グループに追加';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'エンティティグループから削除';
+  String get actionTypeRemovedFromEntityGroup => 'グループから削除';
 
   @override
-  String get actionTypeRestApiRuleEngineCall => 'REST APIルールエンジン呼び出し';
+  String get actionTypeRestApiRuleEngineCall => 'ルールエンジンREST API呼び出し';
 
   @override
   String get actionTypeMadePublic => '公開に設定';

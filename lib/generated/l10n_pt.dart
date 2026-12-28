@@ -1102,11 +1102,10 @@ class SPt extends S {
   String get actionTypeSmsSent => 'SMS enviado';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Adicionado ao grupo de entidades';
+  String get actionTypeAddedToEntityGroup => 'Adicionado ao grupo';
 
   @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'Removido do grupo de entidades';
+  String get actionTypeRemovedFromEntityGroup => 'Removido do grupo';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>

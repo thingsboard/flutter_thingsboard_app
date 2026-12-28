@@ -171,16 +171,16 @@ class SZh extends S {
   String get allDevices => '所有设备';
 
   @override
-  String get active => '活动';
+  String get active => '已激活';
 
   @override
-  String get inactive => '非活动';
+  String get inactive => '未激活';
 
   @override
-  String get deviceActive => '活动';
+  String get deviceActive => '活跃';
 
   @override
-  String get deviceInactive => '非活动';
+  String get deviceInactive => '不活跃';
 
   @override
   String get activeDevices => '活跃';
@@ -1032,7 +1032,7 @@ class SZh extends S {
   String get actionTypeLogin => '登录';
 
   @override
-  String get actionTypeLogout => '退出登录';
+  String get actionTypeLogout => '登出';
 
   @override
   String get actionTypeLockout => '锁定';
@@ -1074,13 +1074,13 @@ class SZh extends S {
   String get actionTypeSmsSent => '短信已发送';
 
   @override
-  String get actionTypeAddedToEntityGroup => '已添加到实体组';
+  String get actionTypeAddedToEntityGroup => '已添加到组';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => '已从实体组移除';
+  String get actionTypeRemovedFromEntityGroup => '已从组移除';
 
   @override
-  String get actionTypeRestApiRuleEngineCall => 'REST API 规则引擎调用';
+  String get actionTypeRestApiRuleEngineCall => '规则引擎 REST API 调用';
 
   @override
   String get actionTypeMadePublic => '已设为公开';
@@ -1212,10 +1212,10 @@ class SZh extends S {
   String get yesDeactivate => '是，停用';
 
   @override
-  String get enterAnEmailToUseAsYourAuthenticator => '输入用作身份验证器的邮箱。';
+  String get enterAnEmailToUseAsYourAuthenticator => '输入用于身份验证的邮箱。';
 
   @override
-  String get enterAPhoneNumberToUseAsYourAuthenticator => '输入用作身份验证器的电话号码';
+  String get enterAPhoneNumberToUseAsYourAuthenticator => '输入用于身份验证的手机号码';
 
   @override
   String get sendCode => '发送验证码';
@@ -2673,13 +2673,13 @@ class SZhTw extends SZh {
   String get actionTypeSmsSent => '簡訊已傳送';
 
   @override
-  String get actionTypeAddedToEntityGroup => '已新增至實體群組';
+  String get actionTypeAddedToEntityGroup => '已加入群組';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => '已從實體群組移除';
+  String get actionTypeRemovedFromEntityGroup => '已從群組移除';
 
   @override
-  String get actionTypeRestApiRuleEngineCall => 'REST API 規則引擎呼叫';
+  String get actionTypeRestApiRuleEngineCall => '規則引擎 REST API 呼叫';
 
   @override
   String get actionTypeMadePublic => '已設為公開';

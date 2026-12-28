@@ -1095,14 +1095,14 @@ class SLv extends S {
   String get actionTypeSmsSent => 'SMS nosūtīts';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Pievienots entītiju grupai';
+  String get actionTypeAddedToEntityGroup => 'Pievienots grupai';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Noņemts no entītiju grupas';
+  String get actionTypeRemovedFromEntityGroup => 'Noņemts no grupas';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
-      'REST API noteikumu dzinēja izsaukums';
+      'Noteikumu dzinēja REST API izsaukums';
 
   @override
   String get actionTypeMadePublic => 'Padarīts publisks';
@@ -1468,7 +1468,7 @@ class SLv extends S {
   String get liveTrackingPause => 'Pauzēt';
 
   @override
-  String get liveTrackingResume => 'Turpināt';
+  String get liveTrackingResume => 'Atsākt';
 
   @override
   String get liveTrackingHide => 'Slēpt';

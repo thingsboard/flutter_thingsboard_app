@@ -1106,11 +1106,10 @@ class SEl extends S {
   String get actionTypeSmsSent => 'Στάλθηκε SMS';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Προστέθηκε σε ομάδα οντοτήτων';
+  String get actionTypeAddedToEntityGroup => 'Προστέθηκε σε ομάδα';
 
   @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'Αφαιρέθηκε από ομάδα οντοτήτων';
+  String get actionTypeRemovedFromEntityGroup => 'Αφαιρέθηκε από ομάδα';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>

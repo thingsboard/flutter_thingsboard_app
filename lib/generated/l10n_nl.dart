@@ -1096,11 +1096,10 @@ class SNl extends S {
   String get actionTypeSmsSent => 'SMS verzonden';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Toegevoegd aan entiteitengroep';
+  String get actionTypeAddedToEntityGroup => 'Toegevoegd aan groep';
 
   @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'Verwijderd uit entiteitengroep';
+  String get actionTypeRemovedFromEntityGroup => 'Verwijderd uit groep';
 
   @override
   String get actionTypeRestApiRuleEngineCall => 'Rule Engine REST API-aanroep';

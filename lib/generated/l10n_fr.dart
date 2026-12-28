@@ -738,7 +738,7 @@ class SFr extends S {
   String get plusAlarmType => '+ Type d’alarme';
 
   @override
-  String get all => 'Tout';
+  String get all => 'Tous';
 
   @override
   String get allNotifications => 'Toutes';
@@ -1102,10 +1102,10 @@ class SFr extends S {
   String get actionTypeSmsSent => 'SMS envoyé';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Ajouté au groupe d’entités';
+  String get actionTypeAddedToEntityGroup => 'Ajouté au groupe';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Supprimé du groupe d’entités';
+  String get actionTypeRemovedFromEntityGroup => 'Retiré du groupe';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>

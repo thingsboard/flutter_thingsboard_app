@@ -773,7 +773,7 @@ class SIt extends S {
 
   @override
   String get mobileDashboardShouldBeConfiguredInDeviceProfile =>
-      'La dashboard mobile deve essere configurata nel profilo del dispositivo!';
+      'La dashboard mobile deve essere configurata nel profilo dispositivo!';
 
   @override
   String get openWifiSettings => 'Apri impostazioni Wi-Fi';
@@ -1083,10 +1083,10 @@ class SIt extends S {
   String get actionTypeTimeseriesDeleted => 'Telemetria eliminata';
 
   @override
-  String get actionTypeAssignedToEdge => 'Assegnato a Edge';
+  String get actionTypeAssignedToEdge => 'Assegnato all\'Edge';
 
   @override
-  String get actionTypeUnassignedFromEdge => 'Assegnazione a Edge rimossa';
+  String get actionTypeUnassignedFromEdge => 'Assegnazione all\'Edge rimossa';
 
   @override
   String get actionTypeAddedComment => 'Commento aggiunto';
@@ -1101,10 +1101,10 @@ class SIt extends S {
   String get actionTypeSmsSent => 'SMS inviato';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Aggiunto al gruppo di entità';
+  String get actionTypeAddedToEntityGroup => 'Aggiunto al gruppo';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Rimosso dal gruppo di entità';
+  String get actionTypeRemovedFromEntityGroup => 'Rimosso dal gruppo';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>

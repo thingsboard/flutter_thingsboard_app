@@ -1096,10 +1096,10 @@ class STr extends S {
   String get actionTypeSmsSent => 'SMS gönderildi';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Öğe grubuna eklendi';
+  String get actionTypeAddedToEntityGroup => 'Gruba eklendi';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Öğe grubundan kaldırıldı';
+  String get actionTypeRemovedFromEntityGroup => 'Gruptan kaldırıldı';
 
   @override
   String get actionTypeRestApiRuleEngineCall => 'Kural motoru REST API çağrısı';
@@ -1230,7 +1230,7 @@ class STr extends S {
   String get goBack => 'Geri dön';
 
   @override
-  String get done => 'Tamam';
+  String get done => 'Bitti';
 
   @override
   String get thisWillMakeYourAccountLessSecure =>

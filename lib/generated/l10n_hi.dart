@@ -1098,10 +1098,10 @@ class SHi extends S {
   String get actionTypeSmsSent => 'SMS भेजा गया';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'एंटिटी समूह में जोड़ा गया';
+  String get actionTypeAddedToEntityGroup => 'समूह में जोड़ा गया';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'एंटिटी समूह से निकाला गया';
+  String get actionTypeRemovedFromEntityGroup => 'समूह से निकाला गया';
 
   @override
   String get actionTypeRestApiRuleEngineCall => 'रूल इंजन REST API कॉल';

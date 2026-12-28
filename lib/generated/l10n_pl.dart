@@ -1114,10 +1114,10 @@ class SPl extends S {
   String get actionTypeSmsSent => 'Wysłano SMS';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Dodano do grupy obiektów';
+  String get actionTypeAddedToEntityGroup => 'Dodano do grupy';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Usunięto z grupy obiektów';
+  String get actionTypeRemovedFromEntityGroup => 'Usunięto z grupy';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>

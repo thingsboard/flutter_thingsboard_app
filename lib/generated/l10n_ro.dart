@@ -733,7 +733,7 @@ class SRo extends S {
   String get update => 'Actualizează';
 
   @override
-  String get alarmTypeList => 'Listă de tipuri de alarmă';
+  String get alarmTypeList => 'Listă de tipuri de alarme';
 
   @override
   String get anyType => 'Orice tip';
@@ -1107,11 +1107,10 @@ class SRo extends S {
   String get actionTypeSmsSent => 'SMS trimis';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Adăugat în grupul de entități';
+  String get actionTypeAddedToEntityGroup => 'Adăugat în grup';
 
   @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'Eliminat din grupul de entități';
+  String get actionTypeRemovedFromEntityGroup => 'Eliminat din grup';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
@@ -1609,10 +1608,11 @@ class SRo extends S {
   String get enableAuthenticatorApp => 'Activează aplicația de autentificare';
 
   @override
-  String get enableSmsAuthenticator => 'Activează autentificatorul SMS';
+  String get enableSmsAuthenticator => 'Activează autentificatorul prin SMS';
 
   @override
-  String get enableEmailAuthenticator => 'Activează autentificatorul de e-mail';
+  String get enableEmailAuthenticator =>
+      'Activează autentificatorul prin e-mail';
 
   @override
   String get getBackupCode => 'Obține codul de rezervă';

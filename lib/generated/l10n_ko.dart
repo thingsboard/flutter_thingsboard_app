@@ -978,10 +978,10 @@ class SKo extends S {
   String get actionTypeDeleted => '삭제됨';
 
   @override
-  String get actionTypeUpdated => '업데이트됨';
+  String get actionTypeUpdated => '수정됨';
 
   @override
-  String get actionTypeAttributesUpdated => '속성 업데이트됨';
+  String get actionTypeAttributesUpdated => '속성 수정됨';
 
   @override
   String get actionTypeAttributesDeleted => '속성 삭제됨';
@@ -990,7 +990,7 @@ class SKo extends S {
   String get actionTypeRpcCall => 'RPC 호출';
 
   @override
-  String get actionTypeCredentialsUpdated => '자격 증명 업데이트됨';
+  String get actionTypeCredentialsUpdated => '자격 증명 수정됨';
 
   @override
   String get actionTypeAssignedToCustomer => '고객에게 할당됨';
@@ -1011,7 +1011,7 @@ class SKo extends S {
   String get actionTypeAttributesRead => '속성 읽음';
 
   @override
-  String get actionTypeRelationAddOrUpdate => '관계 업데이트됨';
+  String get actionTypeRelationAddOrUpdate => '관계 수정됨';
 
   @override
   String get actionTypeRelationDeleted => '관계 삭제됨';
@@ -1080,10 +1080,10 @@ class SKo extends S {
   String get actionTypeSmsSent => 'SMS 전송됨';
 
   @override
-  String get actionTypeAddedToEntityGroup => '엔티티 그룹에 추가됨';
+  String get actionTypeAddedToEntityGroup => '그룹에 추가됨';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => '엔티티 그룹에서 제거됨';
+  String get actionTypeRemovedFromEntityGroup => '그룹에서 제거됨';
 
   @override
   String get actionTypeRestApiRuleEngineCall => '규칙 엔진 REST API 호출';
