@@ -1104,11 +1104,10 @@ class SSl extends S {
   String get actionTypeSmsSent => 'SMS poslan';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Dodano v skupino entitet';
+  String get actionTypeAddedToEntityGroup => 'Dodano v skupino';
 
   @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'Odstranjeno iz skupine entitet';
+  String get actionTypeRemovedFromEntityGroup => 'Odstranjeno iz skupine';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
