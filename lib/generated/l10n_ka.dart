@@ -1101,11 +1101,10 @@ class SKa extends S {
   String get actionTypeSmsSent => 'SMS გაგზავნილია';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'ობიექტების ჯგუფში დამატებულია';
+  String get actionTypeAddedToEntityGroup => 'დამატებულია ჯგუფში';
 
   @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'ობიექტების ჯგუფიდან ამოღებულია';
+  String get actionTypeRemovedFromEntityGroup => 'ამოღებულია ჯგუფიდან';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
@@ -1238,7 +1237,7 @@ class SKa extends S {
   String get goBack => 'უკან დაბრუნება';
 
   @override
-  String get done => 'მზადაა';
+  String get done => 'დასრულება';
 
   @override
   String get thisWillMakeYourAccountLessSecure =>
@@ -1285,10 +1284,10 @@ class SKa extends S {
   String get applyChanges => 'ცვლილებების გამოყენება';
 
   @override
-  String get discardChanges => 'ცვლილებების უგულებელყოფა';
+  String get discardChanges => 'ცვლილებების გაუქმება';
 
   @override
-  String get yesDiscard => 'დიახ, უგულებელყოფა';
+  String get yesDiscard => 'დიახ, ცვლილებების გაუქმება';
 
   @override
   String get thisActionCannotBeUndone => 'ამ ქმედების დაბრუნება შეუძლებელია';
