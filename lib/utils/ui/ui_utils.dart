@@ -12,6 +12,7 @@ abstract class UiUtils {
     required WidgetBuilder builder,
     Color barrierColor = Colors.black54,
     Widget? topControl,
+    bool useRootNavigator = false,
   }) {
     return showBarModalBottomSheet(
       elevation: 0,
@@ -21,6 +22,7 @@ abstract class UiUtils {
       builder: builder,
       barrierColor: barrierColor,
       topControl: topControl,
+      useRootNavigator: useRootNavigator,
     );
   }
 

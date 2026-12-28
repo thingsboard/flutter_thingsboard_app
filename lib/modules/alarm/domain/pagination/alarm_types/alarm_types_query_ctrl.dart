@@ -21,4 +21,11 @@ class AlarmTypesQueryCtrl extends PageKeyController<PageLink> {
   void refresh() {
     notifyListeners();
   }
+
+  void onSearchText(String? searchText) {
+    final pageLink = value.pageKey;
+    pageLink.page = 0;
+    pageLink.textSearch = searchText;
+    notifyListeners();
+  }
 }

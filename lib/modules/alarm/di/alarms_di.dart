@@ -6,7 +6,9 @@
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/alarm/data/datasource/alarms/alarms_datasource.dart';
 import 'package:thingsboard_app/modules/alarm/data/datasource/alarms/i_alarms_datasource.dart';
+import 'package:thingsboard_app/modules/alarm/data/datasource/details/alarm_details_datasource.dart';
 import 'package:thingsboard_app/modules/alarm/data/repository/alarms/alarms_repository.dart';
+import 'package:thingsboard_app/modules/alarm/data/repository/details/alarm_details_repository.dart';
 import 'package:thingsboard_app/modules/alarm/di/alarm_types_di.dart';
 import 'package:thingsboard_app/modules/alarm/di/assignee_di.dart';
 import 'package:thingsboard_app/modules/alarm/domain/pagination/alarm_query_keys.dart';
@@ -14,6 +16,8 @@ import 'package:thingsboard_app/modules/alarm/domain/pagination/alarms/alarms_pa
 import 'package:thingsboard_app/modules/alarm/domain/pagination/alarms/alarms_query_ctrl.dart';
 import 'package:thingsboard_app/modules/alarm/domain/repository/alarms/i_alarms_repository.dart';
 import 'package:thingsboard_app/modules/alarm/domain/usecases/alarms/fetch_alarms_usecase.dart';
+import 'package:thingsboard_app/modules/alarm/domain/usecases/details/acknowledge_alarm_usecase.dart';
+import 'package:thingsboard_app/modules/alarm/domain/usecases/details/clear_alarm_usecase.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/alarms_bloc.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/filters/alarm_filters_service.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/filters/i_alarm_filters_service.dart';
@@ -44,6 +48,18 @@ class AlarmsDi {
 
         locator.registerFactory(
           () => FetchAlarmsUseCase(repository: locator()),
+        );
+
+        locator.registerFactory(
+          () => AcknowledgeAlarmUseCase(
+            AlarmDetailsRepository(AlarmDetailsDatasource(tbClient)),
+          ),
+        );
+
+        locator.registerFactory(
+          () => ClearAlarmUseCase(
+            AlarmDetailsRepository(AlarmDetailsDatasource(tbClient)),
+          ),
         );
 
         locator.registerLazySingleton<

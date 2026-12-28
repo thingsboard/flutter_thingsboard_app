@@ -2093,6 +2093,12 @@ abstract class S {
   /// **'Owner Changed'**
   String get actionTypeChangeOwner;
 
+  /// No description provided for @actionTypeNonProductionConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-Production Use Confirmed'**
+  String get actionTypeNonProductionConfirmed;
+
   /// No description provided for @youDontHavePermissionsToPerformThisOperation.
   ///
   /// In en, this message translates to:
@@ -2975,6 +2981,54 @@ abstract class S {
   /// In en, this message translates to:
   /// **'This dashboard doesn\'t exist or you don\'t have access to it'**
   String get navigateToDashboardUnavailable;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sortBy;
+
+  /// No description provided for @sortNewestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewestFirst;
+
+  /// No description provided for @sortOldestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get sortOldestFirst;
+
+  /// No description provided for @sortNameAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: A–Z'**
+  String get sortNameAsc;
+
+  /// No description provided for @sortNameDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: Z–A'**
+  String get sortNameDesc;
+
+  /// No description provided for @sortDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get sortDefault;
+
+  /// No description provided for @allProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'All profiles'**
+  String get allProfiles;
+
+  /// No description provided for @auditLogTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log types'**
+  String get auditLogTypes;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

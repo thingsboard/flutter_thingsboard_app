@@ -1120,6 +1120,10 @@ class SIt extends S {
   String get actionTypeChangeOwner => 'Proprietario cambiato';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Uso non di produzione confermato';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Non hai i permessi per eseguire questa operazione!';
 
@@ -1665,4 +1669,28 @@ class SIt extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Questa dashboard non esiste o non hai accesso';
+
+  @override
+  String get sortBy => 'Ordina';
+
+  @override
+  String get sortNewestFirst => 'Più recenti prima';
+
+  @override
+  String get sortOldestFirst => 'Meno recenti prima';
+
+  @override
+  String get sortNameAsc => 'Nome: A–Z';
+
+  @override
+  String get sortNameDesc => 'Nome: Z–A';
+
+  @override
+  String get sortDefault => 'Predefinito';
+
+  @override
+  String get allProfiles => 'Tutti i profili';
+
+  @override
+  String get auditLogTypes => 'Tipi di log di audit';
 }

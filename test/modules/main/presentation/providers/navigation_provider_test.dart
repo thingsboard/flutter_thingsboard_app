@@ -133,7 +133,7 @@ void main() {
     });
   });
 
-  test('sysadmin bundle keeps only the allowlisted and custom pages', () {
+  test('sysadmin bundle keeps the allowlisted, web view and path pages', () {
     final sysAdmin = loginAs(Authority.SYS_ADMIN).copyWith(
       mobileLoginInfo: const MobileBasicInfo(
         pages: [
@@ -154,6 +154,7 @@ void main() {
           ),
           PageLayout(id: Pages.assets),
           PageLayout(id: Pages.audit_logs),
+          PageLayout(id: Pages.undefined, label: 'Path', path: '/profile'),
         ],
       ),
     );
@@ -162,14 +163,11 @@ void main() {
 
     expect(pathsOf(navigation.bottomBarPages), [
       '/home',
-      '/dashboard/dash-1',
       '/notifications',
+      '/url/${Uri.encodeComponent('https://example.com')}',
       '/more',
     ]);
-    expect(pathsOf(navigation.morePages), [
-      '/url/${Uri.encodeComponent('https://example.com')}',
-      '/auditLogs',
-    ]);
+    expect(pathsOf(navigation.morePages), ['/auditLogs', '/profile']);
   });
 
   group('Unread notifications badge', () {

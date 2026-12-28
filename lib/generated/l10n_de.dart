@@ -1122,6 +1122,10 @@ class SDe extends S {
   String get actionTypeChangeOwner => 'Besitzer geändert';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Nicht-Produktivnutzung bestätigt';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Sie haben keine Berechtigung, diese Aktion auszuführen!';
 
@@ -1666,4 +1670,28 @@ class SDe extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Dieses Dashboard existiert nicht oder Sie haben keinen Zugriff darauf';
+
+  @override
+  String get sortBy => 'Sortieren';
+
+  @override
+  String get sortNewestFirst => 'Neueste zuerst';
+
+  @override
+  String get sortOldestFirst => 'Älteste zuerst';
+
+  @override
+  String get sortNameAsc => 'Name: A–Z';
+
+  @override
+  String get sortNameDesc => 'Name: Z–A';
+
+  @override
+  String get sortDefault => 'Standard';
+
+  @override
+  String get allProfiles => 'Alle Profile';
+
+  @override
+  String get auditLogTypes => 'Audit-Protokoll-Typen';
 }

@@ -140,9 +140,10 @@ class NavigationHelper {
 
   /// SYS_ADMIN's generic permissions don't reflect what the tenant endpoints
   /// allow (they answer 403), so only the built-in pages served to sysadmins
-  /// are allowed, plus custom pages the sysadmin configured. A built-in page id
-  /// this app version doesn't know also parses to [Pages.undefined]; it has no
-  /// target to open, so it is hidden.
+  /// are allowed, plus web view and app path pages. A dashboard page is hidden:
+  /// it shows a tenant's dashboard, which a sysadmin can't read. A built-in
+  /// page id this app version doesn't know also parses to [Pages.undefined];
+  /// it has no target to open, so it is hidden.
   static bool _isAllowedForSysAdmin(PageLayout pageLayout) {
     switch (pageLayout.id) {
       case Pages.home:
@@ -151,9 +152,7 @@ class NavigationHelper {
         return true;
       case Pages.undefined:
       case null:
-        return pageLayout.url != null ||
-            pageLayout.dashboardId != null ||
-            pageLayout.path != null;
+        return pageLayout.url != null || pageLayout.path != null;
       case Pages.alarms:
       case Pages.devices:
       case Pages.customers:

@@ -38,6 +38,15 @@ final class AlarmTypesRefreshEvent extends AlarmTypesEvent {
   const AlarmTypesRefreshEvent();
 }
 
+final class AlarmTypesSearchEvent extends AlarmTypesEvent {
+  const AlarmTypesSearchEvent({this.searchText});
+
+  final String? searchText;
+
+  @override
+  List<Object?> get props => [searchText];
+}
+
 final class AlarmTypesResetUnCommittedChanges extends AlarmTypesEvent {
   const AlarmTypesResetUnCommittedChanges();
 }

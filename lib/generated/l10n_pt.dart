@@ -1121,6 +1121,10 @@ class SPt extends S {
   String get actionTypeChangeOwner => 'Proprietário alterado';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Uso fora de produção confirmado';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Você não tem permissões para executar esta operação!';
 
@@ -1665,4 +1669,28 @@ class SPt extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Este dashboard não existe ou você não tem acesso a ele';
+
+  @override
+  String get sortBy => 'Ordenar';
+
+  @override
+  String get sortNewestFirst => 'Mais recentes primeiro';
+
+  @override
+  String get sortOldestFirst => 'Mais antigos primeiro';
+
+  @override
+  String get sortNameAsc => 'Nome: A–Z';
+
+  @override
+  String get sortNameDesc => 'Nome: Z–A';
+
+  @override
+  String get sortDefault => 'Padrão';
+
+  @override
+  String get allProfiles => 'Todos os perfis';
+
+  @override
+  String get auditLogTypes => 'Tipos de log de auditoria';
 }

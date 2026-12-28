@@ -9,6 +9,7 @@ import 'package:thingsboard_app/modules/alarm/domain/usecases/alarms/fetch_alarm
 import 'package:thingsboard_app/modules/alarm/domain/usecases/details/acknowledge_alarm_usecase.dart';
 import 'package:thingsboard_app/modules/alarm/domain/usecases/details/clear_alarm_usecase.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/alarm_details/bloc.dart';
+import 'package:thingsboard_app/modules/alarm/presentation/widgets/alarms_base.dart';
 import 'package:thingsboard_app/utils/services/communication/events/alarm_status_updated_event.dart';
 import 'package:thingsboard_app/utils/services/communication/i_communication_service.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
@@ -51,21 +52,11 @@ class AlarmDetailsBloc extends Bloc<AlarmDetailsEvent, AlarmDetailsState> {
           return;
         }
         if (alarmInfo != null) {
-          final acknowledge = [
-            AlarmStatus.CLEARED_UNACK,
-            AlarmStatus.ACTIVE_UNACK,
-          ].contains(alarmInfo.status);
-
-          final clear = [
-            AlarmStatus.ACTIVE_UNACK,
-            AlarmStatus.ACTIVE_ACK,
-          ].contains(alarmInfo.status);
-
           emit(
             AlarmDetailsLoadedState(
               alarmInfo,
-              acknowledge: acknowledge,
-              clear: clear,
+              acknowledge: alarmInfo.status.canAcknowledge,
+              clear: alarmInfo.status.canClear,
             ),
           );
         } else {

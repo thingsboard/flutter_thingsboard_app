@@ -1116,6 +1116,10 @@ class SHi extends S {
   String get actionTypeChangeOwner => 'ओनर बदला गया';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'गैर-प्रोडक्शन उपयोग की पुष्टि की गई';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'यह ऑपरेशन करने के लिए आपके पास अनुमतियाँ नहीं हैं!';
 
@@ -1657,4 +1661,28 @@ class SHi extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'यह डैशबोर्ड मौजूद नहीं है या आपके पास इसका ऐक्सेस नहीं है';
+
+  @override
+  String get sortBy => 'क्रमबद्ध करें';
+
+  @override
+  String get sortNewestFirst => 'नए पहले';
+
+  @override
+  String get sortOldestFirst => 'पुराने पहले';
+
+  @override
+  String get sortNameAsc => 'नाम: A–Z';
+
+  @override
+  String get sortNameDesc => 'नाम: Z–A';
+
+  @override
+  String get sortDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get allProfiles => 'सभी प्रोफ़ाइल';
+
+  @override
+  String get auditLogTypes => 'ऑडिट लॉग प्रकार';
 }

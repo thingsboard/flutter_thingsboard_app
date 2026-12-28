@@ -1125,6 +1125,10 @@ class SEl extends S {
   String get actionTypeChangeOwner => 'Ο ιδιοκτήτης άλλαξε';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Επιβεβαιώθηκε χρήση εκτός παραγωγής';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Δεν έχετε δικαιώματα για την εκτέλεση αυτής της λειτουργίας!';
 
@@ -1675,4 +1679,28 @@ class SEl extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Αυτός ο πίνακας ελέγχου δεν υπάρχει ή δεν έχετε πρόσβαση σε αυτόν';
+
+  @override
+  String get sortBy => 'Ταξινόμηση';
+
+  @override
+  String get sortNewestFirst => 'Νεότερα πρώτα';
+
+  @override
+  String get sortOldestFirst => 'Παλαιότερα πρώτα';
+
+  @override
+  String get sortNameAsc => 'Όνομα: Α–Ω';
+
+  @override
+  String get sortNameDesc => 'Όνομα: Ω–Α';
+
+  @override
+  String get sortDefault => 'Προεπιλογή';
+
+  @override
+  String get allProfiles => 'Όλα τα προφίλ';
+
+  @override
+  String get auditLogTypes => 'Τύποι καταγραφής ελέγχου';
 }

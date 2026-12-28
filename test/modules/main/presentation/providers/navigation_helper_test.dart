@@ -66,8 +66,14 @@ void main() {
         expect(visibleBuiltInPages(sysAdmin), sysAdminPages);
       });
 
-      test('shows custom pages', () {
-        expectCustomPagesVisible(sysAdmin);
+      test('shows web view and app path pages, but not dashboard pages', () {
+        expect(
+          {
+            for (final page in customPages)
+              if (NavigationHelper.isPageVisible(page, sysAdmin)) page.label,
+          },
+          {'Web', 'Custom'},
+        );
       });
 
       test('hides a page id unknown to this app version', () {

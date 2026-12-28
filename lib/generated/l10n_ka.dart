@@ -1120,6 +1120,10 @@ class SKa extends S {
   String get actionTypeChangeOwner => 'მფლობელი შეცვლილია';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'არასაწარმოო გამოყენება დადასტურებულია';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'თქვენ არ გაქვთ ამ ოპერაციის შესრულების უფლება!';
 
@@ -1665,4 +1669,28 @@ class SKa extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'ეს სამუშაო დაფა არ არსებობს ან მასზე წვდომა არ გაქვთ';
+
+  @override
+  String get sortBy => 'დალაგება';
+
+  @override
+  String get sortNewestFirst => 'ჯერ უახლესი';
+
+  @override
+  String get sortOldestFirst => 'ჯერ უძველესი';
+
+  @override
+  String get sortNameAsc => 'სახელი: A–Z';
+
+  @override
+  String get sortNameDesc => 'სახელი: Z–A';
+
+  @override
+  String get sortDefault => 'ნაგულისხმევი';
+
+  @override
+  String get allProfiles => 'ყველა პროფილი';
+
+  @override
+  String get auditLogTypes => 'აუდიტის ჟურნალის ტიპები';
 }

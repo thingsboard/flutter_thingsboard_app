@@ -7,10 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
 import 'package:thingsboard_app/config/routes/v2/route_paths.dart';
+import 'package:thingsboard_app/core/entity/entity_list_controls.dart';
+import 'package:thingsboard_app/core/entity/entity_list_filters.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/device/presentation/widgets/devices_base.dart';
 import 'package:thingsboard_app/modules/device/presentation/widgets/devices_list.dart';
+import 'package:thingsboard_app/utils/services/profile_names.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 import 'package:thingsboard_app/widgets/tb_app_search_bar.dart';
 
@@ -19,11 +22,13 @@ class DevicesListPage extends StatefulWidget {
     this.deviceType,
     this.active,
     this.searchMode = false,
+    this.sort = EntitySortOption.newestFirst,
     super.key,
   });
   final String? deviceType;
   final bool? active;
   final bool searchMode;
+  final EntitySortOption sort;
 
   @override
   State<StatefulWidget> createState() => _DevicesListPageState();
@@ -32,6 +37,7 @@ class DevicesListPage extends StatefulWidget {
 class _DevicesListPageState extends State<DevicesListPage>
     with AutomaticKeepAliveClientMixin<DevicesListPage> {
   late final DeviceQueryController _deviceQueryController;
+  late EntitySortOption _sort = widget.sort;
 
   @override
   void initState() {
@@ -39,7 +45,7 @@ class _DevicesListPageState extends State<DevicesListPage>
     _deviceQueryController = DeviceQueryController(
       deviceType: widget.deviceType,
       active: widget.active,
-    );
+    )..onSortOption(widget.sort);
   }
 
   @override
@@ -48,7 +54,7 @@ class _DevicesListPageState extends State<DevicesListPage>
     final devicesList = DevicesList(
       _deviceQueryController,
       searchMode: widget.searchMode,
-      displayDeviceImage: widget.deviceType == null,
+      displayDeviceImage: _deviceQueryController.deviceType == null,
     );
     PreferredSizeWidget appBar;
     if (widget.searchMode) {
@@ -57,9 +63,8 @@ class _DevicesListPageState extends State<DevicesListPage>
             _deviceQueryController.onSearchText(searchText),
       );
     } else {
-      final String titleText = widget.deviceType != null
-          ? widget.deviceType!
-          : S.of(context).allDevices;
+      final deviceType = _deviceQueryController.deviceType;
+      final String titleText = deviceType ?? S.of(context).allDevices;
       String? subTitleText;
       if (widget.active != null) {
         subTitleText = widget.active == true
@@ -100,13 +105,17 @@ class _DevicesListPageState extends State<DevicesListPage>
               final List<String> params = [];
               // translate-me-ignore-next-line
               params.add('search=true');
-              if (widget.deviceType != null) {
+              if (deviceType != null) {
                 // translate-me-ignore-next-line
-                params.add('deviceType=${widget.deviceType}');
+                params.add('deviceType=${Uri.encodeComponent(deviceType)}');
               }
               if (widget.active != null) {
                 // translate-me-ignore-next-line
                 params.add('active=${widget.active}');
+              }
+              if (_sort != EntitySortOption.entityOptions.first) {
+                // translate-me-ignore-next-line
+                params.add('sort=${_sort.name}');
               }
               getIt<ThingsboardAppRouter>()
               // translate-me-ignore-next-line
@@ -114,6 +123,25 @@ class _DevicesListPageState extends State<DevicesListPage>
                 '${DeviceRoutes.devicesDeviceList}?${params.join('&')}',
               );
             },
+          ),
+          EntityListFiltersButton<String>(
+            filters: EntityListFilters(picked: {?deviceType}, sort: _sort),
+            section: EntityFilterSection(
+              title: S.of(context).deviceProfile,
+              allLabel: S.of(context).allProfiles,
+              loadItems: ProfileNames.deviceProfiles,
+              label: (_, name) => name,
+            ),
+            onChanged: (filters) => setState(() {
+              if (filters.sort != _sort) {
+                _sort = filters.sort;
+                _deviceQueryController.onSortOption(filters.sort);
+              }
+              final type = filters.picked.firstOrNull;
+              if (type != deviceType) {
+                _deviceQueryController.onDeviceType(type);
+              }
+            }),
           ),
         ],
       );

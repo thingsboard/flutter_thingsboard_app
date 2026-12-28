@@ -34,7 +34,10 @@ class AlarmsList extends StatelessWidget {
             return EntityListCard(
               alarm,
               entityCardWidgetBuilder: (_, alarm) {
-                return AlarmCard(alarm: alarm);
+                // Keyed so a reload that shifts the list doesn't hand this
+                // card's state (an open sheet, an update in flight) to
+                // another alarm.
+                return AlarmCard(key: ValueKey(alarm.id?.id), alarm: alarm);
               },
             );
           },

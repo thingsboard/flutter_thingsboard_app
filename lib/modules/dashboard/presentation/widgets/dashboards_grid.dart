@@ -19,31 +19,48 @@ import 'package:thingsboard_app/utils/ui/pagination_widgets/new_page_progress_bu
 import 'package:thingsboard_app/utils/ui/pagination_widgets/pagination_grid_widget.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
-class DashboardsGridWidget extends StatelessWidget {
-  const DashboardsGridWidget({required this.dashboardPageCtrl, super.key});
+class DashboardsGridWidget extends StatefulWidget {
+  const DashboardsGridWidget({
+    required this.dashboardPageCtrl,
+    this.searchMode = false,
+    super.key,
+  });
 
   final DashboardPageController dashboardPageCtrl;
+  final bool searchMode;
+
+  @override
+  State<DashboardsGridWidget> createState() => _DashboardsGridWidgetState();
+}
+
+class _DashboardsGridWidgetState extends State<DashboardsGridWidget> {
+  // Read once: another dashboards page (Home, a search) may push its own
+  // scope on top while this one stays mounted.
+  final _repository = getIt<DashboardsPaginationRepository>();
 
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () async {
-        getIt<DashboardsPaginationRepository>().refresh();
-        await dashboardPageCtrl.dashboardController.future.then(
+        _repository.refresh();
+        await widget.dashboardPageCtrl.dashboardController.future.then(
           (v) async => await v.controller?.reload(),
         );
       },
       child: SafeArea(
         child: PaginationGridWidget<PageLink, DashboardInfo>(
-          pagingController:
-              getIt<DashboardsPaginationRepository>().pagingController,
+          heading: widget.searchMode ? const SearchResultsHeading() : null,
+          pagingController: _repository.pagingController,
           builderDelegate: PagedChildBuilderDelegate(
             itemBuilder: (context, item, index) => EntityGridCard(
               item,
               entityCardWidgetBuilder: (_, dashboard) =>
                   DashboardGridCard(dashboard: dashboard),
               onEntityTap: (dashboard) {
-                dashboardPageCtrl.openDashboard(
+                // The dashboard opens on the same route, so the search field
+                // would keep focus and the keyboard.
+                FocusManager.instance.primaryFocus?.unfocus();
+                widget.dashboardPageCtrl.openDashboard(
                   dashboard.id!.id,
                   title: getIt<ICustomTranslationService>().translate(
                     dashboard.title,

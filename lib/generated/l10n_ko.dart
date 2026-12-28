@@ -1098,6 +1098,9 @@ class SKo extends S {
   String get actionTypeChangeOwner => '소유자 변경됨';
 
   @override
+  String get actionTypeNonProductionConfirmed => '비프로덕션 사용 확인됨';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       '이 작업을 수행할 권한이 없습니다!';
 
@@ -1620,4 +1623,28 @@ class SKo extends S {
 
   @override
   String get navigateToDashboardUnavailable => '이 대시보드가 존재하지 않거나 액세스할 권한이 없습니다';
+
+  @override
+  String get sortBy => '정렬';
+
+  @override
+  String get sortNewestFirst => '최신순';
+
+  @override
+  String get sortOldestFirst => '오래된순';
+
+  @override
+  String get sortNameAsc => '이름: A–Z';
+
+  @override
+  String get sortNameDesc => '이름: Z–A';
+
+  @override
+  String get sortDefault => '기본값';
+
+  @override
+  String get allProfiles => '모든 프로필';
+
+  @override
+  String get auditLogTypes => '감사 로그 유형';
 }

@@ -10,5 +10,11 @@ import 'package:thingsboard_client/thingsboard_client.dart';
 
 class AuditLogsList extends BaseEntitiesWidget<AuditLog, TimePageLink>
     with AuditLogsBase, EntitiesListStateBase {
-  AuditLogsList(super.pageKeyController, {super.searchMode, super.key});
+  AuditLogsList(this.controller, {super.key, super.searchMode})
+    : super(controller);
+
+  final AuditLogsPageLinkController controller;
+
+  @override
+  Set<ActionType> get actionTypes => controller.actionTypes;
 }

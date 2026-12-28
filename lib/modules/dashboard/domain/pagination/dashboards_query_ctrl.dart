@@ -21,4 +21,12 @@ class DashboardsQueryCtrl extends SearchablePageKeyController<PageLink> {
     query.textSearch = searchText;
     notifyListeners();
   }
+
+  /// Without a sort order the server keeps its own, the mobile order.
+  void onSortOrder(SortOrder? sortOrder) {
+    final query = value.pageKey;
+    query.page = 0;
+    query.sortOrder = sortOrder;
+    notifyListeners();
+  }
 }

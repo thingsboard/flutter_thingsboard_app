@@ -15,7 +15,23 @@ import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_ser
 import 'package:thingsboard_app/utils/ui/content_direction.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
+/// The assets page link, plus the asset type (profile name) to list.
+class AssetsPageLinkController extends PageLinkController {
+  AssetsPageLinkController({super.pageSize, super.searchText});
+
+  String? assetType;
+
+  void onAssetType(String? type) {
+    value.pageKey.page = 0;
+    assetType = type;
+    notifyListeners();
+  }
+}
+
 mixin AssetsBase on EntitiesBase<Asset, PageLink> {
+  /// Only assets of this type (profile name), or all when null.
+  String? get assetType;
+
   @override
   String title(BuildContext context) => S.of(context).assets;
 
@@ -33,6 +49,7 @@ mixin AssetsBase on EntitiesBase<Asset, PageLink> {
     final r = await tbClient.getAssetControllerApi().getUserAssets(
       pageSize: pageLink.pageSize,
       page: pageLink.page,
+      type: assetType,
       textSearch: pageLink.textSearch,
       sortProperty: pageLink.sortOrder?.property,
       sortOrder: pageLink.sortOrder?.direction.name,

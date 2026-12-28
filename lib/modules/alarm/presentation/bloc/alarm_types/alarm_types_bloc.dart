@@ -5,6 +5,7 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:thingsboard_app/modules/alarm/domain/pagination/alarm_types/alarm_types_query_ctrl.dart';
 import 'package:thingsboard_app/modules/alarm/domain/usecases/alarm_types/fetch_alarm_types_usecase.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/alarm_types/bloc.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/filters/i_alarm_filters_service.dart';
@@ -24,6 +25,22 @@ class AlarmTypesBloc extends Bloc<AlarmTypesEvent, AlarmTypesState> {
   final FetchAlarmTypesUseCase fetchAlarmTypesUseCase;
   final IAlarmFiltersService filtersService;
 
+  AlarmTypesQueryCtrl? get _queryCtrl {
+    final ctrl = paginationRepository.pageKeyController;
+    return ctrl is AlarmTypesQueryCtrl ? ctrl : null;
+  }
+
+  /// A search is narrowing the loaded types.
+  bool get searching => (_queryCtrl?.value.pageKey.textSearch ?? '').isNotEmpty;
+
+  /// The loaded types are a search result while a search is on, so they
+  /// don't tell whether any type is left to add.
+  bool _allowToAddMore(Set<String> types) {
+    return searching ||
+        types.length <
+            (paginationRepository.pagingController.items?.length ?? 0);
+  }
+
   Future<void> _onEvent(
     AlarmTypesEvent event,
     Emitter<AlarmTypesState> emit,
@@ -38,9 +55,7 @@ class AlarmTypesBloc extends Bloc<AlarmTypesEvent, AlarmTypesState> {
         emit(
           AlarmTypeSelectedState(
             selectedTypes: types,
-            allowToAddMore:
-                types.length <
-                (paginationRepository.pagingController.items?.length ?? 0),
+            allowToAddMore: _allowToAddMore(types),
           ),
         );
 
@@ -55,9 +70,7 @@ class AlarmTypesBloc extends Bloc<AlarmTypesEvent, AlarmTypesState> {
           emit(
             AlarmTypeSelectedState(
               selectedTypes: types,
-              allowToAddMore:
-                  types.length <
-                  (paginationRepository.pagingController.items?.length ?? 0),
+              allowToAddMore: _allowToAddMore(types),
             ),
           );
         } else {
@@ -70,6 +83,9 @@ class AlarmTypesBloc extends Bloc<AlarmTypesEvent, AlarmTypesState> {
       case AlarmTypesRefreshEvent():
         paginationRepository.refresh();
 
+      case AlarmTypesSearchEvent():
+        _queryCtrl?.onSearchText(event.searchText);
+
       case AlarmTypesResetUnCommittedChanges():
         final Set<String> types = filtersService.getSelectedFilter(
           Filters.type,
@@ -79,9 +95,7 @@ class AlarmTypesBloc extends Bloc<AlarmTypesEvent, AlarmTypesState> {
           emit(
             AlarmTypeSelectedState(
               selectedTypes: types,
-              allowToAddMore:
-                  types.length <
-                  (paginationRepository.pagingController.items?.length ?? 0),
+              allowToAddMore: _allowToAddMore(types),
             ),
           );
         } else {

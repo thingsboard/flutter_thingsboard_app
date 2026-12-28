@@ -8,15 +8,14 @@ import 'dart:math';
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/modules/alarm/presentation/widgets/alarm_dashboard.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/widgets/alarms_base.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/widgets/details/alarm_details_content_widget.dart';
 import 'package:thingsboard_app/utils/services/custom_translation/i_custom_translation_service.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
-import 'package:thingsboard_app/utils/utils.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 class AlarmDetailsWidget extends StatefulWidget {
@@ -128,16 +127,10 @@ class _AlarmDetailsWidgetState extends State<AlarmDetailsWidget>
                     child: SizedBox(
                       width: double.infinity,
                       child: TextButton(
-                        onPressed: () {
-                          getIt<ThingsboardAppRouter>().navigateToDashboard(
-                            widget.alamDashboardId!,
-                            dashboardTitle: widget.alarmInfo.originatorName,
-                            state: Utils.createDashboardEntityState(
-                              widget.alarmInfo.originator,
-                              entityName: widget.alarmInfo.originatorName,
-                            ),
-                          );
-                        },
+                        onPressed: () => openAlarmDashboard(
+                          widget.alarmInfo,
+                          widget.alamDashboardId!,
+                        ),
                         style: TextButton.styleFrom(
                           backgroundColor: Theme.of(context).primaryColor
                               .withValues(alpha: .1),

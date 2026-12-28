@@ -22,7 +22,7 @@ final class AlarmTypeSelectedState extends AlarmTypesState {
   final bool allowToAddMore;
 
   @override
-  List<Object?> get props => [double.nan];
+  List<Object?> get props => [selectedTypes, allowToAddMore];
 }
 
 final class AlarmTypesSelectionEmptyState extends AlarmTypesState {

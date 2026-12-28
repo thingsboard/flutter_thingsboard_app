@@ -144,7 +144,10 @@ class AlarmFiltersService implements IAlarmFiltersService {
     setSelectedFilter(Filters.status, data: committedStatus ?? {});
     setSelectedFilter(Filters.severity, data: committedSeverity ?? {});
     setSelectedFilter(Filters.assignee, data: committedAssignee?.id);
-    setSelectedFilter(Filters.type, data: committedTypes ?? []);
+    setSelectedFilter(
+      Filters.type,
+      data: committedTypes?.toSet() ?? <String>{},
+    );
   }
 
   @override

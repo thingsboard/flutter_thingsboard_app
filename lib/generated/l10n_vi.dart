@@ -1112,6 +1112,10 @@ class SVi extends S {
   String get actionTypeChangeOwner => 'Đã thay đổi chủ sở hữu';
 
   @override
+  String get actionTypeNonProductionConfirmed =>
+      'Đã xác nhận sử dụng ngoài môi trường sản xuất';
+
+  @override
   String get youDontHavePermissionsToPerformThisOperation =>
       'Bạn không có quyền để thực hiện thao tác này!';
 
@@ -1652,4 +1656,28 @@ class SVi extends S {
   @override
   String get navigateToDashboardUnavailable =>
       'Bảng điều khiển này không tồn tại hoặc bạn không có quyền truy cập';
+
+  @override
+  String get sortBy => 'Sắp xếp';
+
+  @override
+  String get sortNewestFirst => 'Mới nhất trước';
+
+  @override
+  String get sortOldestFirst => 'Cũ nhất trước';
+
+  @override
+  String get sortNameAsc => 'Tên: A–Z';
+
+  @override
+  String get sortNameDesc => 'Tên: Z–A';
+
+  @override
+  String get sortDefault => 'Mặc định';
+
+  @override
+  String get allProfiles => 'Tất cả hồ sơ';
+
+  @override
+  String get auditLogTypes => 'Các loại nhật ký kiểm tra';
 }

@@ -22,3 +22,11 @@ extension AlarmSeverityColors on AlarmSeverity {
     };
   }
 }
+
+extension AlarmStatusActions on AlarmStatus {
+  bool get canAcknowledge =>
+      this == AlarmStatus.ACTIVE_UNACK || this == AlarmStatus.CLEARED_UNACK;
+
+  bool get canClear =>
+      this == AlarmStatus.ACTIVE_UNACK || this == AlarmStatus.ACTIVE_ACK;
+}

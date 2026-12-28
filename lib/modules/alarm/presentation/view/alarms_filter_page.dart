@@ -213,6 +213,7 @@ class _AlarmsFilterPageState extends State<AlarmsFilterPage> {
           if (mounted && filtersChanged) {
             setState(() {
               filtersService.resetUnCommittedChanges();
+              filtersChanged = false;
 
               getIt<AlarmTypesBloc>().add(
                 const AlarmTypesResetUnCommittedChanges(),
