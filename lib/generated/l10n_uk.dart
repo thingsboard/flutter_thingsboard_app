@@ -1102,10 +1102,10 @@ class SUk extends S {
   String get actionTypeSmsSent => 'SMS надіслано';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Додано до групи сутностей';
+  String get actionTypeAddedToEntityGroup => 'Додано до групи';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Вилучено з групи сутностей';
+  String get actionTypeRemovedFromEntityGroup => 'Вилучено з групи';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
