@@ -1673,48 +1673,13 @@ class SPtPt extends SPt {
   SPtPt() : super('pt_PT');
 
   @override
-  String get appTitle => 'ThingsBoard';
-
-  @override
-  String get home => 'Início';
-
-  @override
-  String devices(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Dispositivos',
-      one: 'Dispositivo',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get more => 'Mais';
-
-  @override
-  String get customers => 'Clientes';
-
-  @override
-  String get assets => 'Ativos';
-
-  @override
   String get tenants => 'Inquilinos';
 
   @override
   String get auditLogs => 'Registos de auditoria';
 
   @override
-  String get noCustomersFound => 'Nenhum cliente encontrado';
-
-  @override
-  String get noAssetsFound => 'Nenhum ativo encontrado';
-
-  @override
   String get noTenantsFound => 'Não foram encontrados inquilinos';
-
-  @override
-  String get noDevicesFound => 'Nenhum dispositivo encontrado';
 
   @override
   String get noAuditLogsFound => 'Nenhum registo de auditoria encontrado';
@@ -1727,12 +1692,6 @@ class SPtPt extends SPt {
 
   @override
   String get loginToYourAccount => 'Inicie sessão na sua conta';
-
-  @override
-  String get email => 'E-mail';
-
-  @override
-  String get emailInvalidText => 'Formato de e-mail inválido.';
 
   @override
   String get username => 'nome de utilizador';
@@ -1758,24 +1717,6 @@ class SPtPt extends SPt {
       'A ligação de verificação do e-mail foi enviada com êxito!';
 
   @override
-  String get or => 'OU';
-
-  @override
-  String get no => 'Não';
-
-  @override
-  String get yes => 'Sim';
-
-  @override
-  String get title => 'Título';
-
-  @override
-  String get country => 'País';
-
-  @override
-  String get city => 'Cidade';
-
-  @override
   String get stateOrProvince => 'Estado / província';
 
   @override
@@ -1788,27 +1729,12 @@ class SPtPt extends SPt {
   String get address2 => 'Morada 2';
 
   @override
-  String get phone => 'Telefone';
-
-  @override
-  String get alarmClearTitle => 'Resolver alarme';
-
-  @override
   String get alarmClearText =>
       'Tem a certeza de que pretende resolver o alarme?';
 
   @override
-  String get alarmAcknowledgeTitle => 'Reconhecer alarme';
-
-  @override
   String get alarmAcknowledgeText =>
       'Tem a certeza de que pretende reconhecer o alarme?';
-
-  @override
-  String get assetName => 'Nome do ativo';
-
-  @override
-  String get type => 'Tipo';
 
   @override
   String get label => 'Etiqueta';
@@ -1817,37 +1743,7 @@ class SPtPt extends SPt {
   String get auditLogDetails => 'Detalhes do registo de auditoria';
 
   @override
-  String get customerDetails => 'Detalhes do cliente';
-
-  @override
-  String get assetDetails => 'Detalhes do ativo';
-
-  @override
   String get tenantDetails => 'Detalhes do inquilino';
-
-  @override
-  String get entityType => 'Tipo de entidade';
-
-  @override
-  String get actionData => 'Dados da ação';
-
-  @override
-  String get failureDetails => 'Detalhes da falha';
-
-  @override
-  String get allDevices => 'Todos os dispositivos';
-
-  @override
-  String get active => 'Ativo';
-
-  @override
-  String get inactive => 'Inativo';
-
-  @override
-  String get deviceActive => 'Ativo';
-
-  @override
-  String get deviceInactive => 'Inativo';
 
   @override
   String get activeDevices => 'Ativos';
@@ -1871,13 +1767,7 @@ class SPtPt extends SPt {
   String get alarmStatusFilterActive => 'Ativos';
 
   @override
-  String get systemAdministrator => 'Administrador do sistema';
-
-  @override
   String get tenantAdministrator => 'Administrador do inquilino';
-
-  @override
-  String get customer => 'Cliente';
 
   @override
   String get changePassword => 'Alterar palavra-passe';
@@ -1907,29 +1797,14 @@ class SPtPt extends SPt {
       'As palavras-passe introduzidas têm de ser iguais!';
 
   @override
-  String get profileSuccessNotification => 'Perfil atualizado com sucesso';
-
-  @override
   String get passwordSuccessNotification =>
       'Palavra-passe alterada com sucesso';
-
-  @override
-  String get notImplemented => 'Não implementado!';
 
   @override
   String get listIsEmptyText => 'A lista está vazia de momento.';
 
   @override
-  String get tryAgain => 'Tentar novamente';
-
-  @override
   String get verifyYourIdentity => 'Verifique a sua identidade';
-
-  @override
-  String get continueText => 'Continuar';
-
-  @override
-  String get resendCode => 'Reenviar código';
 
   @override
   String resendCodeWait(num time) {
@@ -1961,15 +1836,6 @@ class SPtPt extends SPt {
       'Introduza um dos seus códigos de cópia de segurança.';
 
   @override
-  String get toptAuthPlaceholder => 'Código';
-
-  @override
-  String get smsAuthPlaceholder => 'Código SMS';
-
-  @override
-  String get emailAuthPlaceholder => 'Código de e-mail';
-
-  @override
   String get backupCodeAuthPlaceholder => 'Código de cópia de segurança';
 
   @override
@@ -1990,19 +1856,10 @@ class SPtPt extends SPt {
   String get mfaProviderTopt => 'Aplicação de autenticação';
 
   @override
-  String get mfaProviderSms => 'SMS';
-
-  @override
-  String get mfaProviderEmail => 'E-mail';
-
-  @override
   String get mfaProviderBackupCode => 'Código de cópia de segurança';
 
   @override
   String get newUserText => 'Novo utilizador?';
-
-  @override
-  String get createAccount => 'Criar conta';
 
   @override
   String get emailVerification => 'Verificação do e-mail';
@@ -2016,16 +1873,7 @@ class SPtPt extends SPt {
       'Siga as instruções indicadas no e-mail para concluir o registo. Nota: se não receber o e-mail dentro de algum tempo, verifique a pasta de \'spam\' ou tente reenviar o e-mail ao clicar no botão \'Reenviar\'.';
 
   @override
-  String get resend => 'Reenviar';
-
-  @override
   String get activatingAccount => 'A ativar a conta...';
-
-  @override
-  String get accountActivated => 'Conta ativada com sucesso!';
-
-  @override
-  String get emailVerified => 'E-mail verificado';
 
   @override
   String get activatingAccountText =>
@@ -2040,12 +1888,6 @@ class SPtPt extends SPt {
   String get privacyPolicy => 'Política de privacidade';
 
   @override
-  String get cancel => 'Cancelar';
-
-  @override
-  String get accept => 'Aceitar';
-
-  @override
   String get termsOfUse => 'Termos de utilização';
 
   @override
@@ -2055,13 +1897,7 @@ class SPtPt extends SPt {
   String get lastName => 'Apelido';
 
   @override
-  String get imNotARobot => 'Não sou um robô';
-
-  @override
   String get signUp => 'Registar-se';
-
-  @override
-  String get alreadyHaveAnAccount => 'Já tem uma conta?';
 
   @override
   String get signIn => 'Iniciar sessão';
@@ -2074,99 +1910,19 @@ class SPtPt extends SPt {
       'Já existe um utilizador registado com um endereço de e-mail não verificado.\nClique no botão \'Reenviar\' se pretender reenviar o e-mail de verificação.';
 
   @override
-  String get assignee => 'Responsável';
-
-  @override
-  String get alarmTypes => 'Tipos de alarme';
-
-  @override
-  String get details => 'Detalhes';
-
-  @override
   String get status => 'Estado';
 
   @override
   String get severity => 'Gravidade';
 
   @override
-  String get originator => 'Originador';
-
-  @override
-  String get startTime => 'Hora de início';
-
-  @override
-  String get duration => 'Duração';
-
-  @override
-  String durationDays(int count, String value) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$value dias',
-      one: '$value dia',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationHours(int count, String value) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$value horas',
-      one: '$value hora',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationMinutes(int count, String value) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$value minutos',
-      one: '$value minuto',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String durationSeconds(int count, String value) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$value segundos',
-      one: '$value segundo',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get viewDashboard => 'Ver painel de controlo';
-
-  @override
-  String get activity => 'Atividade';
 
   @override
   String get addCommentMessage => 'Adicione um comentário...';
 
   @override
-  String get clear => 'Resolver';
-
-  @override
-  String get acknowledge => 'Reconhecer';
-
-  @override
-  String get edit => 'Editar';
-
-  @override
-  String get editProfile => 'Editar perfil';
-
-  @override
   String get delete => 'Eliminar';
-
-  @override
-  String get edited => 'Editado';
 
   @override
   String get deleteComment => 'Eliminar comentário';
@@ -2175,25 +1931,13 @@ class SPtPt extends SPt {
   String get areYouSure => 'Tem a certeza?';
 
   @override
-  String get noResultsFound => 'Nenhum resultado encontrado';
-
-  @override
   String get tryRefiningYourQuery => 'Tente refinar a sua pesquisa';
 
   @override
   String get failedToLoadTheList => 'Não foi possível carregar a lista';
 
   @override
-  String get tryRefreshing => 'Tente atualizar';
-
-  @override
-  String get refresh => 'Atualizar';
-
-  @override
   String get users => 'Utilizadores';
-
-  @override
-  String get unassigned => 'Não atribuído';
 
   @override
   String get failedToLoadAlarmDetails =>
@@ -2203,28 +1947,7 @@ class SPtPt extends SPt {
   String get somethingWentWrong => 'Algo correu mal';
 
   @override
-  String get chooseRegion => 'Escolher região';
-
-  @override
-  String get regions => 'Regiões';
-
-  @override
-  String get selectRegion => 'Selecionar região';
-
-  @override
-  String get northAmerica => 'América do Norte';
-
-  @override
-  String get europe => 'Europa';
-
-  @override
   String get northAmericaRegionShort => 'Norte da Virgínia';
-
-  @override
-  String get europeRegionShort => 'Frankfurt';
-
-  @override
-  String get deviceList => 'Lista de dispositivos';
 
   @override
   String dashboards(int count) {
@@ -2238,18 +1961,7 @@ class SPtPt extends SPt {
   }
 
   @override
-  String get updateRequired => 'Atualização necessária';
-
-  @override
-  String updateTo(Object version) {
-    return 'Atualizar para $version';
-  }
-
-  @override
   String get next => 'Seguinte';
-
-  @override
-  String get confirmation => 'Confirmação';
 
   @override
   String get wifiPassword => 'Palavra-passe do Wi-Fi';
@@ -2302,13 +2014,7 @@ class SPtPt extends SPt {
   String get scanACode => 'Ler um código';
 
   @override
-  String get allowAccess => 'Permitir acesso';
-
-  @override
   String get toggleCamera => 'Alternar câmara';
-
-  @override
-  String get toggleFlash => 'Alternar flash';
 
   @override
   String get unableToUseCamera => 'Não é possível utilizar a câmara';
@@ -2318,21 +2024,10 @@ class SPtPt extends SPt {
       'Abra as definições e conceda acesso à câmara para continuar';
 
   @override
-  String get notFound => 'Não encontrado';
-
-  @override
-  String routeNotDefined(Object name) {
-    return 'Rota não definida: $name';
-  }
-
-  @override
   String get loginWith => 'INICIAR SESSÃO COM';
 
   @override
   String get scanQrCode => 'Ler código QR';
-
-  @override
-  String get searchResults => 'Resultados da pesquisa';
 
   @override
   String get viewAll => 'Ver tudo';
@@ -2341,40 +2036,13 @@ class SPtPt extends SPt {
   String get requestedEntityDoesNotExists => 'A entidade pedida não existe.';
 
   @override
-  String get noAlarmsFound => 'Nenhum alarme encontrado';
-
-  @override
-  String get filters => 'Filtros';
-
-  @override
   String get alarmStatusList => 'Lista de estados do alarme';
 
   @override
   String get alarmSeverityList => 'Lista de gravidades do alarme';
 
   @override
-  String get cleared => 'Resolvido';
-
-  @override
-  String get acknowledged => 'Reconhecido';
-
-  @override
-  String get unacknowledged => 'Não reconhecido';
-
-  @override
-  String get critical => 'Crítico';
-
-  @override
   String get major => 'Grave';
-
-  @override
-  String get minor => 'Menor';
-
-  @override
-  String get warning => 'Aviso';
-
-  @override
-  String get indeterminate => 'Indeterminado';
 
   @override
   String searchUsers(int count) {
@@ -2391,36 +2059,6 @@ class SPtPt extends SPt {
   String get reset => 'Repor';
 
   @override
-  String get update => 'Atualizar';
-
-  @override
-  String get alarmTypeList => 'Lista de tipos de alarme';
-
-  @override
-  String get anyType => 'Qualquer tipo';
-
-  @override
-  String get plusAlarmType => '+ Tipo de alarme';
-
-  @override
-  String get all => 'Todos';
-
-  @override
-  String get allNotifications => 'Todas';
-
-  @override
-  String get unread => 'Não lidas';
-
-  @override
-  String get close => 'Fechar';
-
-  @override
-  String get fatalError => 'Erro fatal';
-
-  @override
-  String get unknownError => 'Erro desconhecido.';
-
-  @override
   String get sessionExpired => 'A sessão expirou';
 
   @override
@@ -2432,9 +2070,6 @@ class SPtPt extends SPt {
 
   @override
   String get failedToConnectToServer => 'Falha ao ligar ao servidor';
-
-  @override
-  String get retry => 'Tentar novamente';
 
   @override
   String get mobileDashboardShouldBeConfiguredInDeviceProfile =>
@@ -2468,9 +2103,6 @@ class SPtPt extends SPt {
   String get markAllAsRead => 'Marcar tudo como lido';
 
   @override
-  String get profile => 'Perfil';
-
-  @override
   String cantLaunchUrlLink(String link) {
     return 'Não é possível abrir o URL: $link';
   }
@@ -2488,13 +2120,7 @@ class SPtPt extends SPt {
   String get connectToDevice => 'Ligar ao dispositivo';
 
   @override
-  String get selectWifiNetwork => 'Selecionar rede Wi-Fi';
-
-  @override
   String get deviceProvisioning => 'Aprovisionamento de dispositivos';
-
-  @override
-  String get permissions => 'Permissões';
 
   @override
   String get unableConnectToDevice => 'Não foi possível ligar ao dispositivo';
@@ -2523,9 +2149,6 @@ class SPtPt extends SPt {
   }
 
   @override
-  String get ready => 'Pronto';
-
-  @override
   String get exitDeviceProvisioning =>
       'Sair do aprovisionamento do dispositivo';
 
@@ -2534,9 +2157,6 @@ class SPtPt extends SPt {
 
   @override
   String get markAsRead => 'Marcar como lido';
-
-  @override
-  String get url => 'URL';
 
   @override
   String get pleaseScanQrCodeOnYourDevice =>
@@ -2555,33 +2175,10 @@ class SPtPt extends SPt {
   String get user => 'Utilizador';
 
   @override
-  String get asset => 'Ativo';
-
-  @override
   String get deviceProfile => 'Perfil de dispositivo';
 
   @override
   String get assetProfile => 'Perfil de ativo';
-
-  @override
-  String alarms(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Alarmes',
-      one: 'Alarme',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ruleChain => 'Cadeia de regras';
-
-  @override
-  String get ruleNode => 'Nó de regra';
-
-  @override
-  String get edge => 'Edge';
 
   @override
   String get entityView => 'Vista de entidade';
@@ -2590,115 +2187,22 @@ class SPtPt extends SPt {
   String get widgetsBundle => 'Pacote de widgets';
 
   @override
-  String get widgetType => 'Tipo de widget';
-
-  @override
   String get apiUsageState => 'Estado de utilização da API';
-
-  @override
-  String get tbResource => 'Recurso';
-
-  @override
-  String get otaPackage => 'Pacote OTA';
-
-  @override
-  String get rpc => 'RPC';
-
-  @override
-  String get queue => 'Fila';
 
   @override
   String get notificationTarget => 'Destinatário da notificação';
 
   @override
-  String get notificationTemplate => 'Modelo de notificação';
-
-  @override
   String get notificationRequest => 'Pedido de notificação';
-
-  @override
-  String notifications(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Notificações',
-      one: 'Notificação',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get notificationRule => 'Regra de notificação';
-
-  @override
-  String get entityGroup => 'Grupo de entidades';
-
-  @override
-  String get converter => 'Conversor';
-
-  @override
-  String get integration => 'Integração';
-
-  @override
-  String get schedulerEvent => 'Evento do agendador';
 
   @override
   String get blobEntity => 'Entidade blob';
 
   @override
-  String get role => 'Função';
-
-  @override
-  String get groupPermission => 'Permissão de grupo';
-
-  @override
-  String get actionStatusSuccess => 'Sucesso';
-
-  @override
-  String get actionStatusFailure => 'Falha';
-
-  @override
-  String get actionTypeAdded => 'Adicionado';
-
-  @override
   String get actionTypeDeleted => 'Eliminado';
 
   @override
-  String get actionTypeUpdated => 'Atualizado';
-
-  @override
-  String get actionTypeAttributesUpdated => 'Atributos atualizados';
-
-  @override
   String get actionTypeAttributesDeleted => 'Atributos eliminados';
-
-  @override
-  String get actionTypeRpcCall => 'Chamada RPC';
-
-  @override
-  String get actionTypeCredentialsUpdated => 'Credenciais atualizadas';
-
-  @override
-  String get actionTypeAssignedToCustomer => 'Atribuído ao cliente';
-
-  @override
-  String get actionTypeUnassignedFromCustomer =>
-      'Atribuição ao cliente cancelada';
-
-  @override
-  String get actionTypeActivated => 'Ativado';
-
-  @override
-  String get actionTypeSuspended => 'Suspenso';
-
-  @override
-  String get actionTypeCredentialsRead => 'Credenciais lidas';
-
-  @override
-  String get actionTypeAttributesRead => 'Atributos lidos';
-
-  @override
-  String get actionTypeRelationAddOrUpdate => 'Relação atualizada';
 
   @override
   String get actionTypeRelationDeleted => 'Relação eliminada';
@@ -2707,28 +2211,13 @@ class SPtPt extends SPt {
   String get actionTypeRelationsDeleted => 'Todas as relações eliminadas';
 
   @override
-  String get actionTypeAlarmAck => 'Reconhecido';
-
-  @override
-  String get actionTypeAlarmClear => 'Resolvido';
-
-  @override
   String get actionTypeAlarmDelete => 'Alarme eliminado';
-
-  @override
-  String get actionTypeAlarmAssigned => 'Alarme atribuído';
-
-  @override
-  String get actionTypeAlarmUnassigned => 'Atribuição do alarme cancelada';
 
   @override
   String get actionTypeLogin => 'Início de sessão';
 
   @override
   String get actionTypeLogout => 'Fim de sessão';
-
-  @override
-  String get actionTypeLockout => 'Bloqueio';
 
   @override
   String get actionTypeAssignedFromTenant => 'Atribuído a partir do inquilino';
@@ -2744,48 +2233,14 @@ class SPtPt extends SPt {
       'Falha no aprovisionamento do dispositivo';
 
   @override
-  String get actionTypeTimeseriesUpdated => 'Telemetria atualizada';
-
-  @override
   String get actionTypeTimeseriesDeleted => 'Telemetria eliminada';
-
-  @override
-  String get actionTypeAssignedToEdge => 'Atribuído ao Edge';
-
-  @override
-  String get actionTypeUnassignedFromEdge => 'Atribuição ao Edge cancelada';
-
-  @override
-  String get actionTypeAddedComment => 'Comentário adicionado';
-
-  @override
-  String get actionTypeUpdatedComment => 'Comentário atualizado';
 
   @override
   String get actionTypeDeletedComment => 'Comentário eliminado';
 
   @override
-  String get actionTypeSmsSent => 'SMS enviado';
-
-  @override
-  String get actionTypeAddedToEntityGroup => 'Adicionado ao grupo de entidades';
-
-  @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'Removido do grupo de entidades';
-
-  @override
   String get actionTypeRestApiRuleEngineCall =>
       'Chamada à REST API do motor de regras';
-
-  @override
-  String get actionTypeMadePublic => 'Tornado público';
-
-  @override
-  String get actionTypeMadePrivate => 'Tornado privado';
-
-  @override
-  String get actionTypeChangeOwner => 'Proprietário alterado';
 
   @override
   String get youDontHavePermissionsToPerformThisOperation =>
@@ -2808,11 +2263,6 @@ class SPtPt extends SPt {
       'Contacte o administrador do sistema';
 
   @override
-  String errorOccured(Object e) {
-    return 'Ocorreu um erro: $e';
-  }
-
-  @override
   String get unsavedChanges => 'Alterações não guardadas';
 
   @override
@@ -2828,30 +2278,6 @@ class SPtPt extends SPt {
   }
 
   @override
-  String get language => 'Idioma';
-
-  @override
-  String get metricUnitSystem => 'Métrico';
-
-  @override
-  String get imperialUnitSystem => 'Imperial';
-
-  @override
-  String get hybridUnitSystem => 'Híbrido';
-
-  @override
-  String get autoUnitSystem => 'Automático';
-
-  @override
-  String get languageAuto => 'Automático';
-
-  @override
-  String get unitSystem => 'Sistema de unidades';
-
-  @override
-  String get selectCountry => 'Selecionar país';
-
-  @override
   String get hideHomeDashboardToolbar =>
       'Ocultar a barra de ferramentas do painel de controlo inicial';
 
@@ -2863,24 +2289,8 @@ class SPtPt extends SPt {
   String get homeDashboard => 'Painel de controlo inicial';
 
   @override
-  String get security => 'Segurança';
-
-  @override
-  String get twofactorAuthentication => 'Autenticação de dois fatores';
-
-  @override
-  String get verificationRequired => 'Verificação obrigatória';
-
-  @override
-  String get twofactorAuthenticationIsRequired =>
-      'A autenticação de dois fatores é obrigatória';
-
-  @override
   String get setUpAVerificationMethodToContinueWithYourLogin =>
       'Configure um método de verificação para continuar com o início de sessão';
-
-  @override
-  String get setUpAVerificationMethod => 'Configurar um método de verificação';
 
   @override
   String get totpSetupSuccessDescription =>
@@ -2902,9 +2312,6 @@ class SPtPt extends SPt {
   String get loginToApp => 'Iniciar sessão na aplicação';
 
   @override
-  String get goBack => 'Voltar';
-
-  @override
   String get done => 'Concluir';
 
   @override
@@ -2917,9 +2324,6 @@ class SPtPt extends SPt {
   }
 
   @override
-  String get yesDeactivate => 'Sim, desativar';
-
-  @override
   String get enterAnEmailToUseAsYourAuthenticator =>
       'Introduza um e-mail para utilizar como autenticador.';
 
@@ -2928,35 +2332,12 @@ class SPtPt extends SPt {
       'Introduza um número de telefone para utilizar como autenticador';
 
   @override
-  String get sendCode => 'Enviar código';
-
-  @override
-  String get copy => 'Copiar';
-
-  @override
-  String get copiedToClipboard => 'Copiado para a área de transferência';
-
-  @override
   String get enter6digitsKeyFromYourAppHere =>
       'Introduza aqui o código de 6 dígitos';
 
   @override
-  String digitsCode(int count) {
-    return 'Código de $count dígitos';
-  }
-
-  @override
   String get copy32digitsKeyToYourAuthenticationAppOrScanQrcode =>
       'Copie a chave de 32 caracteres para a sua aplicação de autenticação ou leia o código QR abaixo';
-
-  @override
-  String get applyChanges => 'Aplicar alterações';
-
-  @override
-  String get discardChanges => 'Descartar alterações';
-
-  @override
-  String get yesDiscard => 'Sim, descartar';
 
   @override
   String get thisActionCannotBeUndone => 'Esta ação não pode ser anulada';
@@ -2967,46 +2348,13 @@ class SPtPt extends SPt {
       'A autenticação de dois fatores protege a sua conta contra o acesso não autorizado. Basta introduzir um código de segurança quando iniciar sessão.';
 
   @override
-  String get calculatedField => 'Campo calculado';
-
-  @override
-  String get apiKey => 'Chave de API';
-
-  @override
-  String get aiModel => 'Modelo de IA';
-
-  @override
   String get adminSettings => 'Definições de administração';
-
-  @override
-  String get job => 'Tarefa';
 
   @override
   String get mobileAppBundle => 'Pacote móvel';
 
   @override
   String get mobileApp => 'Aplicação móvel';
-
-  @override
-  String get domain => 'Domínio';
-
-  @override
-  String get oauth2Client => 'Cliente OAuth 2.0';
-
-  @override
-  String get queueStats => 'Estatísticas da fila';
-
-  @override
-  String get phoneIsRequired => 'O telefone é obrigatório';
-
-  @override
-  String get phoneIsInvalid => 'O telefone é inválido';
-
-  @override
-  String get postalCodeIsInvalid => 'O código postal é inválido';
-
-  @override
-  String get addVerificationMethod => 'Adicionar método de verificação';
 
   @override
   String get imageSavedToGallery =>
@@ -3016,23 +2364,7 @@ class SPtPt extends SPt {
   String get failedToSaveImage => 'Falha ao guardar a imagem';
 
   @override
-  String nSelected(int count) {
-    return 'Selecionadas: $count';
-  }
-
-  @override
   String get selectAll => 'Selecionar tudo';
-
-  @override
-  String failedToPerformOperation(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count operações falharam',
-      one: '$count operação falhou',
-    );
-    return '$_temp0';
-  }
 
   @override
   String deleteSelectedNotifications(int count) {
@@ -3041,17 +2373,6 @@ class SPtPt extends SPt {
       locale: localeName,
       other: 'Eliminar $count notificações?',
       one: 'Eliminar $count notificação?',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String markSelectedNotificationsAsRead(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Marcar $count notificações como lidas?',
-      one: 'Marcar $count notificação como lida?',
     );
     return '$_temp0';
   }
@@ -3079,11 +2400,6 @@ class SPtPt extends SPt {
   @override
   String failedToConnectToHost(Object host) {
     return 'Falha ao ligar a $host';
-  }
-
-  @override
-  String hostIsNotThingsBoard(Object host) {
-    return '$host não é um servidor ThingsBoard';
   }
 
   @override
@@ -3124,30 +2440,7 @@ class SPtPt extends SPt {
   String get liveTrackingPaused => 'Seguimento em tempo real em pausa';
 
   @override
-  String get liveTrackingFixes => 'Posições';
-
-  @override
   String get liveTrackingSaved => 'Guardadas';
-
-  @override
-  String get liveTrackingErrors => 'Erros';
-
-  @override
-  String liveTrackingCount(String label, int value) {
-    return '$label: $value';
-  }
-
-  @override
-  String get liveTrackingStop => 'Parar';
-
-  @override
-  String get liveTrackingPause => 'Pausar';
-
-  @override
-  String get liveTrackingResume => 'Retomar';
-
-  @override
-  String get liveTrackingHide => 'Ocultar';
 
   @override
   String get liveTrackingSessionTitle =>
@@ -3161,15 +2454,6 @@ class SPtPt extends SPt {
 
   @override
   String get liveTrackingStatus => 'Estado';
-
-  @override
-  String get liveTrackingStarted => 'Hora de início';
-
-  @override
-  String get liveTrackingLastFix => 'Última posição';
-
-  @override
-  String get liveTrackingLastError => 'Último erro';
 
   @override
   String get liveTrackingErrorTargetNotFound =>
@@ -3192,10 +2476,6 @@ class SPtPt extends SPt {
       'Não foi possível guardar esta posição no servidor. Será feita nova tentativa com a próxima posição.';
 
   @override
-  String get liveTrackingErrorServicesDisabled =>
-      'Os serviços de localização estão desativados neste dispositivo.';
-
-  @override
   String get liveTrackingErrorPermissionDenied =>
       'A permissão de localização foi recusada.';
 
@@ -3213,12 +2493,6 @@ class SPtPt extends SPt {
   String get liveTrackingNoRecord => 'Sem seguimento ativo nem sessão recente.';
 
   @override
-  String get liveTrackingLastSession => 'Última sessão';
-
-  @override
-  String get liveTrackingStartAgain => 'Iniciar novamente';
-
-  @override
   String get liveTrackingEnded => 'Hora de fim';
 
   @override
@@ -3226,12 +2500,6 @@ class SPtPt extends SPt {
 
   @override
   String get liveTrackingEndReasonManual => 'Parado manualmente';
-
-  @override
-  String get liveTrackingEndReasonMaxDuration => 'Duração máxima atingida';
-
-  @override
-  String get liveTrackingEndReasonInterrupted => 'Interrompido';
 
   @override
   String get serverUpdateRequired => 'É necessário atualizar o servidor';
@@ -3245,18 +2513,8 @@ class SPtPt extends SPt {
   }
 
   @override
-  String get serverLabel => 'Servidor';
-
-  @override
-  String get versionLabel => 'Versão';
-
-  @override
   String get askAdminToUpdateServer =>
       'Peça ao administrador do seu servidor que o atualize.';
-
-  @override
-  String get deviceClaimFailed =>
-      'Não foi possível reivindicar o dispositivo. Tente novamente.';
 
   @override
   String get deviceToClaimNotFound =>
@@ -3264,12 +2522,6 @@ class SPtPt extends SPt {
 
   @override
   String get enableAuthenticatorApp => 'Ativar aplicação de autenticação';
-
-  @override
-  String get enableSmsAuthenticator => 'Ativar autenticador por SMS';
-
-  @override
-  String get enableEmailAuthenticator => 'Ativar autenticador por e-mail';
 
   @override
   String get getBackupCode => 'Obter código de cópia de segurança';
@@ -3308,14 +2560,8 @@ class SPtPt extends SPt {
   }
 
   @override
-  String get recommended => 'Recomendado';
-
-  @override
   String get addBackupCodesHint =>
       'Adicione também códigos de cópia de segurança para poder iniciar sessão mesmo que perca o telemóvel.';
-
-  @override
-  String get totpSecretKey => 'Chave secreta';
 
   @override
   String get backupCodesDescription =>
