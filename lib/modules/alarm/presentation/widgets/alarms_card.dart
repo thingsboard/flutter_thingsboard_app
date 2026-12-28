@@ -13,6 +13,7 @@ import 'package:thingsboard_app/modules/alarm/presentation/widgets/alarms_base.d
 import 'package:thingsboard_app/utils/services/custom_translation/i_custom_translation_service.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
 import 'package:thingsboard_app/utils/ui/content_direction.dart';
+import 'package:thingsboard_app/widgets/title_date_row.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 class AlarmCard extends StatefulWidget {
@@ -29,6 +30,34 @@ class _AlarmCardState extends State<AlarmCard> {
 
   @override
   Widget build(BuildContext context) {
+    final title = Text(
+      customTranslationService.translate(widget.alarm.type),
+      textDirection: contentDirection(context, widget.alarm.type),
+      textAlign: layoutStart(context),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: TbTextStyles.labelLarge,
+    );
+    final date = Text(
+      entityDateFormat.format(
+        DateTime.fromMillisecondsSinceEpoch(widget.alarm.createdTime!),
+      ),
+      style: TbTextStyles.bodyMedium.copyWith(
+        color: Colors.black.withValues(alpha: .54),
+      ),
+    );
+    final severity = Text(
+      widget.alarm.severity.getTranslatedAlarmSeverity(context),
+      style: TbTextStyles.labelMedium.copyWith(
+        color: widget.alarm.severity.toColor(),
+      ),
+    );
+    final originator = Text(
+      customTranslationService.translate(widget.alarm.originatorName),
+      style: TbTextStyles.bodyMedium.copyWith(
+        color: Colors.black.withValues(alpha: .54),
+      ),
+    );
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadiusDirectional.only(
@@ -49,77 +78,38 @@ class _AlarmCardState extends State<AlarmCard> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Row(
-                    children: [
-                      Flexible(
-                        fit: FlexFit.tight,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                  // Stacked, the title gets the full width and the severity
+                  // moves to the date's line.
+                  child: TitleDateRow.stacks(context)
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 4,
                           children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Flexible(
-                                  fit: FlexFit.tight,
-                                  child: Text(
-                                    customTranslationService.translate(
-                                      widget.alarm.type,
-                                    ),
-                                    textDirection: contentDirection(
-                                      context,
-                                      widget.alarm.type,
-                                    ),
-                                    textAlign: layoutStart(context),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TbTextStyles.labelLarge,
-                                  ),
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  entityDateFormat.format(
-                                    DateTime.fromMillisecondsSinceEpoch(
-                                      widget.alarm.createdTime!,
-                                    ),
-                                  ),
-                                  style: TbTextStyles.bodyMedium.copyWith(
-                                    color: Colors.black.withValues(alpha: .54),
-                                  ),
-                                ),
-                              ],
+                            title,
+                            Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 8,
+                              children: [date, severity],
                             ),
-                            const SizedBox(height: 4),
+                            originator,
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 4,
+                          children: [
+                            TitleDateRow(spacing: 5, title: title, date: date),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: 5,
                               children: [
-                                Flexible(
-                                  fit: FlexFit.tight,
-                                  child: Text(
-                                    customTranslationService.translate(
-                                      widget.alarm.originatorName,
-                                    ),
-                                    style: TbTextStyles.bodyMedium.copyWith(
-                                      color: Colors.black.withValues(
-                                        alpha: .54,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  widget.alarm.severity
-                                      .getTranslatedAlarmSeverity(context),
-                                  style: TbTextStyles.labelMedium.copyWith(
-                                    color: widget.alarm.severity.toColor(),
-                                  ),
-                                ),
+                                Expanded(child: originator),
+                                severity,
                               ],
                             ),
                           ],
                         ),
-                      ),
-                    ],
-                  ),
                 ),
                 Divider(
                   height: 24,

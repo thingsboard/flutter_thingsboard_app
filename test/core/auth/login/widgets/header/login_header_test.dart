@@ -34,6 +34,7 @@ void main() {
     required String endpoint,
     required Region region,
     bool customLogo = false,
+    double textScale = 1,
   }) async {
     when(() => endpoints.getCachedEndpoint()).thenReturn(endpoint);
     when(() => endpoints.getSelectedRegion()).thenAnswer((_) async => region);
@@ -42,9 +43,15 @@ void main() {
         overrides: [
           wlProvider.overrideWith(() => FakeWl(customLogo: customLogo)),
         ],
-        child: const MaterialApp(
-          localizationsDelegates: [S.delegate],
-          home: Scaffold(body: LoginHeader()),
+        child: MaterialApp(
+          localizationsDelegates: const [S.delegate],
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(textScale)),
+              child: const Scaffold(body: LoginHeader()),
+            ),
+          ),
         ),
       ),
     );
@@ -90,5 +97,30 @@ void main() {
 
     expect(logoAsset(tester), isNull);
     expect(find.byKey(const Key('custom-logo')), findsOneWidget);
+  });
+
+  testWidgets('the region link wraps at the largest text size', (tester) async {
+    // An iPhone SE page at iOS's largest accessibility text size.
+    tester.view
+      ..devicePixelRatio = 2
+      ..physicalSize = const Size(343 * 2, 667 * 2);
+    addTearDown(tester.view.reset);
+    await pumpHeader(
+      tester,
+      endpoint: EndpointService.northAmericaHost,
+      region: Region.northAmerica,
+      textScale: 3.12,
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    final link = tester.getRect(find.byType(TextButton));
+    expect(link.left, greaterThanOrEqualTo(0));
+    expect(link.right, lessThanOrEqualTo(343));
+    expect(find.byIcon(Icons.keyboard_arrow_right), findsOneWidget);
+    expect(
+      tester.getRect(find.byIcon(Icons.keyboard_arrow_right)).right,
+      lessThanOrEqualTo(343),
+    );
   });
 }

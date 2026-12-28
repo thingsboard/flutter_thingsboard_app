@@ -51,36 +51,40 @@ class LoginHeader extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             if (!ThingsboardAppConstants.ignoreRegionSelection)
-              FutureBuilder(
-                future: getIt<IEndpointService>().getSelectedRegion(),
-                builder: (context, snapshot) {
-                  if (snapshot.hasData && snapshot.data != null) {
-                    final region = snapshot.data!;
-                    return TextButton.icon(
-                      label: Text(
-                        region.regionToString(context),
-                        style: TbTextStyles.bodyLarge.copyWith(
+              Flexible(
+                child: FutureBuilder(
+                  future: getIt<IEndpointService>().getSelectedRegion(),
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData && snapshot.data != null) {
+                      final region = snapshot.data!;
+                      return TextButton.icon(
+                        label: Text(
+                          region.regionToString(context),
+                          style: TbTextStyles.bodyLarge.copyWith(
+                            color: theme.colorScheme.primary,
+                          ),
+                          textAlign: TextAlign.end,
+                          textWidthBasis: TextWidthBasis.longestLine,
+                          textHeightBehavior: const TextHeightBehavior(
+                            applyHeightToFirstAscent: false,
+                            applyHeightToLastDescent: false,
+                          ),
+                        ),
+                        icon: Icon(
+                          Icons.keyboard_arrow_right,
                           color: theme.colorScheme.primary,
                         ),
-                        textHeightBehavior: const TextHeightBehavior(
-                          applyHeightToFirstAscent: false,
-                          applyHeightToLastDescent: false,
-                        ),
-                      ),
-                      icon: Icon(
-                        Icons.keyboard_arrow_right,
-                        color: theme.colorScheme.primary,
-                      ),
-                      iconAlignment: IconAlignment.end,
-                      onPressed: () {
-                        context.push(
-                          '${SelectRegionRoutes.chooseRegion}?region=${region.name}',
-                        );
-                      },
-                    );
-                  }
-                  return const SizedBox();
-                },
+                        iconAlignment: IconAlignment.end,
+                        onPressed: () {
+                          context.push(
+                            '${SelectRegionRoutes.chooseRegion}?region=${region.name}',
+                          );
+                        },
+                      );
+                    }
+                    return const SizedBox();
+                  },
+                ),
               ),
           ],
         ),

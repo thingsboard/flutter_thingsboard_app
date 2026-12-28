@@ -28,6 +28,7 @@ class TwoFactorAuthForceDescription extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: FillScrollView(
+          maxContentWidth: formMaxWidth,
           child: Column(
             children: [
               Expanded(

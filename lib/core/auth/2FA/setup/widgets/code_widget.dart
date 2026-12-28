@@ -11,6 +11,7 @@ import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/core/auth/2FA/confirm/models/two_factor_auth_provider_login_data.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/text_field.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 
 class CodeWidget extends HookWidget {
@@ -59,6 +60,7 @@ class CodeWidget extends HookWidget {
     return ReactiveForm(
       formGroup: form,
       child: PinnedFooterScrollView(
+        maxContentWidth: formMaxWidth,
         padding: const EdgeInsets.symmetric(vertical: 8),
         footer: alternative,
         child: Column(

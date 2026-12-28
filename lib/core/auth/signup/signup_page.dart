@@ -30,8 +30,10 @@ import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/device_info/i_device_info_service.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/services/wl_provider.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 import 'package:thingsboard_app/widgets/tb_progress_indicator.dart';
+import 'package:thingsboard_app/widgets/title_date_row.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 class SignUpPage extends HookConsumerWidget {
@@ -110,49 +112,55 @@ class _SignUpPageContent extends HookConsumerWidget {
       );
     }
 
+    final signUpButton = ReactiveFormConsumer(
+      builder: (context, formGroup, child) => ElevatedButton(
+        onPressed: form.invalid
+            ? null
+            : () {
+                _signUp(
+                  context,
+                  ref,
+                  form,
+                  selfRegistrationParams,
+                  signUpFields,
+                  recaptchaResponse,
+                  log,
+                );
+              },
+        child: Text(S.of(context).signUp),
+      ),
+    );
+    final signInRow = Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          S.of(context).alreadyHaveAnAccount,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 14, height: 20 / 14),
+        ),
+        TextButton(
+          onPressed: () => backToLogin(context),
+          child: Text(
+            S.of(context).signIn,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.primary,
+              letterSpacing: 1,
+              fontSize: 14,
+              height: 20 / 14,
+            ),
+          ),
+        ),
+      ],
+    );
+    // At large text the pinned sign-in row would take a big share of the
+    // screen, so it ends the scrolling form instead; Sign up stays pinned.
+    final signInScrolls = TitleDateRow.stacks(context);
     final footer = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ReactiveFormConsumer(
-          builder: (context, formGroup, child) => ElevatedButton(
-            onPressed: form.invalid
-                ? null
-                : () {
-                    _signUp(
-                      context,
-                      ref,
-                      form,
-                      selfRegistrationParams,
-                      signUpFields,
-                      recaptchaResponse,
-                      log,
-                    );
-                  },
-            child: Text(S.of(context).signUp),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              S.of(context).alreadyHaveAnAccount,
-              style: const TextStyle(fontSize: 14, height: 20 / 14),
-            ),
-            TextButton(
-              onPressed: () => backToLogin(context),
-              child: Text(
-                S.of(context).signIn,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                  letterSpacing: 1,
-                  fontSize: 14,
-                  height: 20 / 14,
-                ),
-              ),
-            ),
-          ],
-        ),
+        signUpButton,
+        if (!signInScrolls) ...[const SizedBox(height: 8), signInRow],
         const SizedBox(height: 16),
       ],
     );
@@ -178,6 +186,7 @@ class _SignUpPageContent extends HookConsumerWidget {
                     pinnedFooterPadding: const EdgeInsets.symmetric(
                       horizontal: 24,
                     ),
+                    maxContentWidth: formMaxWidth,
                     footer: footer,
                     child: Column(
                       spacing: 16,
@@ -241,22 +250,22 @@ class _SignUpPageContent extends HookConsumerWidget {
                                     ListTileControlAffinity.leading,
                                 dense: true,
                                 formControlName: 'recaptcha',
-                                title: Row(
-                                  children: [
-                                    InkWell(
-                                      onTap: () => _openRecaptcha(
-                                        context,
-                                        selfRegistrationParams,
-                                        recaptchaResponse,
-                                      ),
-                                      child: Text(
-                                        S.of(context).imNotARobot,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium,
-                                      ),
+                                // Taps beside the label reach the checkbox.
+                                title: Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: InkWell(
+                                    onTap: () => _openRecaptcha(
+                                      context,
+                                      selfRegistrationParams,
+                                      recaptchaResponse,
                                     ),
-                                  ],
+                                    child: Text(
+                                      S.of(context).imNotARobot,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium,
+                                    ),
+                                  ),
                                 ),
                               ),
                               if (selfRegistrationParams.showPrivacyPolicy ??
@@ -278,6 +287,7 @@ class _SignUpPageContent extends HookConsumerWidget {
                             ],
                           ),
                         ),
+                        if (signInScrolls) signInRow,
                       ],
                     ),
                   ),
@@ -389,7 +399,9 @@ class _AgreementCheckboxTile extends StatelessWidget {
       controlAffinity: ListTileControlAffinity.leading,
       dense: true,
       formControlName: formControlName,
-      title: Row(
+      title: Wrap(
+        spacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
             S.of(context).accept,
@@ -398,7 +410,7 @@ class _AgreementCheckboxTile extends StatelessWidget {
           InkWell(
             onTap: _openAgreement,
             child: Text(
-              " $label",
+              label,
               style: TextStyle(
                 color: Theme.of(context).colorScheme.primary,
                 letterSpacing: 1,

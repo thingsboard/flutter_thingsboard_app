@@ -60,6 +60,7 @@ class LoginWidget extends HookConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
               child: FillScrollView(
+                maxContentWidth: formMaxWidth,
                 child: Column(
                   spacing: 16,
                   children: [

@@ -64,8 +64,11 @@ class ProfileWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Often the email; the profile page shows it in full.
                 Text(
                   userDetails.displayName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TbTextStyles.labelLarge.copyWith(
                     color: AppColors.textSecondary,
                   ),

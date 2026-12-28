@@ -76,9 +76,13 @@ void main() {
   });
 
   /// A phone held sideways: 914 x 411 logical pixels.
-  Future<void> pumpLandscape(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(2400, 1080);
-    tester.view.devicePixelRatio = 2.625;
+  Future<void> pumpLandscape(
+    WidgetTester tester, {
+    Size screen = const Size(2400, 1080),
+    double ratio = 2.625,
+  }) async {
+    tester.view.physicalSize = screen;
+    tester.view.devicePixelRatio = ratio;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
@@ -128,5 +132,26 @@ void main() {
       expect(rowRect.top, greaterThanOrEqualTo(viewport.top), reason: title);
       expect(rowRect.bottom, lessThanOrEqualTo(viewport.bottom), reason: title);
     }
+  });
+
+  // An iPhone SE at iOS's largest accessibility text size: menu titles wrap.
+  testWidgets('at the largest text size the page scrolls to Log Out', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 3.12;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpLandscape(tester, screen: const Size(750, 1334), ratio: 2);
+
+    expect(tester.takeException(), isNull);
+    final logOut = find.ancestor(
+      of: find.text('Log Out'),
+      matching: find.byType(ListTile),
+    );
+    await tester.ensureVisible(logOut);
+    await tester.pump();
+    final viewport = tester.getRect(
+      find.ancestor(of: logOut, matching: find.byType(Scrollable)).first,
+    );
+    expect(tester.getRect(logOut).bottom, lessThanOrEqualTo(viewport.bottom));
   });
 }

@@ -7,12 +7,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 
-Future<void> _pump(WidgetTester tester) async {
+Future<void> _pump(
+  WidgetTester tester, {
+  double minPinnedHeight = 0,
+  double minPinnedHeightWithKeyboard = double.infinity,
+}) async {
   await tester.pumpWidget(
     MaterialApp(
       home: Scaffold(
         body: PinnedFooterScrollView(
           footer: const Text('footer'),
+          minPinnedHeight: minPinnedHeight,
+          minPinnedHeightWithKeyboard: minPinnedHeightWithKeyboard,
           child: Column(
             children: [for (var i = 0; i < 30; i++) Text('line $i')],
           ),
@@ -50,6 +56,42 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(_scrolling(find.text('footer')), findsNothing);
+    },
+  );
+
+  testWidgets('on a view shorter than minPinnedHeight the footer scrolls', (
+    tester,
+  ) async {
+    await _pump(tester, minPinnedHeight: 480);
+    expect(_scrolling(find.text('footer')), findsNothing);
+
+    tester.view.physicalSize =
+        const Size(800, 360) * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpAndSettle();
+
+    expect(_scrolling(find.text('footer')), findsOneWidget);
+  });
+
+  testWidgets(
+    'with the keyboard open the footer stays pinned while the view is at '
+    'least minPinnedHeightWithKeyboard tall',
+    (tester) async {
+      await _pump(tester, minPinnedHeightWithKeyboard: 320);
+      final ratio = tester.view.devicePixelRatio;
+      addTearDown(tester.view.reset);
+
+      tester.view.viewInsets = FakeViewPadding(bottom: 250 * ratio);
+      await tester.pumpAndSettle();
+
+      expect(_scrolling(find.text('footer')), findsNothing);
+      final size = tester.view.physicalSize / ratio;
+      expect(tester.getRect(find.text('footer')).bottom, size.height - 250);
+
+      tester.view.viewInsets = FakeViewPadding(bottom: 400 * ratio);
+      await tester.pumpAndSettle();
+
+      expect(_scrolling(find.text('footer')), findsOneWidget);
     },
   );
 }

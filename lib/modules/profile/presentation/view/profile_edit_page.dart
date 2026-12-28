@@ -27,6 +27,7 @@ import 'package:thingsboard_app/utils/services/custom_translation/i_custom_trans
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/ui/visibility_widget.dart';
+import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 import 'package:thingsboard_app/widgets/tb_bottom_sheet_builder.dart';
 import 'package:thingsboard_app/widgets/tb_country_picker.dart';
@@ -147,279 +148,251 @@ class ProfileEditPage extends HookConsumerWidget {
           child: Stack(
             children: [
               SizedBox.expand(
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 24,
-                            horizontal: 16,
-                          ),
-                          child: ReactiveForm(
-                            formGroup: form,
-                            child: Column(
-                              spacing: 24,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Row(
-                                  spacing: 12,
-                                  children: [
-                                    const Icon(
-                                      Icons.person,
-                                      color: AppColors.iconDisabled,
-                                    ),
-                                    Expanded(
-                                      child: TbTextField(
-                                        formControlName: 'email',
-                                        label: S.of(context).email,
-                                        hint: S.of(context).email,
-                                        type: TextInputType.emailAddress,
-                                        autoFillHints: const [
-                                          AutofillHints.email,
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  children: [
-                                    const SizedBox(width: 36),
-                                    Expanded(
-                                      child: TbTextField(
-                                        formControlName: 'firstName',
-                                        label: S.of(context).firstName,
-                                        hint: S.of(context).firstName,
-                                        autoFillHints: const [
-                                          AutofillHints.givenName,
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  children: [
-                                    const SizedBox(width: 36),
-                                    Expanded(
-                                      child: TbTextField(
-                                        formControlName: 'lastName',
-                                        label: S.of(context).lastName,
-                                        hint: S.of(context).lastName,
-                                        autoFillHints: const [
-                                          AutofillHints.familyName,
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  spacing: 12,
-                                  children: [
-                                    const Icon(
-                                      Icons.phone,
-                                      color: AppColors.iconDisabled,
-                                    ),
-                                    Expanded(
-                                      child: TbDropDownTextField<IsoCode>(
-                                        formControlName: 'countryCode',
-                                        selectedItemBuilder: (value) =>
-                                            countryDisplayName(context, value),
-                                        label: S.of(context).country,
-                                        bottomSheetBuilder: (_, val) =>
-                                            const TbCountryPicker(),
-                                        onSelected: (val) {
-                                          phoneController.value = PhoneNumber(
-                                            isoCode: val!,
-                                            nsn: phoneController.value.nsn,
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  children: [
-                                    const SizedBox(width: 36),
-                                    Expanded(
-                                      child: TbPhoneField(
-                                        controller: phoneController,
-                                        border: const OutlineInputBorder(),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  spacing: 12,
-                                  children: [
-                                    const Icon(
-                                      Icons.language,
-                                      color: AppColors.iconDisabled,
-                                    ),
-                                    Expanded(
-                                      child: TbDropDownTextField<Locale>(
-                                        formControlName: 'additionalInfo.lang',
-                                        label: S.of(context).language,
-                                        onSelected: (val) {
-                                          ref
-                                              .read(appLocaleProvider.notifier)
-                                              .set(
-                                                val == autoLanguage
-                                                    ? null
-                                                    : val,
-                                              );
-                                          selectedLocale.value = val!;
-                                        },
-                                        selectedItemBuilder: (val) =>
-                                            languageName(context, val!),
-                                        bottomSheetBuilder: (_, val) =>
-                                            TbBottomSheetBuilder<Locale>(
-                                              allItems: allLanguages,
-
-                                              title: S.of(context).language,
-                                              listTitleBuilder: (
-                                                context,
-                                                item,
-                                              ) => languageName(context, item),
-                                            ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  spacing: 12,
-                                  children: [
-                                    const Icon(
-                                      Icons.square_foot,
-                                      color: AppColors.iconDisabled,
-                                    ),
-                                    Expanded(
-                                      child: TbDropDownTextField<UnitSystems>(
-                                        bottomSheetBuilder: (_, val) =>
-                                            TbBottomSheetBuilder<UnitSystems>(
-                                              allItems: UnitSystems.values,
-
-                                              title: S.of(context).unitSystem,
-                                              listTitleBuilder:
-                                                  (context, item) =>
-                                                      item.getLocalizedName(
-                                                        context,
-                                                      ),
-                                            ),
-                                        formControlName:
-                                            'additionalInfo.unitSystem',
-                                        label: S.of(context).unitSystem,
-                                        selectedItemBuilder: (value) =>
-                                            value!.getLocalizedName(context),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  spacing: 12,
-                                  children: [
-                                    const Icon(
-                                      Icons.dashboard,
-                                      color: AppColors.iconDisabled,
-                                    ),
-                                    Expanded(
-                                      child: TbDropDownTextField<DashboardInfo>(
-                                        formControlName:
-                                            'additionalInfo.homeDashboardId',
-                                        selectedItemBuilder: (val) =>
-                                            getIt<ICustomTranslationService>()
-                                                .translate(val?.title),
-                                        hint: S.of(context).homeDashboard,
-
-                                        bottomSheetBuilder: (_, val) =>
-                                            TbAsyncBottomSheetBuilder<
-                                              PageLink,
-                                              DashboardInfo
-                                            >(
-                                              selectedValue: val,
-
-                                              repository:
-                                                  getIt<
-                                                    DashboardsPaginationRepository
-                                                  >(),
-                                              title: S
-                                                  .of(context)
-                                                  .homeDashboard,
-                                              listTitleBuilder: (context, item) =>
-                                                  getIt<
-                                                        ICustomTranslationService
-                                                      >()
-                                                      .translate(item.title),
-                                            ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    ReactiveCheckbox(
-                                      formControlName: 'additionalInfo.homeDashboardHideToolbar',
-                                    ),
-                                    Flexible(
-                                      child: Text(
-                                        S.of(context).hideHomeDashboardToolbar,
-                                        style: TbTextStyles.bodyLarge,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
+                child: PinnedFooterScrollView(
+                  minPinnedHeightWithKeyboard: 320,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 24,
+                    horizontal: 16,
+                  ),
+                  pinnedFooterPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  footer: Column(
+                    spacing: 8,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          child: Text(S.of(context).applyChanges),
+                          onPressed: () {
+                            _saveProfile(
+                              context,
+                              form,
+                              loading,
+                              user,
+                              initialLocale,
+                              ref,
+                              canPop,
+                            );
+                          },
                         ),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                      child: Column(
-                        spacing: 8,
-                        children: [
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              child: Text(S.of(context).applyChanges),
-                              onPressed: () {
-                                _saveProfile(
-                                  context,
-                                  form,
-                                  loading,
-                                  user,
-                                  initialLocale,
-                                  ref,
-                                  canPop,
-                                );
-                              },
-                            ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.borderError,
                           ),
-                          SizedBox(
-                            width: double.infinity,
-                            child: OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: AppColors.borderError,
+                          onPressed: canPop.value
+                              ? null
+                              : () async {
+                                  await onDiscardPressed(
+                                    context,
+                                    localeBeforeEdit,
+                                  );
+                                },
+                          child: Text(S.of(context).discardChanges),
+                        ),
+                      ),
+                    ],
+                  ),
+                  child: ReactiveForm(
+                    formGroup: form,
+                    child: Column(
+                      spacing: 24,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          spacing: 12,
+                          children: [
+                            const Icon(
+                              Icons.person,
+                              color: AppColors.iconDisabled,
+                            ),
+                            Expanded(
+                              child: TbTextField(
+                                formControlName: 'email',
+                                label: S.of(context).email,
+                                hint: S.of(context).email,
+                                type: TextInputType.emailAddress,
+                                autoFillHints: const [AutofillHints.email],
                               ),
-                              onPressed: canPop.value
-                                  ? null
-                                  : () async {
-                                      await onDiscardPressed(
-                                        context,
-                                        localeBeforeEdit,
-                                      );
-                                    },
-                              child: Text(S.of(context).discardChanges),
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            const SizedBox(width: 36),
+                            Expanded(
+                              child: TbTextField(
+                                formControlName: 'firstName',
+                                label: S.of(context).firstName,
+                                hint: S.of(context).firstName,
+                                autoFillHints: const [AutofillHints.givenName],
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            const SizedBox(width: 36),
+                            Expanded(
+                              child: TbTextField(
+                                formControlName: 'lastName',
+                                label: S.of(context).lastName,
+                                hint: S.of(context).lastName,
+                                autoFillHints: const [AutofillHints.familyName],
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          spacing: 12,
+                          children: [
+                            const Icon(
+                              Icons.phone,
+                              color: AppColors.iconDisabled,
+                            ),
+                            Expanded(
+                              child: TbDropDownTextField<IsoCode>(
+                                formControlName: 'countryCode',
+                                selectedItemBuilder: (value) =>
+                                    countryDisplayName(context, value),
+                                label: S.of(context).country,
+                                bottomSheetBuilder: (_, val) =>
+                                    const TbCountryPicker(),
+                                onSelected: (val) {
+                                  phoneController.value = PhoneNumber(
+                                    isoCode: val!,
+                                    nsn: phoneController.value.nsn,
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            const SizedBox(width: 36),
+                            Expanded(
+                              child: TbPhoneField(
+                                controller: phoneController,
+                                border: const OutlineInputBorder(),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          spacing: 12,
+                          children: [
+                            const Icon(
+                              Icons.language,
+                              color: AppColors.iconDisabled,
+                            ),
+                            Expanded(
+                              child: TbDropDownTextField<Locale>(
+                                formControlName: 'additionalInfo.lang',
+                                label: S.of(context).language,
+                                onSelected: (val) {
+                                  ref
+                                      .read(appLocaleProvider.notifier)
+                                      .set(val == autoLanguage ? null : val);
+                                  selectedLocale.value = val!;
+                                },
+                                selectedItemBuilder: (val) =>
+                                    languageName(context, val!),
+                                bottomSheetBuilder: (_, val) =>
+                                    TbBottomSheetBuilder<Locale>(
+                                      allItems: allLanguages,
+
+                                      title: S.of(context).language,
+                                      listTitleBuilder: (context, item) =>
+                                          languageName(context, item),
+                                    ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          spacing: 12,
+                          children: [
+                            const Icon(
+                              Icons.square_foot,
+                              color: AppColors.iconDisabled,
+                            ),
+                            Expanded(
+                              child: TbDropDownTextField<UnitSystems>(
+                                bottomSheetBuilder: (_, val) =>
+                                    TbBottomSheetBuilder<UnitSystems>(
+                                      allItems: UnitSystems.values,
+
+                                      title: S.of(context).unitSystem,
+                                      listTitleBuilder: (context, item) =>
+                                          item.getLocalizedName(context),
+                                    ),
+                                formControlName: 'additionalInfo.unitSystem',
+                                label: S.of(context).unitSystem,
+                                selectedItemBuilder: (value) =>
+                                    value!.getLocalizedName(context),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          spacing: 12,
+                          children: [
+                            const Icon(
+                              Icons.dashboard,
+                              color: AppColors.iconDisabled,
+                            ),
+                            Expanded(
+                              child: TbDropDownTextField<DashboardInfo>(
+                                formControlName:
+                                    'additionalInfo.homeDashboardId',
+                                selectedItemBuilder: (val) =>
+                                    getIt<ICustomTranslationService>()
+                                        .translate(val?.title),
+                                hint: S.of(context).homeDashboard,
+
+                                bottomSheetBuilder: (_, val) =>
+                                    TbAsyncBottomSheetBuilder<
+                                      PageLink,
+                                      DashboardInfo
+                                    >(
+                                      selectedValue: val,
+
+                                      repository:
+                                          getIt<
+                                            DashboardsPaginationRepository
+                                          >(),
+                                      title: S.of(context).homeDashboard,
+                                      listTitleBuilder: (context, item) =>
+                                          getIt<ICustomTranslationService>()
+                                              .translate(item.title),
+                                    ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ReactiveCheckbox(
+                              formControlName:
+                                  'additionalInfo.homeDashboardHideToolbar',
+                            ),
+                            Flexible(
+                              child: Text(
+                                S.of(context).hideHomeDashboardToolbar,
+                                style: TbTextStyles.bodyLarge,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
               AnimatedVisibilityWidget(

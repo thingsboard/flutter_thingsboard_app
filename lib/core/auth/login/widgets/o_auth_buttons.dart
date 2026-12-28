@@ -25,16 +25,18 @@ class OAuthButtons extends StatelessWidget {
         ? Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              OAuthButton(
-                logo: SvgPicture.asset(
-                  ThingsboardImage.oauth2Logos['qr-code-logo']!,
-                  colorFilter: ColorFilter.mode(
-                    Theme.of(context).colorScheme.primary,
-                    BlendMode.srcIn,
+              Flexible(
+                child: OAuthButton(
+                  logo: SvgPicture.asset(
+                    ThingsboardImage.oauth2Logos['qr-code-logo']!,
+                    colorFilter: ColorFilter.mode(
+                      Theme.of(context).colorScheme.primary,
+                      BlendMode.srcIn,
+                    ),
                   ),
+                  onTap: () => onButtonPressed(clients.first),
+                  title: S.of(context).scanQrCode,
                 ),
-                onTap: () => onButtonPressed(clients.first),
-                title: S.of(context).scanQrCode,
               ),
             ],
           )

@@ -78,4 +78,47 @@ void main() {
 
     expect(find.byIcon(Icons.arrow_back), findsNothing);
   });
+
+  testWidgets('the title and actions grow with the text only up to 1.5x', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 3.12;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [navigationProvider.overrideWith(_PortraitNavigation.new)],
+        child: MaterialApp.router(
+          routerConfig: GoRouter(
+            routes: [
+              GoRoute(
+                path: '/',
+                builder: (_, _) => Scaffold(
+                  appBar: TbAppBar(
+                    title: const Text('Notifications'),
+                    actions: [
+                      TextButton(
+                        onPressed: () {},
+                        child: const Text('Mark all as read'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final action = tester.element(find.text('Mark all as read'));
+    expect(
+      MediaQuery.textScalerOf(action).scale(10),
+      10 * TbAppBar.maxTextScale,
+    );
+    final bar = tester.getRect(find.byType(AppBar));
+    final text = tester.getRect(find.text('Mark all as read'));
+    expect(text.top, greaterThanOrEqualTo(bar.top));
+    expect(text.bottom, lessThanOrEqualTo(bar.bottom));
+  });
 }

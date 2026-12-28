@@ -23,20 +23,28 @@ class LoginFooter extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (selfRegistrationEnabled)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(S.of(context).newUserText, style: TbTextStyles.bodyMedium),
-              TextButton(
-                onPressed: () {
-                  context.push(RegisterRoutes.register);
-                },
-                child: Text(
-                  S.of(context).createAccount,
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  S.of(context).newUserText,
+                  textAlign: TextAlign.center,
                   style: TbTextStyles.bodyMedium,
                 ),
-              ),
-            ],
+                TextButton(
+                  onPressed: () {
+                    context.push(RegisterRoutes.register);
+                  },
+                  child: Text(
+                    S.of(context).createAccount,
+                    style: TbTextStyles.bodyMedium,
+                  ),
+                ),
+              ],
+            ),
           ),
         const MorePageFooter(),
       ],

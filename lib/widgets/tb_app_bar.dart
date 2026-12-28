@@ -42,6 +42,9 @@ class TbAppBar extends HookConsumerWidget implements PreferredSizeWidget {
   @override
   final Size preferredSize;
 
+  /// The largest text scale of the title and actions.
+  static const maxTextScale = 1.5;
+
   final _controller = SuperTooltipController();
 
   @override
@@ -56,19 +59,23 @@ class TbAppBar extends HookConsumerWidget implements PreferredSizeWidget {
 
     return Column(
       children: [
-        AppBar(
-          automaticallyImplyLeading: false,
-          leadingWidth:
-              getLeading(context, isMainPage, isMorePage) is EmptyLeading
-              ? 20
-              : 40,
-          titleSpacing: 4,
-          leading: getLeading(context, isMainPage, isMorePage),
-          title: buildTitle(context),
-          actions: actions,
-          elevation: elevation ?? 8,
-          shadowColor: shadowColor ?? const Color(0xFFFFFFFF).withAlpha(150),
-          centerTitle: false,
+        // The toolbar keeps its height, so larger text would be clipped.
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: maxTextScale,
+          child: AppBar(
+            automaticallyImplyLeading: false,
+            leadingWidth:
+                getLeading(context, isMainPage, isMorePage) is EmptyLeading
+                ? 20
+                : 40,
+            titleSpacing: 4,
+            leading: getLeading(context, isMainPage, isMorePage),
+            title: buildTitle(context),
+            actions: actions,
+            elevation: elevation ?? 8,
+            shadowColor: shadowColor ?? const Color(0xFFFFFFFF).withAlpha(150),
+            centerTitle: false,
+          ),
         ),
         if (showLoadingIndicator)
           ValueListenableBuilder(

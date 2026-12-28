@@ -3,6 +3,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
@@ -21,7 +23,13 @@ class AlarmControlButtons extends StatelessWidget {
       builder: (context, state) {
         if (state is AlarmDetailsLoadedState) {
           return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
+            // The page leaves the system bar inset to these buttons.
+            padding: EdgeInsets.fromLTRB(
+              16,
+              32,
+              16,
+              max(32, MediaQuery.paddingOf(context).bottom + 16),
+            ),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -37,6 +45,9 @@ class AlarmControlButtons extends StatelessWidget {
                     text: S.of(context).clear,
                     onTap: state.clear
                         ? () async {
+                            // The page may rebuild these buttons in another
+                            // place while the dialog is open.
+                            final bloc = context.read<AlarmDetailsBloc>();
                             final response = await showDialog<bool>(
                               context: context,
                               builder: (context) {
@@ -73,10 +84,8 @@ class AlarmControlButtons extends StatelessWidget {
                               },
                             );
 
-                            if (context.mounted && response == true) {
-                              context.read<AlarmDetailsBloc>().add(
-                                ClearAlarmEvent(state.alarmInfo.id!),
-                              );
+                            if (response == true && !bloc.isClosed) {
+                              bloc.add(ClearAlarmEvent(state.alarmInfo.id!));
                             }
                           }
                         : null,
@@ -88,6 +97,9 @@ class AlarmControlButtons extends StatelessWidget {
                     text: S.of(context).acknowledge,
                     onTap: state.acknowledge
                         ? () async {
+                            // The page may rebuild these buttons in another
+                            // place while the dialog is open.
+                            final bloc = context.read<AlarmDetailsBloc>();
                             final response = await showDialog<bool>(
                               context: context,
                               builder: (context) {
@@ -128,8 +140,8 @@ class AlarmControlButtons extends StatelessWidget {
                               },
                             );
 
-                            if (context.mounted && response == true) {
-                              context.read<AlarmDetailsBloc>().add(
+                            if (response == true && !bloc.isClosed) {
+                              bloc.add(
                                 AcknowledgeAlarmEvent(state.alarmInfo.id!),
                               );
                             }

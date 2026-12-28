@@ -25,7 +25,12 @@ void main() {
     addTearDown(getIt.reset);
   });
 
-  Future<void> pump(WidgetTester tester, double textScale, String host) async {
+  Future<void> pump(
+    WidgetTester tester,
+    double textScale,
+    String host, {
+    String displayName = 'Ann Lee',
+  }) async {
     when(endpoints.getCachedEndpoint).thenReturn('https://$host');
     tester.view.physicalSize = const Size(1179, 2556);
     tester.view.devicePixelRatio = 3;
@@ -40,9 +45,9 @@ void main() {
             body: Padding(
               padding: const EdgeInsets.all(16),
               child: ProfileWidget(
-                userDetails: const UserDetailsOutput(
+                userDetails: UserDetailsOutput(
                   shortName: 'CU',
-                  displayName: 'Ann Lee',
+                  displayName: displayName,
                 ),
                 user: User(
                   (b) => b
@@ -79,5 +84,19 @@ void main() {
     final user = tester.getRect(find.text('Ann Lee'));
     expect(server.left, greaterThan(user.right));
     expect(server.top, lessThan(tester.getRect(find.text('Customer')).bottom));
+  });
+
+  testWidgets('with the largest text the email takes one line with an '
+      'ellipsis', (tester) async {
+    await pump(tester, 3.1, 'tb.io', displayName: 'customer@thingsboard.org');
+
+    final email = find.text('customer@thingsboard.org');
+    expect(tester.widget<Text>(email).maxLines, 1);
+    expect(tester.widget<Text>(email).overflow, TextOverflow.ellipsis);
+    expect(
+      tester.renderObject<RenderParagraph>(email).didExceedMaxLines,
+      isTrue,
+    );
+    expect(tester.takeException(), isNull);
   });
 }

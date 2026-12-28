@@ -19,8 +19,12 @@ import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/export_module.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
+import 'package:thingsboard_app/widgets/fill_scroll_view.dart';
 import 'package:thingsboard_app/widgets/pinned_footer_scroll_view.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
+
+/// Above this text scale Copy and Download stack instead of sharing a row.
+const _maxSideBySideScale = 1.5;
 
 class BackupCodeConfigureWidget
     extends TwoFaConfigWidget<BackupCodeTwoFaAccountConfig> {
@@ -51,6 +55,28 @@ class BackupCodeConfigureWidget
       saveConfig();
       return null;
     }, []);
+    // Measured at body text size: Android scales large sizes much less.
+    final stackButtons =
+        MediaQuery.textScalerOf(context).scale(14) / 14 > _maxSideBySideScale;
+    final copyButton = OutlinedButton.icon(
+      onPressed: () async {
+        await Clipboard.setData(ClipboardData(text: codesText));
+        getIt<IOverlayService>().showSuccessNotification(
+          duration: const Duration(seconds: 3),
+          (_) => S.of(context).copiedToClipboard,
+        );
+      },
+      icon: const Icon(Icons.copy),
+      label: Text(S.of(context).copy),
+    );
+    final downloadButton = OutlinedButton.icon(
+      onPressed: () {
+        final bytes = utf8.encode(codesText);
+        TbDashboardExportModule.saveWithFilePicker('backup-codes.txt', bytes);
+      },
+      icon: const Icon(Icons.download),
+      label: Text(S.of(context).downloadTxt),
+    );
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
@@ -58,6 +84,7 @@ class BackupCodeConfigureWidget
         }
       },
       child: PinnedFooterScrollView(
+        maxContentWidth: formMaxWidth,
         padding: const EdgeInsets.only(bottom: 16),
         footer: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,11 +125,14 @@ class BackupCodeConfigureWidget
               child: SelectableRegion(
                 selectionControls: MaterialTextSelectionControls(),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 12,
                   children: chunkList(codes, 2)
                       .map(
-                        (e) => Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        (e) => Wrap(
+                          alignment: WrapAlignment.spaceAround,
+                          spacing: 16,
+                          runSpacing: 12,
                           children: [
                             Text(e[0], style: TbTextStyles.labelLarge),
                             Text(e[1], style: TbTextStyles.labelLarge),
@@ -113,37 +143,20 @@ class BackupCodeConfigureWidget
                 ),
               ),
             ),
-            Row(
-              spacing: 8,
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () async {
-                      await Clipboard.setData(ClipboardData(text: codesText));
-                      getIt<IOverlayService>().showSuccessNotification(
-                        duration: const Duration(seconds: 3),
-                        (_) => S.of(context).copiedToClipboard,
-                      );
-                    },
-                    icon: const Icon(Icons.copy),
-                    label: Text(S.of(context).copy),
-                  ),
-                ),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () {
-                      final bytes = utf8.encode(codesText);
-                      TbDashboardExportModule.saveWithFilePicker(
-                        'backup-codes.txt',
-                        bytes,
-                      );
-                    },
-                    icon: const Icon(Icons.download),
-                    label: Text(S.of(context).downloadTxt),
-                  ),
-                ),
-              ],
-            ),
+            if (stackButtons)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [copyButton, downloadButton],
+              )
+            else
+              Row(
+                spacing: 8,
+                children: [
+                  Expanded(child: copyButton),
+                  Expanded(child: downloadButton),
+                ],
+              ),
           ],
         ),
       ),

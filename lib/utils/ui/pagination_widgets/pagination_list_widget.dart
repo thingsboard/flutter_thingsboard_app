@@ -24,17 +24,22 @@ class PaginationListWidget<T, B> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Clear the display cutout at the sides in landscape and the home
+    // indicator or navigation bar after the last item.
+    final insets = MediaQuery.paddingOf(context).copyWith(top: 0);
     return CustomScrollView(
       slivers: [
         SliverVisibility(
           visible: heading != null,
           sliver: SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            padding:
+                const EdgeInsets.fromLTRB(16, 16, 16, 0) +
+                insets.copyWith(bottom: 0),
             sliver: SliverToBoxAdapter(child: heading),
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16) + insets,
           sliver: PagingListener(
             controller: pagingController,
             builder: (context, state, fetchNextPage) =>

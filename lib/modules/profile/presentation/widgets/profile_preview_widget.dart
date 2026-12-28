@@ -56,22 +56,27 @@ class ProfilePreviewWidget extends HookConsumerWidget {
                 size: 44,
               ),
 
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    getAuthorityName(context, user),
-                    style: TbTextStyles.bodyMedium.copyWith(
-                      color: AppColors.textTertiary,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Often the email, which is also shown in full below.
+                    Text(
+                      userDetails.displayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TbTextStyles.titleXs.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
                     ),
-                  ),
-                  Text(
-                    userDetails.displayName,
-                    style: TbTextStyles.titleXs.copyWith(
-                      color: AppColors.textSecondary,
+                    Text(
+                      getAuthorityName(context, user),
+                      style: TbTextStyles.bodyMedium.copyWith(
+                        color: AppColors.textTertiary,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -129,9 +134,11 @@ class ProfilePreviewWidget extends HookConsumerWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 const Icon(Icons.key),
-                                Text(
-                                  S.of(context).twofactorAuthentication,
-                                  style: TbTextStyles.labelMedium,
+                                Flexible(
+                                  child: Text(
+                                    S.of(context).twofactorAuthentication,
+                                    style: TbTextStyles.labelMedium,
+                                  ),
                                 ),
                               ],
                             ),
@@ -146,9 +153,11 @@ class ProfilePreviewWidget extends HookConsumerWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 const Icon(Icons.sync_lock),
-                                Text(
-                                  S.of(context).changePassword,
-                                  style: TbTextStyles.labelMedium,
+                                Flexible(
+                                  child: Text(
+                                    S.of(context).changePassword,
+                                    style: TbTextStyles.labelMedium,
+                                  ),
                                 ),
                               ],
                             ),
