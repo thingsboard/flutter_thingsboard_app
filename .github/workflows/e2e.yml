@@ -1,8 +1,9 @@
 name: E2E
 
 # Patrol tests against the E2E server (CONTRIBUTING.md, "E2E tests").
-# Runs after every merge, on pull requests labeled `e2e:android` or `e2e:ios`
-# (one job per label; add e2e:full for the full suite), and from the Run
+# Runs the full suite on both platforms after every merge into develop/**,
+# the smoke suite on pull requests labeled `e2e:android` or `e2e:ios` (one job
+# per label; add e2e:full for the full suite), and either suite from the Run
 # workflow button. Not a required check yet.
 on:
   push:
@@ -75,8 +76,9 @@ jobs:
       - name: Pick the suite
         id: suite
         env:
-          # The label e2e:full picks the full suite on a pull request.
-          SUITE: ${{ inputs.suite || (contains(github.event.pull_request.labels.*.name, 'e2e:full') && 'full') || 'smoke' }}
+          # A merge runs the full suite; on a pull request the label e2e:full
+          # picks it.
+          SUITE: ${{ inputs.suite || (github.event_name == 'push' && 'full') || (contains(github.event.pull_request.labels.*.name, 'e2e:full') && 'full') || 'smoke' }}
         run: |
           echo "suite=$SUITE" >> "$GITHUB_OUTPUT"
           # The full suite runs the smoke tests too.
@@ -213,14 +215,18 @@ jobs:
     concurrency:
       group: e2e-ios-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-    # Xcode 26 with iOS 26 simulators; the default Xcode of the image is used.
-    runs-on: macos-26
+    # The Xcode the app is released with (App Store uploads need the iOS 27
+    # SDK) and its iOS 27 simulators.
+    runs-on: xcode-27
     # Room for a second try of the failed tests (.github/scripts/run-e2e.sh).
     timeout-minutes: 80
     env:
-      # iOS 26 only, the runtime on the image; see API_LEVEL in the Android job
-      # about older versions.
-      IOS_VERSION: '26'
+      # Xcode 27.2, not the image's default 27.1: its newest simulator runtime
+      # is 27.2. Keep it in step with the iOS build job in ci.yml.
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      # iOS 27 only, the newest runtime on the image; see API_LEVEL in the
+      # Android job about older versions.
+      IOS_VERSION: '27'
       DEVICE_TYPE: iPhone 17
       SUITE: ${{ needs.settings.outputs.suite }}
       TARGETS: ${{ needs.settings.outputs.targets }}
