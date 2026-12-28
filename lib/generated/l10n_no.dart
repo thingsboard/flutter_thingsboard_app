@@ -1093,10 +1093,10 @@ class SNo extends S {
   String get actionTypeSmsSent => 'SMS sendt';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Lagt til i entitetsgruppe';
+  String get actionTypeAddedToEntityGroup => 'Lagt til i gruppe';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Fjernet fra entitetsgruppe';
+  String get actionTypeRemovedFromEntityGroup => 'Fjernet fra gruppe';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
@@ -1467,7 +1467,7 @@ class SNo extends S {
   String get liveTrackingPause => 'Pause';
 
   @override
-  String get liveTrackingResume => 'Fortsett';
+  String get liveTrackingResume => 'Gjenoppta';
 
   @override
   String get liveTrackingHide => 'Skjul';
