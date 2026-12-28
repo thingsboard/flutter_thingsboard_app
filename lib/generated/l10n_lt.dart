@@ -1103,14 +1103,14 @@ class SLt extends S {
   String get actionTypeSmsSent => 'SMS išsiųsta';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Pridėta prie subjektų grupės';
+  String get actionTypeAddedToEntityGroup => 'Įtraukta į grupę';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Pašalinta iš subjektų grupės';
+  String get actionTypeRemovedFromEntityGroup => 'Pašalinta iš grupės';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
-      'REST API taisyklių variklio iškvietimas';
+      'Taisyklių variklio REST API iškvietimas';
 
   @override
   String get actionTypeMadePublic => 'Padaryta viešu';
