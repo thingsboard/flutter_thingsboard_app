@@ -1105,10 +1105,10 @@ class SCs extends S {
   String get actionTypeSmsSent => 'SMS odeslána';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Přidáno do skupiny entit';
+  String get actionTypeAddedToEntityGroup => 'Přidáno do skupiny';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Odebráno ze skupiny entit';
+  String get actionTypeRemovedFromEntityGroup => 'Odebráno ze skupiny';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
