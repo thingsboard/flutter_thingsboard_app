@@ -1104,11 +1104,10 @@ class SCa extends S {
   String get actionTypeSmsSent => 'SMS enviat';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Afegit al grup d\'entitats';
+  String get actionTypeAddedToEntityGroup => 'Afegit al grup';
 
   @override
-  String get actionTypeRemovedFromEntityGroup =>
-      'Eliminat del grup d\'entitats';
+  String get actionTypeRemovedFromEntityGroup => 'Eliminat del grup';
 
   @override
   String get actionTypeRestApiRuleEngineCall =>
