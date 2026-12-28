@@ -211,7 +211,7 @@
   "noAlarmsFound": "ไม่พบสัญญาณเตือน",
   "filters": "ตัวกรอง",
   "alarmStatusList": "รายการสถานะสัญญาณเตือน",
-  "alarmSeverityList": "รายการระดับความรุนแรงของสัญญาณเตือน",
+  "alarmSeverityList": "รายการความรุนแรงสัญญาณเตือน",
   "cleared": "เคลียร์แล้ว",
   "acknowledged": "รับทราบแล้ว",
   "unacknowledged": "ยังไม่รับทราบ",

@@ -673,7 +673,7 @@ class STh extends S {
   String get alarmStatusList => 'รายการสถานะสัญญาณเตือน';
 
   @override
-  String get alarmSeverityList => 'รายการระดับความรุนแรงของสัญญาณเตือน';
+  String get alarmSeverityList => 'รายการความรุนแรงสัญญาณเตือน';
 
   @override
   String get cleared => 'เคลียร์แล้ว';
