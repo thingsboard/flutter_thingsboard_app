@@ -1097,10 +1097,10 @@ class SDa extends S {
   String get actionTypeSmsSent => 'SMS sendt';
 
   @override
-  String get actionTypeAddedToEntityGroup => 'Tilføjet til entitetsgruppe';
+  String get actionTypeAddedToEntityGroup => 'Tilføjet til gruppe';
 
   @override
-  String get actionTypeRemovedFromEntityGroup => 'Fjernet fra entitetsgruppe';
+  String get actionTypeRemovedFromEntityGroup => 'Fjernet fra gruppe';
 
   @override
   String get actionTypeRestApiRuleEngineCall => 'REST API-kald til Rule Engine';
