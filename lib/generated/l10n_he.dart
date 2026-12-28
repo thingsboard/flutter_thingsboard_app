@@ -1033,10 +1033,10 @@ class SHe extends S {
   String get actionTypeRelationsDeleted => 'כל הקשרים נמחקו';
 
   @override
-  String get actionTypeAlarmAck => 'הוכרה';
+  String get actionTypeAlarmAck => 'אזעקה הוכרה';
 
   @override
-  String get actionTypeAlarmClear => 'הסתיימה';
+  String get actionTypeAlarmClear => 'אזעקה הסתיימה';
 
   @override
   String get actionTypeAlarmDelete => 'אזעקה נמחקה';

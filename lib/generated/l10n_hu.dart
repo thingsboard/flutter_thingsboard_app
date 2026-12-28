@@ -1040,10 +1040,10 @@ class SHu extends S {
   String get actionTypeRelationsDeleted => 'Összes reláció törölve';
 
   @override
-  String get actionTypeAlarmAck => 'Nyugtázva';
+  String get actionTypeAlarmAck => 'Riasztás nyugtázva';
 
   @override
-  String get actionTypeAlarmClear => 'Lezárva';
+  String get actionTypeAlarmClear => 'Riasztás lezárva';
 
   @override
   String get actionTypeAlarmDelete => 'Riasztás törölve';

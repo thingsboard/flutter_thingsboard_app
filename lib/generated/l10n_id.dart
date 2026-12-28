@@ -1031,10 +1031,10 @@ class SId extends S {
   String get actionTypeRelationsDeleted => 'Semua relasi dihapus';
 
   @override
-  String get actionTypeAlarmAck => 'Dikonfirmasi';
+  String get actionTypeAlarmAck => 'Alarm dikonfirmasi';
 
   @override
-  String get actionTypeAlarmClear => 'Diselesaikan';
+  String get actionTypeAlarmClear => 'Alarm diselesaikan';
 
   @override
   String get actionTypeAlarmDelete => 'Alarm dihapus';

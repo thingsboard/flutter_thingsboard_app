@@ -1036,10 +1036,10 @@ class SSv extends S {
   String get actionTypeRelationsDeleted => 'Alla relationer raderade';
 
   @override
-  String get actionTypeAlarmAck => 'Kvitterat';
+  String get actionTypeAlarmAck => 'Larm kvitterat';
 
   @override
-  String get actionTypeAlarmClear => 'Återställt';
+  String get actionTypeAlarmClear => 'Larm återställt';
 
   @override
   String get actionTypeAlarmDelete => 'Larm raderat';

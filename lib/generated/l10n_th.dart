@@ -1027,19 +1027,19 @@ class STh extends S {
   String get actionTypeRelationsDeleted => 'ลบความสัมพันธ์ทั้งหมดแล้ว';
 
   @override
-  String get actionTypeAlarmAck => 'รับทราบแล้ว';
+  String get actionTypeAlarmAck => 'รับทราบสัญญาณเตือนแล้ว';
 
   @override
-  String get actionTypeAlarmClear => 'เคลียร์แล้ว';
+  String get actionTypeAlarmClear => 'เคลียร์สัญญาณเตือนแล้ว';
 
   @override
-  String get actionTypeAlarmDelete => 'มีการลบสัญญาณเตือน';
+  String get actionTypeAlarmDelete => 'ลบสัญญาณเตือนแล้ว';
 
   @override
-  String get actionTypeAlarmAssigned => 'มีการมอบหมายสัญญาณเตือน';
+  String get actionTypeAlarmAssigned => 'มอบหมายสัญญาณเตือนแล้ว';
 
   @override
-  String get actionTypeAlarmUnassigned => 'มีการยกเลิกการมอบหมายสัญญาณเตือน';
+  String get actionTypeAlarmUnassigned => 'ยกเลิกการมอบหมายสัญญาณเตือนแล้ว';
 
   @override
   String get actionTypeLogin => 'เข้าสู่ระบบ';

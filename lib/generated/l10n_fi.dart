@@ -1036,10 +1036,10 @@ class SFi extends S {
   String get actionTypeRelationsDeleted => 'Kaikki relaatiot poistettu';
 
   @override
-  String get actionTypeAlarmAck => 'Kuitattu';
+  String get actionTypeAlarmAck => 'Hälytys kuitattu';
 
   @override
-  String get actionTypeAlarmClear => 'Nollattu';
+  String get actionTypeAlarmClear => 'Hälytys nollattu';
 
   @override
   String get actionTypeAlarmDelete => 'Hälytys poistettu';
