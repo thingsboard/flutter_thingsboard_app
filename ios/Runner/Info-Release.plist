@@ -38,6 +38,14 @@
 		<string>sl</string>
 		<string>tr</string>
 		<string>uk</string>
+		<string>fi</string>
+		<string>he</string>
+		<string>hu</string>
+		<string>id</string>
+		<string>pt-PT</string>
+		<string>sk</string>
+		<string>sv</string>
+		<string>th</string>
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>

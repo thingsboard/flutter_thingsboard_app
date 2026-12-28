@@ -15,6 +15,7 @@ void main() {
   const androidNames = {
     'no': 'nb',
     'pt': 'pt-BR',
+    'pt_PT': 'pt-PT',
     'nl_BE': 'nl-BE',
     'zh': 'zh-Hans',
     'zh_CN': 'zh-Hans',

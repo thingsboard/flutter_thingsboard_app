@@ -15,6 +15,12 @@ void main() {
       expect(localeFromTbCode('en_US'), const Locale('en'));
       expect(localeFromTbCode('ar_AE'), const Locale('ar'));
       expect(localeFromTbCode('no_NO'), const Locale('no'));
+      expect(localeFromTbCode('he_IL'), const Locale('he'));
+    });
+
+    test('keeps the Portuguese regions apart', () {
+      expect(localeFromTbCode('pt_PT'), const Locale('pt', 'PT'));
+      expect(localeFromTbCode('pt_BR'), const Locale('pt'));
     });
 
     test('keeps the Chinese regions apart', () {
@@ -30,7 +36,7 @@ void main() {
     });
 
     test('returns null for a language the app does not translate', () {
-      expect(localeFromTbCode('sv_SE'), isNull);
+      expect(localeFromTbCode('et_EE'), isNull);
       expect(localeFromTbCode(''), isNull);
       expect(localeFromTbCode(null), isNull);
     });
@@ -47,7 +53,7 @@ void main() {
       const Locale('no'),
     );
     expect(
-      resolveAppLocale(const [Locale('sv', 'SE')], S.supportedLocales),
+      resolveAppLocale(const [Locale('et', 'EE')], S.supportedLocales),
       const Locale('en'),
     );
     expect(
@@ -102,9 +108,34 @@ void main() {
     );
   });
 
+  test('a Portuguese device gets its own variety', () {
+    expect(
+      resolveAppLocale(const [Locale('pt', 'PT')], S.supportedLocales),
+      const Locale('pt', 'PT'),
+    );
+    expect(
+      resolveAppLocale(const [Locale('pt', 'BR')], S.supportedLocales),
+      const Locale('pt'),
+    );
+    expect(
+      resolveAppLocale(const [Locale('pt')], S.supportedLocales),
+      const Locale('pt'),
+    );
+  });
+
+  test('African and Asian Portuguese write the European norm', () {
+    for (final region in ['AO', 'MZ', 'CV', 'GW', 'ST', 'TL', 'MO']) {
+      expect(
+        resolveAppLocale([Locale('pt', region)], S.supportedLocales),
+        const Locale('pt', 'PT'),
+        reason: 'pt_$region',
+      );
+    }
+  });
+
   test('an untranslated language falls back to English, not by region', () {
     expect(
-      resolveAppLocale(const [Locale('sv', 'BE')], S.supportedLocales),
+      resolveAppLocale(const [Locale('et', 'BE')], S.supportedLocales),
       const Locale('en'),
     );
     expect(

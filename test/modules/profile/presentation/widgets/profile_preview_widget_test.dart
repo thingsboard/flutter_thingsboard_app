@@ -22,7 +22,7 @@ void main() {
     });
 
     test('is the shown language for one the app does not translate', () {
-      expect(profileLanguage('sv_SE', shown), shown);
+      expect(profileLanguage('et_EE', shown), shown);
     });
   });
 }

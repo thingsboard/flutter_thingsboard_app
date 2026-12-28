@@ -1666,3 +1666,914 @@ class SPt extends S {
   String get navigateToDashboardUnavailable =>
       'Este dashboard não existe ou você não tem acesso a ele';
 }
+
+/// The translations for Portuguese, as used in Portugal (`pt_PT`).
+class SPtPt extends SPt {
+  SPtPt() : super('pt_PT');
+
+  @override
+  String get tenants => 'Inquilinos';
+
+  @override
+  String get auditLogs => 'Registos de auditoria';
+
+  @override
+  String get noTenantsFound => 'Não foram encontrados inquilinos';
+
+  @override
+  String get noAuditLogsFound => 'Nenhum registo de auditoria encontrado';
+
+  @override
+  String get logout => 'Terminar sessão';
+
+  @override
+  String get login => 'Iniciar sessão';
+
+  @override
+  String get loginToYourAccount => 'Inicie sessão na sua conta';
+
+  @override
+  String get username => 'nome de utilizador';
+
+  @override
+  String get password => 'Palavra-passe';
+
+  @override
+  String get passwordForgotText => 'Esqueceu-se da palavra-passe?';
+
+  @override
+  String get passwordReset => 'Repor palavra-passe';
+
+  @override
+  String get passwordResetText =>
+      'Introduza o e-mail associado à sua conta e enviaremos um e-mail com uma ligação para repor a palavra-passe';
+
+  @override
+  String get requestPasswordReset => 'Pedir reposição da palavra-passe';
+
+  @override
+  String get emailVersificationSuccessfullySentNotification =>
+      'A ligação de verificação do e-mail foi enviada com êxito!';
+
+  @override
+  String get stateOrProvince => 'Estado / província';
+
+  @override
+  String get postalCode => 'Código postal';
+
+  @override
+  String get address => 'Morada';
+
+  @override
+  String get address2 => 'Morada 2';
+
+  @override
+  String get alarmClearText =>
+      'Tem a certeza de que pretende resolver o alarme?';
+
+  @override
+  String get alarmAcknowledgeText =>
+      'Tem a certeza de que pretende reconhecer o alarme?';
+
+  @override
+  String get label => 'Etiqueta';
+
+  @override
+  String get auditLogDetails => 'Detalhes do registo de auditoria';
+
+  @override
+  String get tenantDetails => 'Detalhes do inquilino';
+
+  @override
+  String get activeDevices => 'Ativos';
+
+  @override
+  String get inactiveDevices => 'Inativos';
+
+  @override
+  String get alarmStatusActiveAcknowledged => 'Ativo, reconhecido';
+
+  @override
+  String get alarmStatusActiveUnacknowledged => 'Ativo, não reconhecido';
+
+  @override
+  String get alarmStatusClearedAcknowledged => 'Resolvido, reconhecido';
+
+  @override
+  String get alarmStatusClearedUnacknowledged => 'Resolvido, não reconhecido';
+
+  @override
+  String get alarmStatusFilterActive => 'Ativos';
+
+  @override
+  String get tenantAdministrator => 'Administrador do inquilino';
+
+  @override
+  String get changePassword => 'Alterar palavra-passe';
+
+  @override
+  String get currentPasswordRequireText =>
+      'A palavra-passe atual é obrigatória.';
+
+  @override
+  String get currentPassword => 'Palavra-passe atual';
+
+  @override
+  String get newPasswordRequireText => 'A nova palavra-passe é obrigatória.';
+
+  @override
+  String get newPassword => 'Nova palavra-passe';
+
+  @override
+  String get newPassword2RequireText =>
+      'A confirmação da nova palavra-passe é obrigatória.';
+
+  @override
+  String get newPassword2 => 'Confirmar nova palavra-passe';
+
+  @override
+  String get passwordErrorNotification =>
+      'As palavras-passe introduzidas têm de ser iguais!';
+
+  @override
+  String get passwordSuccessNotification =>
+      'Palavra-passe alterada com sucesso';
+
+  @override
+  String get listIsEmptyText => 'A lista está vazia de momento.';
+
+  @override
+  String get verifyYourIdentity => 'Verifique a sua identidade';
+
+  @override
+  String resendCodeWait(num time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      time,
+      locale: localeName,
+      other: '$time segundos',
+      one: '$time segundo',
+    );
+    return 'Reenviar código dentro de $_temp0';
+  }
+
+  @override
+  String get totpAuthDescription =>
+      'Introduza o código de segurança da sua aplicação de autenticação.';
+
+  @override
+  String smsAuthDescription(Object contact) {
+    return 'Foi enviado um código de segurança para o seu telefone $contact.';
+  }
+
+  @override
+  String emailAuthDescription(Object contact) {
+    return 'Foi enviado um código de segurança para o seu endereço de e-mail $contact.';
+  }
+
+  @override
+  String get backupCodeAuthDescription =>
+      'Introduza um dos seus códigos de cópia de segurança.';
+
+  @override
+  String get backupCodeAuthPlaceholder => 'Código de cópia de segurança';
+
+  @override
+  String get verificationCodeIncorrect =>
+      'O código de verificação está incorreto';
+
+  @override
+  String get verificationCodeManyRequest =>
+      'Demasiados pedidos de verificação do código';
+
+  @override
+  String get tryAnotherWay => 'Experimentar outro método';
+
+  @override
+  String get selectWayToVerify => 'Selecione um método de verificação';
+
+  @override
+  String get mfaProviderTopt => 'Aplicação de autenticação';
+
+  @override
+  String get mfaProviderBackupCode => 'Código de cópia de segurança';
+
+  @override
+  String get newUserText => 'Novo utilizador?';
+
+  @override
+  String get emailVerification => 'Verificação do e-mail';
+
+  @override
+  String get emailVerificationSentText =>
+      'Foi enviado um e-mail com os detalhes de verificação para o endereço de e-mail especificado ';
+
+  @override
+  String get emailVerificationInstructionsText =>
+      'Siga as instruções indicadas no e-mail para concluir o registo. Nota: se não receber o e-mail dentro de algum tempo, verifique a pasta de \'spam\' ou tente reenviar o e-mail ao clicar no botão \'Reenviar\'.';
+
+  @override
+  String get activatingAccount => 'A ativar a conta...';
+
+  @override
+  String get activatingAccountText =>
+      'A sua conta está a ser ativada.\nAguarde...';
+
+  @override
+  String accountActivatedText(Object appTitle) {
+    return 'Parabéns!\nA sua conta $appTitle foi ativada.\nJá pode iniciar sessão no seu espaço $appTitle.';
+  }
+
+  @override
+  String get privacyPolicy => 'Política de privacidade';
+
+  @override
+  String get termsOfUse => 'Termos de utilização';
+
+  @override
+  String get firstName => 'Nome próprio';
+
+  @override
+  String get lastName => 'Apelido';
+
+  @override
+  String get signUp => 'Registar-se';
+
+  @override
+  String get signIn => 'Iniciar sessão';
+
+  @override
+  String get inactiveUserAlreadyExists => 'Já existe um utilizador inativo';
+
+  @override
+  String get inactiveUserAlreadyExistsMessage =>
+      'Já existe um utilizador registado com um endereço de e-mail não verificado.\nClique no botão \'Reenviar\' se pretender reenviar o e-mail de verificação.';
+
+  @override
+  String get status => 'Estado';
+
+  @override
+  String get severity => 'Gravidade';
+
+  @override
+  String get viewDashboard => 'Ver painel de controlo';
+
+  @override
+  String get addCommentMessage => 'Adicione um comentário...';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get deleteComment => 'Eliminar comentário';
+
+  @override
+  String get areYouSure => 'Tem a certeza?';
+
+  @override
+  String get tryRefiningYourQuery => 'Tente refinar a sua pesquisa';
+
+  @override
+  String get failedToLoadTheList => 'Não foi possível carregar a lista';
+
+  @override
+  String get users => 'Utilizadores';
+
+  @override
+  String get failedToLoadAlarmDetails =>
+      'Não foi possível carregar os detalhes do alarme';
+
+  @override
+  String get somethingWentWrong => 'Algo correu mal';
+
+  @override
+  String get northAmericaRegionShort => 'Norte da Virgínia';
+
+  @override
+  String dashboards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Painéis de controlo',
+      one: 'Painel de controlo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get next => 'Seguinte';
+
+  @override
+  String get wifiPassword => 'Palavra-passe do Wi-Fi';
+
+  @override
+  String wifiHelpMessage(Object deviceName) {
+    return 'Para continuar a configuração do seu dispositivo $deviceName, introduza as credenciais da sua rede.';
+  }
+
+  @override
+  String wifiPasswordMessage(Object network) {
+    return 'Introduza a palavra-passe da rede $network';
+  }
+
+  @override
+  String permissionsNotEnoughMessage(Object permissions) {
+    return 'Não tem permissões suficientes de \"$permissions\" para continuar. Conceda as permissões necessárias e toque em \"Tentar novamente\".';
+  }
+
+  @override
+  String get sendingWifiCredentials => 'A enviar as credenciais de Wi-Fi';
+
+  @override
+  String get confirmingWifiConnection => 'A confirmar a ligação Wi-Fi';
+
+  @override
+  String get provisionedSuccessfully =>
+      'O dispositivo foi aprovisionado com êxito';
+
+  @override
+  String get returnToDashboard => 'Voltar ao painel de controlo';
+
+  @override
+  String cannotEstablishSession(Object deviceName) {
+    return 'Não é possível estabelecer sessão com o dispositivo $deviceName. Tente novamente';
+  }
+
+  @override
+  String get claimingDevice => 'A reivindicar o dispositivo';
+
+  @override
+  String get claimingMessageSuccess => 'Dispositivo\nreivindicado com sucesso';
+
+  @override
+  String openAppSettingsToGrantPermissionMessage(Object permissions) {
+    return 'Não tem permissões suficientes de \"$permissions\" para continuar. Abra as definições da aplicação, conceda as permissões e toque em \"Tentar novamente\".';
+  }
+
+  @override
+  String get scanACode => 'Ler um código';
+
+  @override
+  String get toggleCamera => 'Alternar câmara';
+
+  @override
+  String get unableToUseCamera => 'Não é possível utilizar a câmara';
+
+  @override
+  String get openSettingsAndGrantAccessToCameraToContinue =>
+      'Abra as definições e conceda acesso à câmara para continuar';
+
+  @override
+  String get loginWith => 'INICIAR SESSÃO COM';
+
+  @override
+  String get scanQrCode => 'Ler código QR';
+
+  @override
+  String get viewAll => 'Ver tudo';
+
+  @override
+  String get requestedEntityDoesNotExists => 'A entidade pedida não existe.';
+
+  @override
+  String get alarmStatusList => 'Lista de estados do alarme';
+
+  @override
+  String get alarmSeverityList => 'Lista de gravidades do alarme';
+
+  @override
+  String get major => 'Grave';
+
+  @override
+  String searchUsers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Procurar utilizadores',
+      one: 'Procurar utilizador',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reset => 'Repor';
+
+  @override
+  String get sessionExpired => 'A sessão expirou';
+
+  @override
+  String get fatalApplicationErrorOccurred =>
+      'Ocorreu um erro fatal da aplicação:';
+
+  @override
+  String get connectionError => 'Erro de ligação';
+
+  @override
+  String get failedToConnectToServer => 'Falha ao ligar ao servidor';
+
+  @override
+  String get mobileDashboardShouldBeConfiguredInDeviceProfile =>
+      'O painel de controlo móvel tem de ser configurado no perfil de dispositivo!';
+
+  @override
+  String get openWifiSettings => 'Abrir definições de Wi-Fi';
+
+  @override
+  String get connectToTheWifiYouUsuallyUse =>
+      'Ligue-se à rede Wi-Fi que utiliza habitualmente';
+
+  @override
+  String get returnToTheAppAndTapReadyButton =>
+      'Regresse à aplicação e toque no botão Pronto';
+
+  @override
+  String get pleaseFollowTheNextStepsToReconnectnyourPhoneToYour =>
+      'Siga os passos seguintes para voltar a ligar\no seu telemóvel à sua rede Wi-Fi habitual';
+
+  @override
+  String
+  get pushNotificationsAreNotConfiguredpleaseContactYourSystemAdministrator =>
+      'As notificações push não estão configuradas.\nContacte o seu administrador do sistema.';
+
+  @override
+  String get firebaseIsNotConfiguredPleaseReferToTheOfficialFirebase =>
+      'O Firebase não está configurado.\n Consulte a documentação oficial do Firebase para\n saber como o fazer.';
+
+  @override
+  String get markAllAsRead => 'Marcar tudo como lido';
+
+  @override
+  String cantLaunchUrlLink(String link) {
+    return 'Não é possível abrir o URL: $link';
+  }
+
+  @override
+  String get noDashboardsFound => 'Nenhum painel de controlo encontrado';
+
+  @override
+  String get openAppSettings => 'Abrir definições da aplicação';
+
+  @override
+  String get connectingToDevice => 'A ligar ao dispositivo';
+
+  @override
+  String get connectToDevice => 'Ligar ao dispositivo';
+
+  @override
+  String get deviceProvisioning => 'Aprovisionamento de dispositivos';
+
+  @override
+  String get unableConnectToDevice => 'Não foi possível ligar ao dispositivo';
+
+  @override
+  String get deviceNotAbleToFindWifiNearby =>
+      'O dispositivo não conseguiu encontrar redes Wi-Fi nas proximidades';
+
+  @override
+  String connectionToTheWifiNetworkFailednpleaseEnsureThatYour(Object name) {
+    return 'A ligação à rede Wi-Fi $name falhou.\nCertifique-se de que o seu telemóvel está ligado à rede Wi-Fi do dispositivo e de que o acesso à rede local está ativado para esta aplicação nas definições do telemóvel.';
+  }
+
+  @override
+  String unableConnectToWifiBecauseNetworksWasntFoundByDevice(Object name) {
+    return 'Não foi possível ligar ao Wi-Fi porque o dispositivo $name não encontrou redes';
+  }
+
+  @override
+  String get pleaseFollowTheNextStepsToConnectYourPhoneTo =>
+      'Siga os passos seguintes para ligar o seu telemóvel ao dispositivo';
+
+  @override
+  String connectToWifiSimilarToWifiname(Object wifiName) {
+    return 'Ligue-se a uma rede Wi-Fi semelhante a $wifiName';
+  }
+
+  @override
+  String get exitDeviceProvisioning =>
+      'Sair do aprovisionamento do dispositivo';
+
+  @override
+  String get noNotificationsFound => 'Não foram encontradas notificações';
+
+  @override
+  String get markAsRead => 'Marcar como lido';
+
+  @override
+  String get pleaseScanQrCodeOnYourDevice =>
+      'Leia o código QR no seu dispositivo';
+
+  @override
+  String get search => 'Procurar';
+
+  @override
+  String get tenant => 'Inquilino';
+
+  @override
+  String get tenantProfile => 'Perfil de inquilino';
+
+  @override
+  String get user => 'Utilizador';
+
+  @override
+  String get deviceProfile => 'Perfil de dispositivo';
+
+  @override
+  String get assetProfile => 'Perfil de ativo';
+
+  @override
+  String get entityView => 'Vista de entidade';
+
+  @override
+  String get widgetsBundle => 'Pacote de widgets';
+
+  @override
+  String get apiUsageState => 'Estado de utilização da API';
+
+  @override
+  String get notificationTarget => 'Destinatário da notificação';
+
+  @override
+  String get notificationRequest => 'Pedido de notificação';
+
+  @override
+  String get blobEntity => 'Entidade blob';
+
+  @override
+  String get actionTypeDeleted => 'Eliminado';
+
+  @override
+  String get actionTypeAttributesDeleted => 'Atributos eliminados';
+
+  @override
+  String get actionTypeRelationDeleted => 'Relação eliminada';
+
+  @override
+  String get actionTypeRelationsDeleted => 'Todas as relações eliminadas';
+
+  @override
+  String get actionTypeAlarmDelete => 'Alarme eliminado';
+
+  @override
+  String get actionTypeLogin => 'Início de sessão';
+
+  @override
+  String get actionTypeLogout => 'Fim de sessão';
+
+  @override
+  String get actionTypeAssignedFromTenant => 'Atribuído a partir do inquilino';
+
+  @override
+  String get actionTypeAssignedToTenant => 'Atribuído ao inquilino';
+
+  @override
+  String get actionTypeProvisionSuccess => 'Dispositivo aprovisionado';
+
+  @override
+  String get actionTypeProvisionFailure =>
+      'Falha no aprovisionamento do dispositivo';
+
+  @override
+  String get actionTypeTimeseriesDeleted => 'Telemetria eliminada';
+
+  @override
+  String get actionTypeDeletedComment => 'Comentário eliminado';
+
+  @override
+  String get actionTypeRestApiRuleEngineCall =>
+      'Chamada à REST API do motor de regras';
+
+  @override
+  String get youDontHavePermissionsToPerformThisOperation =>
+      'Não tem permissões para executar esta operação!';
+
+  @override
+  String get itLooksLikeYourPermissionsArentSufficientToCompleteThis =>
+      'Parece que as suas permissões não são suficientes para concluir esta operação';
+
+  @override
+  String fieldIsRequired(String field) {
+    return 'O campo $field é obrigatório.';
+  }
+
+  @override
+  String get no2faProvidersFound => 'Nenhum fornecedor de 2FA encontrado';
+
+  @override
+  String get pleaseContactYourSystemAdministrator =>
+      'Contacte o administrador do sistema';
+
+  @override
+  String get unsavedChanges => 'Alterações não guardadas';
+
+  @override
+  String get youHaveUnsavedChangesAreYouSureYouWantTo =>
+      'Tem alterações não guardadas. Tem a certeza de que pretende sair desta página?';
+
+  @override
+  String get deleteAccount => 'Eliminar conta';
+
+  @override
+  String accountDeletionDialogBody(Object authority) {
+    return 'Tem a certeza? Vai eliminar a sua conta de $authority.';
+  }
+
+  @override
+  String get hideHomeDashboardToolbar =>
+      'Ocultar a barra de ferramentas do painel de controlo inicial';
+
+  @override
+  String get phoneNumberHelperText =>
+      'Número de telefone no formato E.164, p. ex. +1201550123';
+
+  @override
+  String get homeDashboard => 'Painel de controlo inicial';
+
+  @override
+  String get setUpAVerificationMethodToContinueWithYourLogin =>
+      'Configure um método de verificação para continuar com o início de sessão';
+
+  @override
+  String get totpSetupSuccessDescription =>
+      'Da próxima vez que iniciar sessão, terá de indicar um código de autenticação de dois fatores';
+
+  @override
+  String get smsSetupSuccessDescription =>
+      'Da próxima vez que iniciar sessão, ser-lhe-á pedido que introduza o código de segurança que será enviado para o número de telefone';
+
+  @override
+  String get emailSetupSuccessDescription =>
+      'Da próxima vez que iniciar sessão, ser-lhe-á pedido que introduza o código de segurança que será enviado para o seu endereço de e-mail';
+
+  @override
+  String get backupCodeSetupSuccessDescription =>
+      'Da próxima vez que iniciar sessão, poderá utilizar códigos de cópia de segurança para concluir a autenticação de dois fatores';
+
+  @override
+  String get loginToApp => 'Iniciar sessão na aplicação';
+
+  @override
+  String get done => 'Concluir';
+
+  @override
+  String get thisWillMakeYourAccountLessSecure =>
+      'Isto tornará a sua conta menos segura';
+
+  @override
+  String areYouSureYouWantToDeactivate(Object providerName) {
+    return 'Tem a certeza de que pretende desativar $providerName?';
+  }
+
+  @override
+  String get enterAnEmailToUseAsYourAuthenticator =>
+      'Introduza um e-mail para utilizar como autenticador.';
+
+  @override
+  String get enterAPhoneNumberToUseAsYourAuthenticator =>
+      'Introduza um número de telefone para utilizar como autenticador';
+
+  @override
+  String get enter6digitsKeyFromYourAppHere =>
+      'Introduza aqui o código de 6 dígitos';
+
+  @override
+  String get copy32digitsKeyToYourAuthenticationAppOrScanQrcode =>
+      'Copie a chave de 32 caracteres para a sua aplicação de autenticação ou leia o código QR abaixo';
+
+  @override
+  String get thisActionCannotBeUndone => 'Esta ação não pode ser anulada';
+
+  @override
+  String
+  get twofactorAuthenticationProtectsYourAccountFromUnauthorizedAccessAllYou =>
+      'A autenticação de dois fatores protege a sua conta contra o acesso não autorizado. Basta introduzir um código de segurança quando iniciar sessão.';
+
+  @override
+  String get adminSettings => 'Definições de administração';
+
+  @override
+  String get mobileAppBundle => 'Pacote móvel';
+
+  @override
+  String get mobileApp => 'Aplicação móvel';
+
+  @override
+  String get imageSavedToGallery =>
+      'Guardada na \'Galeria de imagens\' da plataforma';
+
+  @override
+  String get failedToSaveImage => 'Falha ao guardar a imagem';
+
+  @override
+  String get selectAll => 'Selecionar tudo';
+
+  @override
+  String deleteSelectedNotifications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminar $count notificações?',
+      one: 'Eliminar $count notificação?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gettingDataFromHost(Object host) {
+    return 'A obter dados do seu anfitrião $host';
+  }
+
+  @override
+  String loggingYouIntoHost(Object host) {
+    return 'A iniciar sessão no anfitrião $host';
+  }
+
+  @override
+  String switchingToNewHost(Object host) {
+    return 'A mudar para o novo anfitrião $host';
+  }
+
+  @override
+  String failedToObtainLoginTokenFromHost(Object host) {
+    return 'Não foi possível obter um token de início de sessão de $host. Leia um novo código QR.';
+  }
+
+  @override
+  String failedToConnectToHost(Object host) {
+    return 'Falha ao ligar a $host';
+  }
+
+  @override
+  String get qrCodeSessionIsNoLongerValid =>
+      'A sessão do código QR já não é válida. Atualize o código QR e leia-o novamente.';
+
+  @override
+  String get openThisLinkTitle => 'Abrir esta ligação?';
+
+  @override
+  String get linkOpensSignInPage =>
+      'Esta ligação abre a página de início de sessão deste servidor. A sessão no seu servidor atual será terminada.';
+
+  @override
+  String get linkOpensSignInPageOnly =>
+      'Esta ligação abre a página de início de sessão deste servidor.';
+
+  @override
+  String linkSignsInAs(Object email) {
+    return 'Esta ligação inicia sessão neste servidor como $email.';
+  }
+
+  @override
+  String get linkSignsIn => 'Esta ligação inicia sessão neste servidor.';
+
+  @override
+  String get serverConnectionNotSecure =>
+      'Este servidor não utiliza uma ligação segura.';
+
+  @override
+  String get linkToOtherServerNotAllowed =>
+      'Esta aplicação funciona apenas com o seu próprio servidor e não pode abrir esta ligação.';
+
+  @override
+  String get liveTrackingActive => 'Seguimento da localização em tempo real';
+
+  @override
+  String get liveTrackingPaused => 'Seguimento em tempo real em pausa';
+
+  @override
+  String get liveTrackingSaved => 'Guardadas';
+
+  @override
+  String get liveTrackingSessionTitle =>
+      'Seguimento da localização em tempo real';
+
+  @override
+  String get liveTrackingTarget => 'Guardar localização na entidade';
+
+  @override
+  String get liveTrackingDashboard => 'Painel de controlo';
+
+  @override
+  String get liveTrackingStatus => 'Estado';
+
+  @override
+  String get liveTrackingErrorTargetNotFound =>
+      'Não é possível guardar nesta entidade — já não existe. O seguimento continua; atualize o destino na ação do painel de controlo.';
+
+  @override
+  String get liveTrackingErrorNoConnection =>
+      'Sem ligação ao servidor. Estas posições não foram guardadas — as posições voltam a ser guardadas quando a ligação for restabelecida.';
+
+  @override
+  String get liveTrackingErrorUnauthorized =>
+      'A sua sessão terminou. Inicie sessão novamente para continuar a guardar a localização.';
+
+  @override
+  String get liveTrackingErrorSavePermissionDenied =>
+      'Não é possível guardar nesta entidade — não tem permissão. O seguimento continua; peça ao seu administrador que conceda acesso.';
+
+  @override
+  String get liveTrackingErrorSaveFailed =>
+      'Não foi possível guardar esta posição no servidor. Será feita nova tentativa com a próxima posição.';
+
+  @override
+  String get liveTrackingErrorPermissionDenied =>
+      'A permissão de localização foi recusada.';
+
+  @override
+  String get liveTrackingErrorPermissionDeniedForever =>
+      'A permissão de localização foi recusada permanentemente. Ative-a nas definições da aplicação.';
+
+  @override
+  String get liveTrackingErrorLocation => 'Não foi possível obter a posição.';
+
+  @override
+  String get liveTrackingMenuTitle => 'Seguimento da localização em tempo real';
+
+  @override
+  String get liveTrackingNoRecord => 'Sem seguimento ativo nem sessão recente.';
+
+  @override
+  String get liveTrackingEnded => 'Hora de fim';
+
+  @override
+  String get liveTrackingEndReason => 'Motivo do fim';
+
+  @override
+  String get liveTrackingEndReasonManual => 'Parado manualmente';
+
+  @override
+  String get serverUpdateRequired => 'É necessário atualizar o servidor';
+
+  @override
+  String get backToLogin => 'Voltar ao início de sessão';
+
+  @override
+  String serverRequiresVersion(String minVersion) {
+    return 'Esta aplicação funciona com o ThingsBoard $minVersion ou posterior.';
+  }
+
+  @override
+  String get askAdminToUpdateServer =>
+      'Peça ao administrador do seu servidor que o atualize.';
+
+  @override
+  String get deviceToClaimNotFound =>
+      'Dispositivo não encontrado. Contacte o fornecedor do dispositivo.';
+
+  @override
+  String get enableAuthenticatorApp => 'Ativar aplicação de autenticação';
+
+  @override
+  String get getBackupCode => 'Obter código de cópia de segurança';
+
+  @override
+  String get twoFaTotpDescription =>
+      'Utilize aplicações como o Google Authenticator, o Authy ou o Duo no seu telemóvel para se autenticar. A aplicação irá gerar um código de segurança para iniciar sessão.';
+
+  @override
+  String get twoFaSmsDescription =>
+      'Utilize o seu telemóvel para se autenticar. Enviaremos um código de segurança por mensagem SMS quando iniciar sessão.';
+
+  @override
+  String get twoFaEmailDescription =>
+      'Utilize um código de segurança enviado para o seu endereço de e-mail para se autenticar.';
+
+  @override
+  String get twoFaBackupCodeDescription =>
+      'Estes códigos de acesso de utilização única, que pode imprimir, permitem iniciar sessão quando não tem o telemóvel consigo, por exemplo, quando está em viagem.';
+
+  @override
+  String get openInAuthenticatorApp => 'Abrir na aplicação de autenticação';
+
+  @override
+  String get noAuthenticatorAppFound =>
+      'Nenhuma aplicação de autenticação encontrada. Em alternativa, copie a chave para a sua aplicação.';
+
+  @override
+  String twoFaProviderEnabled(String provider) {
+    return '$provider: ativado';
+  }
+
+  @override
+  String twoFaRequiredByAdmin(String email) {
+    return 'O seu administrador exige a autenticação de dois fatores para $email.';
+  }
+
+  @override
+  String get addBackupCodesHint =>
+      'Adicione também códigos de cópia de segurança para poder iniciar sessão mesmo que perca o telemóvel.';
+
+  @override
+  String get backupCodesDescription =>
+      'Imprima os códigos para os ter à mão quando precisar de os utilizar para iniciar sessão na sua conta. Cada código de cópia de segurança só pode ser utilizado uma vez.';
+
+  @override
+  String get backupCodesWarning =>
+      'Depois de sair desta página, estes códigos não poderão ser mostrados novamente. Guarde-os em segurança através das opções abaixo.';
+
+  @override
+  String get downloadTxt => 'Transferir (txt)';
+
+  @override
+  String get navigateToDashboardUnavailable =>
+      'Este painel de controlo não existe ou não tem acesso a ele';
+}
