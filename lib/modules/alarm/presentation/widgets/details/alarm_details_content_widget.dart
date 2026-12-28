@@ -29,12 +29,18 @@ class AlarmDetailsContentWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: TbTextStyles.bodyLarge.copyWith(
-                color: Colors.black.withValues(alpha: .38),
+            // Wraps instead of overflowing: the details take half the
+            // screen, and some languages' labels are wider than the rest
+            // on a 360dp phone (vi «Mức độ nghiêm trọng»).
+            Flexible(
+              child: Text(
+                title,
+                style: TbTextStyles.bodyLarge.copyWith(
+                  color: Colors.black.withValues(alpha: .38),
+                ),
               ),
             ),
+            const SizedBox(width: 8),
             SizedBox(
               width: MediaQuery.of(context).size.width / 2,
               child: Text(
